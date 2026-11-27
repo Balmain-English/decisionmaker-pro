@@ -4,53 +4,270 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teambuilding Week: The Culture Boss</title>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0F172A;--surface:#1E293B;--primary:#6366F1;--accent:#F59E0B;
-  --text:#F1F5F9;--success:#10B981;--danger:#EF4444;--radius:16px;
+  --bg:#0F172A;--surface:#1E293B;--surface-alt:#263349;--primary:#6366F1;--accent:#F59E0B;
+  --accent-alt:#34D399;--text:#F1F5F9;--muted:#94A3B8;--success:#10B981;--danger:#EF4444;--radius:16px;
 }
-body{font-family:'Lexend',sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;display:flex;justify-content:center;}
-.container{width:100%;max-width:950px;}
-.card{background:var(--surface);padding:35px;border-radius:var(--radius);box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);border:1px solid #334155;position:relative;}
+*{box-sizing:border-box;}
+body{font-family:'Lexend',sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;display:flex;justify-content:center;min-height:100vh;}
+.container{width:100%;max-width:980px;}
+.card{background:var(--surface);padding:34px;border-radius:var(--radius);box-shadow:0 20px 25px -5px rgba(0,0,0,0.35);border:1px solid #334155;position:relative;}
 
+/* Top Navigation Stepper */
+.stepper{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;background:rgba(15,23,42,0.75);
+  padding:10px;border-radius:14px;border:1px solid #334155;align-items:center;justify-content:space-between;
+}
+.step-tabs{display:flex;flex-wrap:wrap;gap:6px;}
+.step-tab{
+  background:transparent;border:1px solid #334155;color:var(--muted);padding:8px 13px;
+  border-radius:10px;font-family:'Lexend',sans-serif;font-size:0.82rem;font-weight:600;
+  cursor:pointer;transition:0.2s;display:flex;align-items:center;gap:6px;
+}
+.step-tab:hover{border-color:var(--primary);color:var(--text);}
+.step-tab.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.35);}
+.step-tab.completed{border-color:rgba(16,185,129,0.5);color:#A7F3D0;}
+.skip-btn{
+  background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:var(--accent);
+  padding:8px 13px;border-radius:10px;font-family:'Lexend',sans-serif;font-size:0.8rem;font-weight:600;
+  cursor:pointer;transition:0.2s;
+}
+.skip-btn:hover{background:var(--accent);color:#0F172A;}
+
+/* Warm-Up Shared UI */
+.stage-pill{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,0.16);
+  border:1px solid rgba(99,102,241,0.45);color:#C7D2FE;padding:6px 14px;border-radius:20px;
+  font-size:0.82rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;
+}
+.warmup-sub{color:#CBD5E1;font-size:1.02rem;line-height:1.6;margin:0 0 22px 0;}
+.section-block{background:rgba(15,23,42,0.5);border:1px solid #334155;border-radius:14px;padding:22px;margin-bottom:22px;}
+.section-block h2{margin:0 0 8px 0;font-size:1.25rem;color:var(--accent);}
+.section-desc{margin:0 0 16px 0;font-size:0.93rem;color:var(--muted);line-height:1.5;}
+
+/* Page 1: Vocabulary Deck */
+.vocab-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+.vocab-counter{font-family:'Space Mono',monospace;font-size:0.88rem;color:var(--accent-alt);background:rgba(255,255,255,0.05);padding:6px 12px;border-radius:8px;border:1px solid #334155;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.vocab-card{
+  background:var(--surface-alt);border:1px solid #475569;border-radius:14px;padding:18px;
+  transition:0.2s;display:flex;flex-direction:column;justify-content:space-between;
+}
+.vocab-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+.vocab-card.mastered{border-color:var(--success);background:rgba(16,185,129,0.08);}
+.vc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;}
+.vc-term{font-size:1.15rem;font-weight:700;color:#fff;}
+.vc-pos{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);background:rgba(245,158,11,0.12);padding:2px 8px;border-radius:6px;}
+.vc-cat{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:8px;}
+.vc-def{font-size:0.95rem;color:#E2E8F0;line-height:1.5;margin-bottom:10px;}
+.vc-ex{font-size:0.86rem;color:#CBD5E1;background:rgba(15,23,42,0.55);padding:10px 12px;border-radius:8px;border-left:3px solid var(--primary);margin-bottom:10px;line-height:1.45;}
+.vc-tip{font-size:0.8rem;color:var(--accent-alt);margin-bottom:12px;}
+.master-btn{
+  width:100%;padding:9px 12px;border-radius:8px;border:1px solid #475569;background:rgba(255,255,255,0.05);
+  color:#E2E8F0;font-family:'Lexend',sans-serif;font-size:0.84rem;font-weight:600;cursor:pointer;transition:0.2s;
+}
+.master-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+.vocab-card.mastered .master-btn{background:var(--success);border-color:var(--success);color:#0F172A;}
+
+/* Page 2: Matching & Cloze */
+.match-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;}
+@media(max-width:740px){.match-layout{grid-template-columns:1fr;}}
+.match-col{display:flex;flex-direction:column;gap:10px;}
+.match-term-btn,.match-def-btn{
+  text-align:left;padding:13px 15px;border-radius:10px;border:1px solid #475569;
+  background:#334155;color:#F1F5F9;font-family:'Lexend',sans-serif;font-size:0.92rem;
+  cursor:pointer;transition:0.18s;line-height:1.4;
+}
+.match-term-btn{font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+.match-term-btn:hover:not(:disabled),.match-def-btn:hover:not(:disabled){border-color:var(--accent);background:#3B4A63;}
+.match-term-btn.selected{background:var(--primary);border-color:#fff;box-shadow:0 0 0 2px rgba(99,102,241,0.4);}
+.match-term-btn.paired,.match-def-btn.paired{background:rgba(16,185,129,0.16);border-color:var(--success);color:#D1FAE5;cursor:default;}
+.match-def-btn.wrong-flash{background:rgba(239,68,68,0.25);border-color:var(--danger);}
+
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;background:rgba(30,41,59,0.8);border-radius:10px;border:1px dashed #475569;}
+.bank-chip{
+  background:#334155;border:1px solid #64748B;color:#fff;padding:6px 13px;border-radius:20px;
+  font-size:0.86rem;font-weight:600;cursor:pointer;transition:0.15s;font-family:'Lexend',sans-serif;
+}
+.bank-chip:hover{background:var(--primary);border-color:var(--primary);}
+.bank-chip.selected-chip{background:var(--accent);color:#0F172A;border-color:#fff;}
+.cloze-passage{font-size:0.98rem;line-height:2.05;color:#E2E8F0;background:#1E293B;padding:18px;border-radius:12px;border:1px solid #334155;}
+.cloze-select{
+  font-family:'Lexend',sans-serif;font-size:0.92rem;font-weight:600;padding:4px 10px;
+  border-radius:8px;border:1px solid #64748B;background:#0F172A;color:var(--accent);
+  cursor:pointer;margin:0 3px;vertical-align:baseline;
+}
+.cloze-select.correct{border-color:var(--success);background:rgba(16,185,129,0.18);color:#6EE7B7;}
+.cloze-select.incorrect{border-color:var(--danger);background:rgba(239,68,68,0.18);color:#FCA5A5;}
+
+/* Page 3: Nuance Quiz & Discussion */
+.quiz-item{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:16px;margin-bottom:14px;}
+.quiz-q{font-weight:600;font-size:0.98rem;margin:0 0 12px 0;color:#F8FAFC;line-height:1.45;}
+.quiz-opts{display:grid;gap:8px;}
+.quiz-opt-btn{
+  text-align:left;padding:11px 14px;border-radius:9px;border:1px solid #475569;
+  background:#334155;color:#F1F5F9;font-family:'Lexend',sans-serif;font-size:0.9rem;
+  cursor:pointer;transition:0.18s;
+}
+.quiz-opt-btn:hover:not(:disabled){background:#43536E;border-color:#94A3B8;}
+.quiz-opt-btn.q-correct{background:rgba(16,185,129,0.2);border-color:var(--success);color:#A7F3D0;font-weight:600;}
+.quiz-opt-btn.q-wrong{background:rgba(239,68,68,0.2);border-color:var(--danger);color:#FECACA;}
+.quiz-fb{margin-top:10px;font-size:0.88rem;color:#CBD5E1;padding:9px 12px;border-radius:8px;background:rgba(15,23,42,0.6);display:none;}
+
+.discussion-list{margin:0;padding-left:20px;display:grid;gap:12px;color:#E2E8F0;font-size:0.96rem;line-height:1.55;}
+.discussion-list b{color:var(--accent);}
+
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;}
+.action-btn{
+  background:var(--primary);color:#fff;border:none;padding:12px 20px;border-radius:10px;
+  font-family:'Lexend',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;transition:0.2s;
+}
+.action-btn:hover{opacity:0.92;transform:translateY(-1px);}
+.action-btn.secondary{background:#334155;border:1px solid #475569;color:#E2E8F0;}
+.inline-status{margin-top:12px;font-size:0.92rem;font-weight:600;color:var(--accent-alt);}
+
+/* Original Simulation Styles */
 .stats-grid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px;}
+@media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
 .stat-card {background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #475569;}
 .stat-val {display: block; font-size: 1.5rem; font-weight: 700; font-family: 'Space Mono', monospace;}
 .stat-label {font-size: 0.75rem; text-transform: uppercase; color: #94A3B8; letter-spacing: 1px;}
 
 .day-badge {background: var(--accent); color: #0F172A; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; margin-bottom: 15px; display: inline-block;}
-h1 {font-size: 2.2rem; margin: 0 0 15px 0; color: var(--primary); text-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+h1 {font-size: 2.1rem; margin: 0 0 15px 0; color: var(--primary); text-shadow: 0 2px 4px rgba(0,0,0,0.2);}
 .scenario-text {font-size: 1.15rem; line-height: 1.6; color: #CBD5E1; margin-bottom: 30px; min-height: 80px;}
 
 .choice-list {display: grid; gap: 12px;}
 .choice-btn {
     background: #334155; border: 1px solid #475569; color: white; padding: 18px; text-align: left;
     border-radius: 12px; cursor: pointer; transition: 0.2s; font-size: 1rem; line-height: 1.4;
-    font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600; display: flex; justify-content: space-between; align-items: center; font-family:'Lexend',sans-serif;
 }
 .choice-btn:hover:not(:disabled) {background: var(--primary); border-color: white; transform: scale(1.01); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);}
-.choice-btn:disabled {opacity: 0.4; cursor: not-allowed; transform: none; background: #1e293b; border-color: #334155;}
-.choice-cost {font-family: 'Space Mono', monospace; font-size: 0.9rem; padding: 4px 8px; border-radius: 6px; background: rgba(0,0,0,0.2); margin-left: 15px; white-space: nowrap;}
+.choice-btn:disabled {opacity: 0.38; cursor: not-allowed; transform: none; background: #1e293b; border-color: #334155;}
+.choice-cost {font-family: 'Space Mono', monospace; font-size: 0.9rem; padding: 4px 8px; border-radius: 6px; background: rgba(0,0,0,0.25); margin-left: 15px; white-space: nowrap;}
 .cost-free {color: var(--success);}
 .cost-expensive {color: var(--danger);}
 
 .feedback {margin-top: 25px; padding: 20px; border-radius: 12px; display: none; border-left: 5px solid var(--accent); background: rgba(245, 158, 11, 0.1); font-size: 1.05rem;}
 .next-btn {
-    background: var(--success); color: white; border: none; padding: 18px 30px; 
+    background: var(--success); color: white; border: none; padding: 17px 28px; 
     border-radius: 12px; cursor: pointer; font-weight: 700; margin-top: 20px; width: 100%;
-    font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;
+    font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; font-family:'Lexend',sans-serif;
 }
-.next-btn:hover {opacity: 0.9; transform: translateY(-2px);}
-.hidden {display: none;}
-.glossary {margin-top: 40px; font-size: 0.85rem; color: #94A3B8; border-top: 1px solid #334155; padding-top: 20px; line-height: 1.5;}
-.glossary b {color: var(--accent);}
+.next-btn:hover {opacity: 0.92; transform: translateY(-2px);}
+.hidden {display: none !important;}
+
+.glossary {margin-top: 32px; font-size: 0.88rem; color: #94A3B8; border-top: 1px solid #334155; padding-top: 18px; line-height: 1.55;}
+.glossary-toggle{
+  background:rgba(255,255,255,0.05);border:1px solid #475569;color:var(--accent);
+  padding:8px 14px;border-radius:8px;font-family:'Lexend',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;
+}
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px;}
+.glossary-item{background:rgba(15,23,42,0.55);padding:10px 12px;border-radius:8px;border:1px solid #334155;font-size:0.84rem;color:#CBD5E1;}
+.glossary-item b{color:var(--accent);}
 </style>
 </head>
 <body>
 
 <div class="container">
-    <div id="intro-screen" class="card">
+    <!-- Top Progress Stepper -->
+    <nav class="stepper" aria-label="Lesson Stages">
+        <div class="step-tabs">
+            <button class="step-tab active" id="tab-vocab1" onclick="goToStage('vocab1')">1. Vocab Deck</button>
+            <button class="step-tab" id="tab-vocab2" onclick="goToStage('vocab2')">2. Practice Exercises</button>
+            <button class="step-tab" id="tab-vocab3" onclick="goToStage('vocab3')">3. Nuance &amp; Speaking</button>
+            <button class="step-tab" id="tab-intro" onclick="goToStage('intro')">4. Briefing</button>
+            <button class="step-tab" id="tab-game" onclick="goToStage('game')">5. Simulation</button>
+        </div>
+        <button class="skip-btn" onclick="goToStage('intro')">Skip Warm-Up →</button>
+    </nav>
+
+    <!-- WARM-UP PAGE 1: VOCABULARY STUDY CARDS -->
+    <section id="vocab1-screen" class="card">
+        <span class="stage-pill">Warm-Up Page 1 of 3 • The Culture Boss • B1–B2 Business & Tech</span>
+        <h1>Key Lexicon for the Innovation Summit</h1>
+        <p class="warmup-sub">Before you take charge of the 7-day summit, review these <b>10 essential business, leadership, and tech terms</b> that appear in your upcoming scenarios. Click <b>Mark as Reviewed</b> on each card as you study it.</p>
+        
+        <div class="vocab-toolbar">
+            <span class="vocab-counter" id="vocab-reviewed-count">Reviewed: 0 / 10 terms</span>
+            <button class="action-btn secondary" onclick="markAllReviewed()">Mark All Reviewed ✓</button>
+        </div>
+
+        <div class="vocab-grid" id="vocab-deck-grid"></div>
+
+        <button class="next-btn" onclick="goToStage('vocab2')">Continue to Warm-Up Page 2: Practice Exercises →</button>
+    </section>
+
+    <!-- WARM-UP PAGE 2: MATCHING & CONTEXTUAL CLOZE -->
+    <section id="vocab2-screen" class="card hidden">
+        <span class="stage-pill">Warm-Up Page 2 of 3 • Active Practice</span>
+        <h1>Vocabulary Exercises: Matching &amp; Briefing Cloze</h1>
+        <p class="warmup-sub">Test your recall before Day 1 begins. Complete both interactive tasks below to lock in the terminology.</p>
+
+        <!-- Exercise 1: Interactive Term-Definition Pairing -->
+        <div class="section-block">
+            <h2>Exercise 1: Match the Term to Its Meaning</h2>
+            <p class="section-desc">Click a <b>term</b> on the left, then click its matching <b>definition</b> on the right.</p>
+            <div class="match-layout">
+                <div class="match-col" id="match-terms-col"></div>
+                <div class="match-col" id="match-defs-col"></div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn secondary" onclick="initMatching()">Reset Matching ↻</button>
+            </div>
+            <div class="inline-status" id="match-status">Pairs matched: 0 / 6</div>
+        </div>
+
+        <!-- Exercise 2: Contextual Cloze Memo -->
+        <div class="section-block">
+            <h2>Exercise 2: Pre-Summit Operations Memo (Gap-Fill)</h2>
+            <p class="section-desc">Complete this pre-summit email from the Operations Director by choosing the best word for each gap.</p>
+            <div class="word-bank" id="cloze-word-bank"></div>
+            <div class="cloze-passage" id="cloze-passage-box"></div>
+            <div class="btn-row">
+                <button class="action-btn" onclick="checkCloze()">Check Memo Answers ✓</button>
+                <button class="action-btn secondary" onclick="resetCloze()">Clear Answers ↻</button>
+            </div>
+            <div class="inline-status" id="cloze-status"></div>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+            <button class="action-btn secondary" onclick="goToStage('vocab1')">← Back to Vocab Deck</button>
+            <button class="action-btn" onclick="goToStage('vocab3')">Continue to Warm-Up Page 3: Nuance &amp; Speaking →</button>
+        </div>
+    </section>
+
+    <!-- WARM-UP PAGE 3: SCENARIO NUANCE & SPEAKING PROMPTS -->
+    <section id="vocab3-screen" class="card hidden">
+        <span class="stage-pill">Warm-Up Page 3 of 3 • Judgment &amp; Discussion</span>
+        <h1>Vocabulary in Action &amp; Pre-Shift Discussion</h1>
+        <p class="warmup-sub">Apply your vocabulary to realistic workplace dilemmas, then discuss the warm-up prompts with a partner or group before launching the simulation.</p>
+
+        <div class="section-block">
+            <h2>Exercise 3: Quick Executive Judgment Check</h2>
+            <p class="section-desc">Select the best option in each micro-scenario to get instant feedback.</p>
+            <div id="nuance-quiz-box"></div>
+            <div class="inline-status" id="quiz-score-status">Score: 0 / 4 answered</div>
+        </div>
+
+        <div class="section-block">
+            <h2>Speaking Warm-Up: Partner / Small-Group Discussion</h2>
+            <p class="section-desc">Take 3–5 minutes to discuss these questions using the bold target vocabulary:</p>
+            <ol class="discussion-list" id="discussion-prompts-list"></ol>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+            <button class="action-btn secondary" onclick="goToStage('vocab2')">← Back to Practice Exercises</button>
+        </div>
+        <button class="next-btn" onclick="goToStage('intro')">Warm-Up Complete — Enter Mission Briefing →</button>
+    </section>
+
+    <!-- ORIGINAL INTRO / MISSION BRIEFING SCREEN -->
+    <div id="intro-screen" class="card hidden">
+        <span class="stage-pill">Stage 4 • Mission Briefing</span>
         <h1>Welcome to Teambuilding Week!</h1>
         <p>You have exactly <b>7 days</b> split into <b>14 critical shifts (Mornings & Afternoons)</b> to plan the company's big <b>Innovation Summit</b>! 🚀</p>
         <p>Your goals are simple but challenging:</p>
@@ -63,6 +280,7 @@ h1 {font-size: 2.2rem; margin: 0 0 15px 0; color: var(--primary); text-shadow: 0
         <button class="next-btn" onclick="startSim()">Let's Start Day 1 Morning!</button>
     </div>
 
+    <!-- ORIGINAL SIMULATION SCREEN -->
     <div id="game-screen" class="card hidden">
         <div class="stats-grid">
             <div class="stat-card"><span class="stat-label">Time Progress</span><span id="stat-d" class="stat-val">1/14</span></div>
@@ -83,22 +301,221 @@ h1 {font-size: 2.2rem; margin: 0 0 15px 0; color: var(--primary); text-shadow: 0
         </div>
     </div>
 
+    <!-- ORIGINAL END SCREEN -->
     <div id="end-screen" class="card hidden">
-        <h1 id="end-title">Game Over</h1>
+        <h1 id="end-title">Simulation Complete</h1>
         <p id="end-body"></p>
         <button class="next-btn" onclick="location.reload()">Play Again 🔄</button>
     </div>
 
+    <!-- INTERACTIVE VOCABULARY REFERENCE FOOTER -->
     <div class="glossary">
-        <p><b>Useful Words to Know:</b><br> 
-        <b>Burn Rate:</b> How fast you spend your money. | 
-        <b>Buy-in:</b> Getting people to agree with your plan and support you. | 
-        <b>Bandwidth:</b> The time, energy, and mental space people have to do work. | 
-        <b>Scalability:</b> The ability of a plan or system to grow bigger without breaking down.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span><b>Useful Words to Know:</b> Need a quick reminder while playing?</span>
+            <button class="glossary-toggle" id="glossary-toggle-btn" onclick="toggleGlossary()">Show All 10 Warm-Up Terms ▼</button>
+        </div>
+        <div class="glossary-grid hidden" id="footer-glossary-grid"></div>
     </div>
 </div>
 
 <script>
+const WARMUP_VOCAB = [
+  {
+    "term": "Burn Rate",
+    "pos": "noun",
+    "category": "Finance & Budget",
+    "def": "The speed at which a project or company spends its available money.",
+    "example": "If we book luxury hotels on Day 1, our burn rate will be too high for the rest of the week.",
+    "tip": "Collocation: high / fast / sustainable burn rate"
+  },
+  {
+    "term": "Buy-in",
+    "pos": "noun",
+    "category": "Leadership & People",
+    "def": "Agreement and enthusiastic support from your team or managers for a plan.",
+    "example": "Letting employees vote on the event logo helped build strong buy-in across every department.",
+    "tip": "Collocation: build / get / secure buy-in"
+  },
+  {
+    "term": "Bandwidth",
+    "pos": "noun (uncountable)",
+    "category": "Work & Capacity",
+    "def": "The time, energy, and mental space a person or team has to handle extra work.",
+    "example": "Our developers are busy with client deadlines, so they don't have the bandwidth to build a new app.",
+    "tip": "Collocation: drain / free up / lack bandwidth"
+  },
+  {
+    "term": "Scalability",
+    "pos": "noun",
+    "category": "Systems & Growth",
+    "def": "The ability of a system, tool, or plan to grow bigger without breaking down.",
+    "example": "We need software with strong scalability so 500 attendees can log in at the same time.",
+    "tip": "Adjective form: scalable (a scalable solution)"
+  },
+  {
+    "term": "Cease-and-desist",
+    "pos": "noun / adjective",
+    "category": "Legal & Risk",
+    "def": "A formal legal warning ordering someone to immediately stop an illegal activity.",
+    "example": "Using a rival company's trademarked logo will trigger an immediate cease-and-desist letter.",
+    "tip": "Collocation: issue / receive a cease-and-desist notice"
+  },
+  {
+    "term": "Phishing",
+    "pos": "noun",
+    "category": "Tech & Security",
+    "def": "A cyberattack using fake emails to trick people into clicking dangerous links or sharing passwords.",
+    "example": "The security crisis began when someone clicked a link inside a convincing phishing email.",
+    "tip": "Collocation: fall for a phishing scam / phishing attack"
+  },
+  {
+    "term": "Ransomware",
+    "pos": "noun",
+    "category": "Tech & Security",
+    "def": "Malicious software that locks computer files and demands money to unlock them.",
+    "example": "Ransomware froze all our presentation files right before the keynote rehearsal.",
+    "tip": "Related word: ransom (money demanded by attackers)"
+  },
+  {
+    "term": "Hotfix",
+    "pos": "noun",
+    "category": "Tech & Security",
+    "def": "A quick software repair applied urgently to fix a broken app or critical bug.",
+    "example": "The engineer worked overnight to release a hotfix before the morning sessions started.",
+    "tip": "Collocation: deploy / push / release a hotfix"
+  },
+  {
+    "term": "Counter-propose",
+    "pos": "verb",
+    "category": "Leadership & People",
+    "def": "To suggest a different plan or alternative idea in response to someone else's request.",
+    "example": "Instead of saying 'no' to the CEO's expensive idea, you can counter-propose a digital option.",
+    "tip": "Noun form: a counter-proposal"
+  },
+  {
+    "term": "Trinkets",
+    "pos": "noun (plural)",
+    "category": "Events & Operations",
+    "def": "Cheap, small decorative items or giveaways that have very little real value.",
+    "example": "Attendees usually throw cheap plastic trinkets in the bin before lunch.",
+    "tip": "Synonym: cheap giveaways / novelty items"
+  }
+];
+const MATCHING_ITEMS = [
+  {
+    "term": "Bandwidth",
+    "def": "The time, energy, and mental space people have to take on tasks."
+  },
+  {
+    "term": "Burn Rate",
+    "def": "How fast a team or company spends its available budget."
+  },
+  {
+    "term": "Counter-propose",
+    "def": "To offer a smart alternative idea instead of simply saying yes or no."
+  },
+  {
+    "term": "Hotfix",
+    "def": "An urgent, fast technical patch used to repair a broken app."
+  },
+  {
+    "term": "Ransomware",
+    "def": "A virus that locks company files until criminals are paid."
+  },
+  {
+    "term": "Buy-in",
+    "def": "Genuine agreement and active support from colleagues or bosses."
+  }
+];
+const CLOZE_DATA = {
+  "intro": "Complete this pre-summit email from the Operations Director by choosing the best word for each gap.",
+  "bank": [
+    "burn rate",
+    "buy-in",
+    "bandwidth",
+    "scalability",
+    "phishing",
+    "trinkets"
+  ],
+  "segments": [
+    {
+      "text": "Hi Team,<br><br>With only seven days left until the Innovation Summit, we need to watch our spending closely. Our ",
+      "answer": "burn rate"
+    },
+    {
+      "text": " is already higher than expected after booking the venue. Please avoid wasting money on cheap plastic ",
+      "answer": "trinkets"
+    },
+    {
+      "text": " that guests will just throw away.<br><br>Second, our IT team currently has zero ",
+      "answer": "bandwidth"
+    },
+    {
+      "text": " for extra side projects, so please buy tested software with proven ",
+      "answer": "scalability"
+    },
+    {
+      "text": " rather than building tools from scratch. Also, remind all staff not to open suspicious links\u2014one ",
+      "answer": "phishing"
+    },
+    {
+      "text": " email could lock down our entire network.<br><br>Finally, involve your departments early so we have full ",
+      "answer": "buy-in"
+    },
+    {
+      "text": " before Day 1 begins!",
+      "answer": null
+    }
+  ]
+};
+const NUANCE_QUIZ = [
+  {
+    "q": "1. Your CEO wants a $3,000 ice sculpture, which will ruin your budget. If you suggest a $400 3D hologram instead, what are you doing?",
+    "options": [
+      "You are issuing a cease-and-desist.",
+      "You are counter-proposing a creative alternative.",
+      "You are deploying a hotfix."
+    ],
+    "correct": 1,
+    "explanation": "Correct! To 'counter-propose' means offering a constructive alternative plan rather than bluntly refusing or overspending."
+  },
+  {
+    "q": "2. 'The new workshop platform crashed during testing with 200 users.' Which quality did the software lack?",
+    "options": [
+      "Scalability",
+      "Trinkets",
+      "Ransomware"
+    ],
+    "correct": 0,
+    "explanation": "Right! 'Scalability' is a system's ability to handle growing numbers of users smoothly without crashing."
+  },
+  {
+    "q": "3. Which situation best describes a team running out of 'bandwidth'?",
+    "options": [
+      "The company bank account hits $0.",
+      "Staff are so exhausted from daily tasks that they cannot take on extra planning.",
+      "A competitor steals the company's graphic designs."
+    ],
+    "correct": 1,
+    "explanation": "Spot on! In business English, 'bandwidth' refers to human time, focus, and workload capacity."
+  },
+  {
+    "q": "4. Why is paying criminals during a 'ransomware' attack usually a terrible leadership decision?",
+    "options": [
+      "It only buys cheap plastic trinkets.",
+      "It wires corporate funds to criminals without legal approval and creates huge regulatory trouble.",
+      "It improves employee morale too quickly."
+    ],
+    "correct": 1,
+    "explanation": "Exactly! Paying cybercriminals without legal or executive clearance exposes the company to legal and financial disaster."
+  }
+];
+const DISCUSSION_PROMPTS = [
+  "Think about a busy week at work or school: what drains your personal <b>bandwidth</b> the fastest, and how do you protect your energy?",
+  "When a manager wants to introduce a big change, what is the best way to get genuine <b>buy-in</b> from the team?",
+  "Have you ever seen a company waste money on useless promotional <b>trinkets</b> or poor event planning? What would you have <b>counter-proposed</b> instead?"
+];
+
 const DECISIONS = [
     {
         timeLabel: "Day 1 - Morning: Venue Selection",
@@ -242,17 +659,283 @@ const DECISIONS = [
     }
 ];
 
+// ---------------- NAVIGATION & STEPPER ----------------
+const STAGES = ['vocab1', 'vocab2', 'vocab3', 'intro', 'game'];
+let visitedStages = new Set(['vocab1']);
+
+function goToStage(stage) {
+    visitedStages.add(stage);
+    ['vocab1-screen', 'vocab2-screen', 'vocab3-screen', 'intro-screen', 'game-screen', 'end-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+    });
+
+    STAGES.forEach(s => {
+        const tab = document.getElementById('tab-' + s);
+        tab.classList.remove('active');
+        if (visitedStages.has(s) && s !== stage) {
+            tab.classList.add('completed');
+        }
+    });
+    document.getElementById('tab-' + stage).classList.add('active');
+
+    if (stage === 'game') {
+        startSim();
+    } else {
+        document.getElementById(stage + '-screen').classList.remove('hidden');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------------- PAGE 1: VOCABULARY DECK ----------------
+let reviewedTerms = new Set();
+
+function renderVocabDeck() {
+    const grid = document.getElementById('vocab-deck-grid');
+    grid.innerHTML = '';
+    WARMUP_VOCAB.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card' + (reviewedTerms.has(idx) ? ' mastered' : '');
+        card.id = 'vcard-' + idx;
+        card.innerHTML = `
+            <div>
+                <div class="vc-cat">${item.category}</div>
+                <div class="vc-top">
+                    <span class="vc-term">${item.term}</span>
+                    <span class="vc-pos">${item.pos}</span>
+                </div>
+                <div class="vc-def">${item.def}</div>
+                <div class="vc-ex"><b>Example:</b> "${item.example}"</div>
+                <div class="vc-tip">💡 ${item.tip}</div>
+            </div>
+            <button class="master-btn" onclick="toggleReviewed(${idx})">
+                ${reviewedTerms.has(idx) ? 'Reviewed ✓' : 'Mark as Reviewed'}
+            </button>
+        `;
+        grid.appendChild(card);
+    });
+    updateReviewedCount();
+}
+
+function toggleReviewed(idx) {
+    if (reviewedTerms.has(idx)) {
+        reviewedTerms.delete(idx);
+    } else {
+        reviewedTerms.add(idx);
+    }
+    renderVocabDeck();
+}
+
+function markAllReviewed() {
+    WARMUP_VOCAB.forEach((_, idx) => reviewedTerms.add(idx));
+    renderVocabDeck();
+}
+
+function updateReviewedCount() {
+    document.getElementById('vocab-reviewed-count').innerText = `Reviewed: ${reviewedTerms.size} / ${WARMUP_VOCAB.length} terms`;
+}
+
+// ---------------- PAGE 2A: MATCHING EXERCISE ----------------
+let selectedTermIdx = null;
+let matchedPairs = new Set();
+let shuffledDefs = [];
+
+function shuffleArray(arr) {
+    const copy = arr.map(x => ({ ...x }));
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function initMatching() {
+    selectedTermIdx = null;
+    matchedPairs = new Set();
+    shuffledDefs = shuffleArray(MATCHING_ITEMS.map((m, i) => ({ origIdx: i, def: m.def })));
+    renderMatching();
+}
+
+function renderMatching() {
+    const termsCol = document.getElementById('match-terms-col');
+    const defsCol = document.getElementById('match-defs-col');
+    termsCol.innerHTML = '';
+    defsCol.innerHTML = '';
+
+    MATCHING_ITEMS.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        const isMatched = matchedPairs.has(idx);
+        btn.className = 'match-term-btn' + (selectedTermIdx === idx ? ' selected' : '') + (isMatched ? ' paired' : '');
+        btn.disabled = isMatched;
+        btn.innerHTML = `<span>${item.term}</span><span>${isMatched ? '✓' : '→'}</span>`;
+        btn.onclick = () => {
+            selectedTermIdx = idx;
+            renderMatching();
+        };
+        termsCol.appendChild(btn);
+    });
+
+    shuffledDefs.forEach((dObj, dPos) => {
+        const btn = document.createElement('button');
+        const isMatched = matchedPairs.has(dObj.origIdx);
+        btn.className = 'match-def-btn' + (isMatched ? ' paired' : '');
+        btn.disabled = isMatched;
+        btn.innerText = dObj.def;
+        btn.onclick = () => handleDefClick(dObj.origIdx, btn);
+        defsCol.appendChild(btn);
+    });
+
+    const status = document.getElementById('match-status');
+    if (matchedPairs.size === MATCHING_ITEMS.length) {
+        status.innerText = `🎉 Excellent! All ${MATCHING_ITEMS.length} / ${MATCHING_ITEMS.length} pairs matched!`;
+        status.style.color = 'var(--success)';
+    } else {
+        status.innerText = `Pairs matched: ${matchedPairs.size} / ${MATCHING_ITEMS.length}`;
+        status.style.color = 'var(--accent-alt)';
+    }
+}
+
+function handleDefClick(origIdx, btnEl) {
+    if (selectedTermIdx === null) {
+        document.getElementById('match-status').innerText = '⚠️ First select a bold term on the left!';
+        return;
+    }
+    if (selectedTermIdx === origIdx) {
+        matchedPairs.add(origIdx);
+        selectedTermIdx = null;
+        renderMatching();
+    } else {
+        btnEl.classList.add('wrong-flash');
+        document.getElementById('match-status').innerText = 'Not quite — try another definition for that term!';
+        setTimeout(() => btnEl.classList.remove('wrong-flash'), 500);
+    }
+}
+
+// ---------------- PAGE 2B: CLOZE MEMO ----------------
+function renderCloze() {
+    const bankBox = document.getElementById('cloze-word-bank');
+    bankBox.innerHTML = '<span style="font-size:0.82rem;color:var(--muted);align-self:center;margin-right:4px;">Word Bank:</span>';
+    CLOZE_DATA.bank.forEach(word => {
+        const chip = document.createElement('span');
+        chip.className = 'bank-chip';
+        chip.innerText = word;
+        bankBox.appendChild(chip);
+    });
+
+    const passageBox = document.getElementById('cloze-passage-box');
+    let html = '';
+    let gapIdx = 0;
+    CLOZE_DATA.segments.forEach(seg => {
+        html += seg.text;
+        if (seg.answer !== null) {
+            const optionsHtml = CLOZE_DATA.bank
+                .map(w => `<option value="${w}">${w}</option>`)
+                .join('');
+            html += `<select class="cloze-select" id="cloze-gap-${gapIdx}" data-answer="${seg.answer}">
+                        <option value="">-- choose --</option>
+                        ${optionsHtml}
+                     </select>`;
+            gapIdx++;
+        }
+    });
+    passageBox.innerHTML = html;
+}
+
+function checkCloze() {
+    const selects = document.querySelectorAll('.cloze-select');
+    let correct = 0;
+    selects.forEach(sel => {
+        sel.classList.remove('correct', 'incorrect');
+        if (sel.value === sel.dataset.answer) {
+            sel.classList.add('correct');
+            correct++;
+        } else {
+            sel.classList.add('incorrect');
+        }
+    });
+    const status = document.getElementById('cloze-status');
+    if (correct === selects.length) {
+        status.innerText = `🌟 Perfect score! ${correct} / ${selects.length} gaps completed accurately.`;
+        status.style.color = 'var(--success)';
+    } else {
+        status.innerText = `Score: ${correct} / ${selects.length} correct. Adjust any red boxes and check again!`;
+        status.style.color = 'var(--accent)';
+    }
+}
+
+function resetCloze() {
+    document.querySelectorAll('.cloze-select').forEach(sel => {
+        sel.value = '';
+        sel.classList.remove('correct', 'incorrect');
+    });
+    document.getElementById('cloze-status').innerText = '';
+}
+
+// ---------------- PAGE 3: NUANCE QUIZ & SPEAKING ----------------
+let quizAnswered = {};
+
+function renderNuanceQuiz() {
+    const container = document.getElementById('nuance-quiz-box');
+    container.innerHTML = '';
+    NUANCE_QUIZ.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        const optsHtml = item.options.map((opt, oIdx) => `
+            <button class="quiz-opt-btn" id="qopt-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>
+        `).join('');
+        div.innerHTML = `
+            <p class="quiz-q">${item.q}</p>
+            <div class="quiz-opts">${optsHtml}</div>
+            <div class="quiz-fb" id="qfb-${qIdx}">${item.explanation}</div>
+        `;
+        container.appendChild(div);
+    });
+
+    const discList = document.getElementById('discussion-prompts-list');
+    discList.innerHTML = DISCUSSION_PROMPTS.map(p => `<li>${p}</li>`).join('');
+}
+
+function answerQuiz(qIdx, oIdx) {
+    const item = NUANCE_QUIZ[qIdx];
+    item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qopt-${qIdx}-${idx}`);
+        btn.disabled = true;
+        if (idx === item.correct) btn.classList.add('q-correct');
+        else if (idx === oIdx) btn.classList.add('q-wrong');
+    });
+    document.getElementById(`qfb-${qIdx}`).style.display = 'block';
+    quizAnswered[qIdx] = (oIdx === item.correct);
+
+    const totalAnswered = Object.keys(quizAnswered).length;
+    const totalCorrect = Object.values(quizAnswered).filter(Boolean).length;
+    document.getElementById('quiz-score-status').innerText = `Completed: ${totalAnswered} / ${NUANCE_QUIZ.length} (${totalCorrect} correct)`;
+}
+
+// ---------------- FOOTER GLOSSARY ----------------
+function renderFooterGlossary() {
+    const grid = document.getElementById('footer-glossary-grid');
+    grid.innerHTML = WARMUP_VOCAB.map(v => `
+        <div class="glossary-item"><b>${v.term}:</b> ${v.def}</div>
+    `).join('');
+}
+
+function toggleGlossary() {
+    const grid = document.getElementById('footer-glossary-grid');
+    const btn = document.getElementById('glossary-toggle-btn');
+    const isHidden = grid.classList.toggle('hidden');
+    btn.innerText = isHidden ? 'Show All 10 Warm-Up Terms ▼' : 'Hide Warm-Up Terms ▲';
+}
+
+// ---------------- SIMULATION ENGINE ----------------
 let state = {
-    d: 1, // Current index placeholder for decisions tracking 1 through 14
+    d: 1,
     m: 50,
     b: 5000,
     i: 0
 };
 let choiceLocked = false;
 
-// Robust Fisher-Yates Shuffle Algorithm for randomizing choice arrays cleanly
 function shuffleChoices(array) {
-    let arr = [...array];
+    let arr = array.map(item => ({ ...item }));
     for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -261,8 +944,14 @@ function shuffleChoices(array) {
 }
 
 function startSim() {
-    document.getElementById('intro-screen').classList.add('hidden');
+    ['vocab1-screen', 'vocab2-screen', 'vocab3-screen', 'intro-screen', 'end-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+    });
     document.getElementById('game-screen').classList.remove('hidden');
+
+    STAGES.forEach(s => document.getElementById('tab-' + s).classList.remove('active'));
+    document.getElementById('tab-game').classList.add('active');
+
     state.d = 1;
     state.m = 50;
     state.b = 5000;
@@ -284,7 +973,6 @@ function renderShift() {
     const list = document.getElementById('choice-list');
     list.innerHTML = '';
     
-    // Process choices through Fisher-Yates shuffle engine to avoid position bias
     const shuffled = shuffleChoices(currentDecision.choices);
 
     shuffled.forEach(c => {
@@ -296,7 +984,6 @@ function renderShift() {
         
         btn.innerHTML = `<span>${c.text}</span> <span class="choice-cost ${costClass}">${costLabel}</span>`;
         
-        // Block choices that exceed available budget metrics
         if (c.cost > state.b) {
             btn.disabled = true;
             btn.title = "Action exceeds your remaining budget resources!";
@@ -330,7 +1017,6 @@ function handleChoice(c) {
 
     updateStats();
 
-    // Trigger instant evaluation checks
     if (c.isGameOver) {
         setTimeout(() => triggerGameOver(c.fb), 1200);
     } else if (state.m <= 5) {
@@ -386,6 +1072,13 @@ function endSim() {
     document.getElementById('end-title').innerText = rank;
     document.getElementById('end-body').innerText = `${msg}\n\n🏆 Final Metrics -> Morale Score: ${state.m} | Innovation Index: ${state.i} | Leftover Capital: $${state.b}`;
 }
+
+// Initialize warm-up modules on load
+renderVocabDeck();
+initMatching();
+renderCloze();
+renderNuanceQuiz();
+renderFooterGlossary();
 </script>
 </body>
 </html>
