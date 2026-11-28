@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Manager Challenge (A2/B1): IT & Engineering Firm</title>
+    <style>
+        :root {
+            --bg-tech: #0f172a;
+            --card-bg: #ffffff;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --primary-light: #e0f2fe;
+            --warning-amber: #d97706;
+            --success-green: #16a34a;
+            --info-blue: #2563eb;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --error-red: #dc2626;
+            --speak-purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-tech);
+            background-image: radial-gradient(#334155 1.5px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 860px;
+            border-radius: 14px;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+            padding: 32px;
+            border: 3px solid var(--primary);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .level-pill {
+            background-color: var(--primary-light);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--text-dark);
+        }
+
+        .scenario-box {
+            margin-bottom: 20px;
+        }
+
+        .scenario-text {
+            font-size: 1.08rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .speaking-prompt {
+            background-color: #f3e8ff;
+            border: 2px dashed var(--speak-purple);
+            color: #581c87;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.96rem;
+            line-height: 1.45;
+        }
+
+        .feedback-banner {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.97rem;
+            line-height: 1.5;
+            display: none;
+            border-left: 5px solid;
+        }
+
+        .feedback-banner.success {
+            background-color: #f0fdf4;
+            color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .feedback-banner.info-blue {
+            background-color: #f0f9ff;
+            color: var(--info-blue);
+            border-color: var(--info-blue);
+        }
+
+        .feedback-banner.warning {
+            background-color: #fffbeb;
+            color: var(--warning-amber);
+            border-color: var(--warning-amber);
+        }
+
+        .feedback-banner.error {
+            background-color: #fef2f2;
+            color: var(--error-red);
+            border-color: var(--error-red);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.45;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .btn-action {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 26px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            display: inline-block;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            margin-left: 10px;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-score {
+            font-size: 2.1rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 11px;
+            background: var(--primary);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .badge.emergency-badge {
+            background: var(--error-red);
+        }
+
+        /* Landing Screen */
+        .landing-card {
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .landing-card h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin: 10px 0 16px;
+        }
+
+        .landing-card p {
+            font-size: 1.03rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .role-summary-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .role-summary-box h3 {
+            font-size: 1rem;
+            color: var(--primary-hover);
+            margin-bottom: 8px;
+        }
+
+        .role-summary-box ul {
+            padding-left: 20px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* Warm-Up Vocabulary Section */
+        .warmup-section {
+            margin-bottom: 24px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .warmup-section h3 {
+            color: var(--primary-hover);
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .warmup-instructions {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .vocab-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vocab-row:last-child {
+            border-bottom: none;
+        }
+
+        .vocab-word {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .vocab-select, .gap-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .gap-select {
+            width: auto;
+            min-width: 155px;
+            display: inline-block;
+            margin: 2px 4px;
+            padding: 6px 10px;
+        }
+
+        .gap-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        .gap-item:last-child {
+            border-bottom: none;
+        }
+
+        .correct-field {
+            border-color: var(--success-green) !important;
+            background-color: #f0fdf4 !important;
+            color: #14532d !important;
+        }
+
+        .incorrect-field {
+            border-color: var(--error-red) !important;
+            background-color: #fef2f2 !important;
+            color: #7f1d1d !important;
+        }
+
+        @media (max-width: 620px) {
+            .game-container {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 1.25rem;
+            }
+            .vocab-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <header id="game-header" class="hidden">
+        <div class="header-title-group">
+            <h1>Office Manager Challenge</h1>
+            <span class="level-pill">CEFR A2 / B1</span>
+        </div>
+        <div class="status-bar" id="status-bar">
+            <span>Step: <span id="decision-count">Warm-Up</span></span>
+            <span>Score: <span id="score-display">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-body">
+        <!-- LANDING SCREEN -->
+        <div id="landing-screen" class="landing-card">
+            <span class="level-pill">CEFR A2 / B1 • BUSINESS ENGLISH ROLE-PLAY</span>
+            <h2>Welcome to Apex Tech &amp; Engineering!</h2>
+            <p>You are the <strong>Office Manager</strong> at a growing IT and engineering firm with 35 staff members. Every day, you welcome clients, help software developers and hardware engineers, manage office supplies, and handle urgent building or security problems.</p>
+
+            <div class="role-summary-box">
+                <h3>How This Activity Works:</h3>
+                <ul>
+                    <li><strong>Step 1 — Warm-Up Vocabulary:</strong> Practice 6 essential office &amp; tech workplace words and complete 4 realistic sentences before starting your week.</li>
+                    <li><strong>Step 2 — 10-Step Work Week:</strong> Handle real situations from Monday morning to Friday afternoon.</li>
+                    <li><strong>Speaking Practice:</strong> Read your chosen answer <strong>out loud</strong> before you click!</li>
+                </ul>
+            </div>
+
+            <button class="btn-action" onclick="startWarmup()">Start Warm-Up Vocabulary</button>
+            <button class="btn-secondary" onclick="startWorkWeek()">Skip to Monday Morning</button>
+        </div>
+
+        <!-- WARM-UP VOCABULARY SCREEN -->
+        <div id="warmup-screen" class="hidden">
+            <span class="badge">Pre-Game Warm-Up • Key Office Vocabulary</span>
+            <p class="scenario-text">Before your work week begins, review these 6 important words you will use as an Office Manager in an IT &amp; engineering firm.</p>
+
+            <!-- PART A: MATCHING -->
+            <div class="warmup-section">
+                <h3>Part A: Match the Word to Its Meaning</h3>
+                <p class="warmup-instructions">Choose the correct definition for each workplace word.</p>
+                <div id="vocab-match-container"></div>
+            </div>
+
+            <!-- PART B: GAP-FILL -->
+            <div class="warmup-section">
+                <h3>Part B: Complete the Office Sentences</h3>
+                <p class="warmup-instructions">Select the best word to complete each sentence.</p>
+                <div id="vocab-gap-container"></div>
+            </div>
+
+            <div class="speaking-prompt">
+                🗣️ <strong>Speaking Warm-Up:</strong> After checking your answers, read all 4 completed sentences in Part B <strong>out loud</strong> clearly and confidently!
+            </div>
+
+            <div id="warmup-feedback" class="feedback-banner"></div>
+
+            <button class="btn-action" onclick="checkWarmup()">Check Vocabulary</button>
+            <button class="btn-secondary" onclick="startWorkWeek()">Continue to Monday Morning &rarr;</button>
+        </div>
+
+        <!-- GAMEPLAY & FINAL SCREEN -->
+        <div id="gameplay-screen" class="hidden">
+            <div id="feedback" class="feedback-banner"></div>
+
+            <div class="scenario-box">
+                <span class="badge" id="location-badge">Situation 1/10: Monday Morning</span>
+                <div class="scenario-text" id="scenario-text">Loading scenario...</div>
+                <div class="speaking-prompt" id="speaking-prompt">🗣️ <strong>Speaking Task:</strong> Read your chosen answer out loud before clicking!</div>
+            </div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <button id="restart-btn" class="btn-action hidden" onclick="resetToLanding()">Play Again</button>
+        </div>
+    </main>
+</div>
+
+<script>
+const warmupVocab = [
+    {
+        id: "v1",
+        word: "1. reception",
+        answer: "The front desk area where visitors arrive and sign in",
+        distractors: [
+            "A special room where big servers and computers are kept cool",
+            "A small plastic card that opens locked office doors"
+        ]
+    },
+    {
+        id: "v2",
+        word: "2. keycard",
+        answer: "A small plastic card used to unlock security doors",
+        distractors: [
+            "A delivery company that brings packages quickly",
+            "The total money a company plans to spend each month"
+        ]
+    },
+    {
+        id: "v3",
+        word: "3. budget",
+        answer: "The total amount of money available to spend",
+        distractors: [
+            "The front desk area where visitors arrive and sign in",
+            "Regular repairs that keep machines and rooms working well"
+        ]
+    },
+    {
+        id: "v4",
+        word: "4. courier",
+        answer: "A company or person that delivers urgent packages",
+        distractors: [
+            "An extra plan or machine ready if the main one breaks",
+            "A small plastic card used to unlock security doors"
+        ]
+    },
+    {
+        id: "v5",
+        word: "5. maintenance",
+        answer: "Work that keeps machines, air conditioning, and offices working properly",
+        distractors: [
+            "The total amount of money available to spend",
+            "A company or person that delivers urgent packages"
+        ]
+    },
+    {
+        id: "v6",
+        word: "6. backup",
+        answer: "An extra plan, file, or device ready when the main one fails",
+        distractors: [
+            "Work that keeps machines, air conditioning, and offices working properly",
+            "The front desk area where visitors arrive and sign in"
+        ]
+    }
+];
+
+const warmupGaps = [
+    {
+        id: "g1",
+        before: "All guests must sign in at ",
+        after: " and wear a visitor badge before entering the engineering lab.",
+        answer: "reception",
+        options: ["reception", "budget", "courier"]
+    },
+    {
+        id: "g2",
+        before: "When the big printer broke, we used the small printer upstairs as a ",
+        after: " solution.",
+        answer: "backup",
+        options: ["keycard", "backup", "maintenance"]
+    },
+    {
+        id: "g3",
+        before: "Our office ",
+        after: " for this month is full, so we will order the new chairs next month.",
+        answer: "budget",
+        options: ["courier", "reception", "budget"]
+    },
+    {
+        id: "g4",
+        before: "I called building ",
+        after: " immediately because the air conditioning in the server room stopped working.",
+        answer: "maintenance",
+        options: ["maintenance", "keycard", "backup"]
+    }
+];
+
+const gameData = {
+    sit_1: {
+        location: "Situation 1/10: Monday – 08:45 AM (Early Client Arrival)",
+        text: "Two hardware clients arrive 15 minutes early for a meeting with your lead engineer, but the meeting room still has coffee cups and papers from yesterday. How do you greet them?",
+        prompt: "🗣️ Practice out loud: Say a warm hello, offer them a seat, and explain the short wait politely.",
+        options: [
+            {
+                text: "'Good morning! Welcome to our office. Please have a seat in reception and enjoy a coffee. The meeting room will be ready in five minutes.'",
+                score: 3,
+                next: "sit_2",
+                feedback: "Excellent! Warm, polite, and reassuring. Giving a clear 5-minute time estimate makes clients feel well looked after."
+            },
+            {
+                text: "'Hello. Please sit here for a moment while I clear the meeting table for your appointment.'",
+                score: 2,
+                next: "sit_2",
+                feedback: "Clear and polite, though offering a drink and giving an exact time makes the welcome even better."
+            },
+            {
+                text: "'Sorry, I forgot you were coming early! I am very busy, so just wait anywhere you find space.'",
+                score: 1,
+                next: "sit_2",
+                feedback: "Too apologetic and disorganized. Stay calm and guide visitors clearly."
+            },
+            {
+                text: "'Hi. The room is messy right now and the engineer is not ready, so come back in ten minutes.'",
+                score: -1,
+                next: "sit_2",
+                feedback: "Too direct and unwelcoming! Never tell clients a room is 'messy' or send them away."
+            }
+        ]
+    },
+
+    sit_2: {
+        location: "Situation 2/10: Monday – 02:00 PM (New Employee Onboarding)",
+        text: "A new junior software developer starts today and looks nervous because they do not have their laptop or door keycard yet. How do you help them?",
+        prompt: "🗣️ Practice out loud: Welcome the new worker clearly and explain the next steps.",
+        options: [
+            {
+                text: "'Welcome to the team! Let me show you your desk first. I am activating your keycard now, and IT will bring your laptop at 2:30 PM.'",
+                score: 3,
+                next: "sit_3",
+                feedback: "Great leadership! You gave a warm welcome, solved the keycard issue, and provided a clear time for the laptop."
+            },
+            {
+                text: "'Welcome! Here is our office handbook to read at that empty desk until IT is ready.'",
+                score: 2,
+                next: "sit_3",
+                feedback: "Helpful, though giving an exact time when IT will arrive reduces first-day stress much better."
+            },
+            {
+                text: "'Hi! IT forgot to prepare your computer today, so you probably cannot do much work until tomorrow.'",
+                score: 1,
+                next: "sit_3",
+                feedback: "Blaming IT makes the firm look disorganized. Focus on what you can set up right now."
+            },
+            {
+                text: "'Good morning. Please ask the other developers where to sit because I have too many emails to answer.'",
+                score: -1,
+                next: "sit_3",
+                feedback: "Unhelpful! Helping new staff feel comfortable on Day 1 is a key part of your job."
+            }
+        ]
+    },
+
+    sit_3: {
+        location: "Situation 3/10: Tuesday – 10:30 AM (Broken Office Printer)",
+        text: "The large engineering printer jams right before two mechanical engineers need to print drawings for a client review. What do you say and do?",
+        prompt: "🗣️ Practice out loud: Explain the problem calmly and offer a fast backup solution.",
+        options: [
+            {
+                text: "'I see there is a paper jam error. I am calling printer maintenance now. While we wait, you can send your drawings to our backup printer upstairs.'",
+                score: 3,
+                next: "sit_4",
+                feedback: "Fantastic problem solving! You arranged the repair AND gave an immediate backup option so the engineers meet their deadline."
+            },
+            {
+                text: "'The printer is broken. I will send a message to the repair company right now so they can fix it this afternoon.'",
+                score: 2,
+                next: "sit_4",
+                feedback: "Good action, but offering an immediate backup printer helps the engineers print their drawings right away."
+            },
+            {
+                text: "'This machine breaks every week! Nobody ever takes care of the equipment in this office.'",
+                score: 1,
+                next: "sit_4",
+                feedback: "Complaining does not help the engineers. Stay calm and focus on a quick fix."
+            },
+            {
+                text: "'I do not know how to fix machines. You are engineers, so you should repair it yourselves.'",
+                score: -1,
+                next: "sit_4",
+                feedback: "Rude and unprofessional! Always coordinate equipment support calmly."
+            }
+        ]
+    },
+
+    sit_4: {
+        location: "Situation 4/10: Tuesday – 03:30 PM (Noisy Open-Plan Office)",
+        text: "Two software developers tell you they cannot concentrate because the sales team is talking loudly near their desks. How do you handle this?",
+        prompt: "🗣️ Practice out loud: Show understanding and offer a fair, practical solution.",
+        options: [
+            {
+                text: "'I understand it is hard to focus right now. I will ask the sales team to use the small meeting room for their afternoon calls.'",
+                score: 3,
+                next: "sit_5",
+                feedback: "Well balanced! You respected the developers' focus and offered a constructive space for the sales team."
+            },
+            {
+                text: "'Please wear headphones for the rest of today, and I will check the meeting room schedule for tomorrow.'",
+                score: 2,
+                next: "sit_5",
+                feedback: "Polite and practical, though moving loud calls into an empty room right now solves the issue faster."
+            },
+            {
+                text: "'Yes, this office is always very loud! Everyone talks way too much in the afternoon.'",
+                score: 1,
+                next: "sit_5",
+                feedback: "Agreeing with the complaint without taking action leaves the problem unsolved."
+            },
+            {
+                text: "'Tell them to be quiet yourselves. You are adults and I am not your school teacher.'",
+                score: -1,
+                next: "sit_5",
+                feedback: "Too aggressive! An office manager helps keep shared workspaces productive and peaceful."
+            }
+        ]
+    },
+
+    sit_5: {
+        isEmergency: true,
+        location: "Situation 5/10: Wednesday – 09:15 AM (EMERGENCY: Server Room Overheating)",
+        text: "BIG PROBLEM: A temperature alarm rings! The air conditioning in the server room has stopped working, and the room is getting dangerously hot. If the servers overheat, all engineering work stops. What do you do right now?",
+        prompt: "🗣️ Practice out loud: Act quickly, contact the right specialists, and protect the equipment.",
+        options: [
+            {
+                text: "Call the IT manager immediately, contact building maintenance for urgent repair, and place a fan by the open door to cool the room safely.",
+                score: 3,
+                next: "sit_6",
+                survive: true,
+                feedback: "Hero action! Fast escalation to IT and building maintenance plus immediate cooling saved the company's servers."
+            },
+            {
+                text: "Send an urgent message to the IT manager and call building maintenance to check the air conditioning this morning.",
+                score: 2,
+                next: "sit_6",
+                survive: true,
+                feedback: "Good, fast escalation! Adding temporary cooling while waiting makes the response even safer."
+            },
+            {
+                text: "Post a message in the general office chat asking if anyone knows why the server room alarm is ringing.",
+                score: 1,
+                next: "sit_6",
+                survive: true,
+                feedback: "Too slow for an emergency! Contact IT and maintenance directly instead of asking everyone."
+            },
+            {
+                text: "Turn off the noisy alarm so the developers can work in peace, and check the room at 5:00 PM.",
+                score: 0,
+                survive: false,
+                failReason: "CRITICAL OFFICE FAILURE: Turning off a temperature alarm caused the servers to overheat and shut down all company work!"
+            }
+        ]
+    },
+
+    sit_6: {
+        location: "Situation 6/10: Wednesday – 02:30 PM (Office Budget Request)",
+        text: "A senior engineer asks you to order three expensive ergonomic chairs and new monitors this week. Your office budget for this month is already full. How do you answer?",
+        prompt: "🗣️ Practice out loud: Explain the budget limit politely and give a clear plan for next month.",
+        options: [
+            {
+                text: "'That is a great idea for team comfort, but our budget for this month is full. I will put them at the top of next month’s order list.'",
+                score: 3,
+                next: "sit_7",
+                feedback: "Great budget control! You validated their request, stated the limit clearly, and committed to next month."
+            },
+            {
+                text: "'We cannot buy them this week, so please send me an email reminder next month and I will check again.'",
+                score: 2,
+                next: "sit_7",
+                feedback: "Polite, though adding the items to your own order list shows stronger organization."
+            },
+            {
+                text: "'Okay, I will buy them today on the company card and hope the finance director does not ask questions.'",
+                score: 1,
+                next: "sit_7",
+                feedback: "Risky! Going over budget without approval creates financial trouble."
+            },
+            {
+                text: "'No way! Those chairs cost far too much money. Use your old chair and stop asking.'",
+                score: -1,
+                next: "sit_7",
+                feedback: "Rude refusal! Always explain budget rules politely and offer a future date."
+            }
+        ]
+    },
+
+    sit_7: {
+        location: "Situation 7/10: Thursday – 11:00 AM (Visitor Security Rule)",
+        text: "An external technician walks past reception toward the engineering lab without signing in or wearing a visitor badge. How do you stop them?",
+        prompt: "🗣️ Practice out loud: Stop the visitor politely and explain the safety rule clearly.",
+        options: [
+            {
+                text: "'Excuse me! For safety and security rules, all visitors must sign in at reception and wear a visitor badge. Let me help you with that now.'",
+                score: 3,
+                next: "sit_8",
+                feedback: "Spot on! Polite, firm, and helpful—explaining *why* the rule exists makes visitors cooperate happily."
+            },
+            {
+                text: "'Hello! Please come back to the front desk so I can give you a visitor badge first.'",
+                score: 2,
+                next: "sit_8",
+                feedback: "Polite and clear, though mentioning safety rules adds professional authority."
+            },
+            {
+                text: "'Sorry to bother you, maybe you did not see the sign, could you possibly come back to reception?'",
+                score: 1,
+                next: "sit_8",
+                feedback: "Too hesitant! Security rules require clear, confident communication."
+            },
+            {
+                text: "'Hey! Stop right there! You are not allowed to walk into our engineering rooms!'",
+                score: -1,
+                next: "sit_8",
+                feedback: "Too aggressive! Keep a calm, welcoming tone even when enforcing rules."
+            }
+        ]
+    },
+
+    sit_8: {
+        location: "Situation 8/10: Thursday – 03:00 PM (Delayed Courier Delivery)",
+        text: "A hardware engineer asks if their prototype parts have arrived, but the courier tracking shows a traffic delay until 4:30 PM. What do you say?",
+        prompt: "🗣️ Practice out loud: Give an honest update with the exact time and promise to message them.",
+        options: [
+            {
+                text: "'The courier is delayed by heavy traffic. I checked the tracking, and it will arrive around 4:30 PM. I will message you as soon as it gets to reception.'",
+                score: 3,
+                next: "sit_9",
+                feedback: "Excellent communication! Giving the reason, exact arrival time, and a promise to notify them builds strong trust."
+            },
+            {
+                text: "'It is not at reception yet, but it should arrive later this afternoon. I will let you know.'",
+                score: 2,
+                next: "sit_9",
+                feedback: "Helpful, though sharing the exact 4:30 PM tracking time helps the engineer plan their work."
+            },
+            {
+                text: "'I have no idea where your box is. Maybe the courier will bring it tomorrow morning.'",
+                score: 1,
+                next: "sit_9",
+                feedback: "Unhelpful! Always check the tracking information before answering."
+            },
+            {
+                text: "'I do not drive the delivery van! Please stop coming to my desk every hour.'",
+                score: -1,
+                next: "sit_9",
+                feedback: "Angry and unprofessional! Engineers depend on deliveries for project deadlines."
+            }
+        ]
+    },
+
+    sit_9: {
+        isEmergency: true,
+        location: "Situation 9/10: Friday – 09:30 AM (EMERGENCY: Password Security Leak)",
+        text: "DANGER: While tidying the office kitchen, you find a printed sheet with the company Wi-Fi and server admin passwords left next to the coffee machine—and two external visitors are having a tour nearby! What do you do right now?",
+        prompt: "🗣️ Practice out loud: Protect sensitive company information fast and notify IT security.",
+        options: [
+            {
+                text: "Pick up the sheet immediately, put it in a locked drawer, and tell the IT manager right away so they can change the passwords.",
+                score: 3,
+                next: "sit_10",
+                survive: true,
+                feedback: "Danger prevented! Removing the paper immediately and asking IT to reset the passwords protects the entire firm."
+            },
+            {
+                text: "Take the paper back to your desk and send a message to the IT team asking whose sheet it is.",
+                score: 2,
+                next: "sit_10",
+                survive: true,
+                feedback: "Good first step removing the sheet, though asking IT to reset exposed passwords immediately is safer."
+            },
+            {
+                text: "Turn the paper face-down on the kitchen table and send an email reminding staff not to leave notes in the kitchen.",
+                score: 1,
+                next: "sit_10",
+                survive: true,
+                feedback: "Too risky! Leaving passwords in a public kitchen puts company systems in danger."
+            },
+            {
+                text: "Leave the paper on the table because visitors would never try to log into company computers anyway.",
+                score: 0,
+                survive: false,
+                failReason: "CRITICAL SECURITY FAILURE: Leaving admin passwords in a public area breaks basic safety rules and puts client data at risk!"
+            }
+        ]
+    },
+
+    sit_10: {
+        location: "Situation 10/10: Friday – 04:30 PM (Weekly Director Check-In)",
+        text: "You have a 5-minute end-of-week meeting with the Managing Director. How do you finish your weekly operations update?",
+        prompt: "🗣️ Practice out loud: Give a clear, positive summary of results and next week's plan.",
+        options: [
+            {
+                text: "'To summarize, our new developer has all equipment, the server room cooling is fixed, and next month’s supply order is ready for your approval.'",
+                score: 3,
+                next: "finish",
+                feedback: "Executive-level summary! Clear, concise, results-focused, and sets up next week smoothly."
+            },
+            {
+                text: "'Everything is under control now. We fixed the printer and the air conditioning, so we are ready for Monday.'",
+                score: 2,
+                next: "finish",
+                feedback: "Good positive summary, though mentioning next week's supply approval makes it even stronger."
+            },
+            {
+                text: "'I worked very hard every single day this week and I am quite tired, so I hope next week is quieter.'",
+                score: 1,
+                next: "finish",
+                feedback: "Too personal for a director update. Focus on completed tasks and next steps."
+            },
+            {
+                text: "'This week was terrible and everyone complained about the printer, the noise, and the budget.'",
+                score: -1,
+                next: "finish",
+                feedback: "Too negative! Directors want solutions and clear status updates, not complaints."
+            }
+        ]
+    }
+};
+
+let currentScore = 0;
+let decisionCount = 0;
+let currentNodeKey = "sit_1";
+
+const landingScreenEl = document.getElementById('landing-screen');
+const warmupScreenEl = document.getElementById('warmup-screen');
+const gameplayScreenEl = document.getElementById('gameplay-screen');
+const gameHeaderEl = document.getElementById('game-header');
+
+const scenarioTextEl = document.getElementById('scenario-text');
+const speakingPromptEl = document.getElementById('speaking-prompt');
+const optionsContainerEl = document.getElementById('options-container');
+const scoreDisplayEl = document.getElementById('score-display');
+const decisionCountEl = document.getElementById('decision-count');
+const locationBadgeEl = document.getElementById('location-badge');
+const feedbackEl = document.getElementById('feedback');
+const restartBtnEl = document.getElementById('restart-btn');
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function renderWarmup() {
+    const matchContainer = document.getElementById('vocab-match-container');
+    const gapContainer = document.getElementById('vocab-gap-container');
+    matchContainer.innerHTML = '';
+    gapContainer.innerHTML = '';
+
+    warmupVocab.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'vocab-row';
+
+        const label = document.createElement('div');
+        label.className = 'vocab-word';
+        label.textContent = item.word;
+
+        const select = document.createElement('select');
+        select.className = 'vocab-select';
+        select.id = item.id;
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- Select definition --';
+        select.appendChild(defaultOpt);
+
+        const choices = shuffleArray([item.answer, ...item.distractors]);
+        choices.forEach(choiceText => {
+            const opt = document.createElement('option');
+            opt.value = choiceText;
+            opt.textContent = choiceText;
+            select.appendChild(opt);
+        });
+
+        row.appendChild(label);
+        row.appendChild(select);
+        matchContainer.appendChild(row);
+    });
+
+    warmupGaps.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gap-item';
+
+        const select = document.createElement('select');
+        select.className = 'gap-select';
+        select.id = item.id;
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- word --';
+        select.appendChild(defaultOpt);
+
+        shuffleArray(item.options).forEach(optWord => {
+            const opt = document.createElement('option');
+            opt.value = optWord;
+            opt.textContent = optWord;
+            select.appendChild(opt);
+        });
+
+        div.appendChild(document.createTextNode(`${idx + 1}. ${item.before}`));
+        div.appendChild(select);
+        div.appendChild(document.createTextNode(item.after));
+        gapContainer.appendChild(div);
+    });
+}
+
+function startWarmup() {
+    landingScreenEl.classList.add('hidden');
+    gameplayScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    warmupScreenEl.classList.remove('hidden');
+
+    decisionCountEl.textContent = 'Warm-Up';
+    scoreDisplayEl.textContent = '0';
+    document.getElementById('warmup-feedback').style.display = 'none';
+
+    renderWarmup();
+}
+
+function checkWarmup() {
+    let correctCount = 0;
+    const totalItems = warmupVocab.length + warmupGaps.length;
+
+    warmupVocab.forEach(item => {
+        const sel = document.getElementById(item.id);
+        sel.classList.remove('correct-field', 'incorrect-field');
+        if (sel.value === item.answer) {
+            sel.classList.add('correct-field');
+            correctCount++;
+        } else {
+            sel.classList.add('incorrect-field');
+        }
+    });
+
+    warmupGaps.forEach(item => {
+        const sel = document.getElementById(item.id);
+        sel.classList.remove('correct-field', 'incorrect-field');
+        if (sel.value === item.answer) {
+            sel.classList.add('correct-field');
+            correctCount++;
+        } else {
+            sel.classList.add('incorrect-field');
+        }
+    });
+
+    const fb = document.getElementById('warmup-feedback');
+    fb.style.display = 'block';
+    if (correctCount === totalItems) {
+        fb.className = 'feedback-banner success';
+        fb.textContent = `Perfect! ${correctCount} / ${totalItems} correct. Now read the 4 sentences in Part B out loud, then click "Continue to Monday Morning"!`;
+    } else {
+        fb.className = 'feedback-banner warning';
+        fb.textContent = `You got ${correctCount} / ${totalItems} correct. Fix the red boxes and try again, or click "Continue to Monday Morning" when ready!`;
+    }
+}
+
+function startWorkWeek() {
+    landingScreenEl.classList.add('hidden');
+    warmupScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    gameplayScreenEl.classList.remove('hidden');
+
+    currentScore = 0;
+    decisionCount = 0;
+    currentNodeKey = "sit_1";
+
+    scoreDisplayEl.textContent = currentScore;
+    decisionCountEl.textContent = "0 / 10";
+
+    feedbackEl.style.display = 'none';
+    speakingPromptEl.classList.remove('hidden');
+    restartBtnEl.classList.add('hidden');
+
+    renderNode(currentNodeKey);
+}
+
+function resetToLanding() {
+    gameplayScreenEl.classList.add('hidden');
+    warmupScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.add('hidden');
+    landingScreenEl.classList.remove('hidden');
+}
+
+function renderNode(nodeKey) {
+    if (nodeKey === "finish") {
+        renderFinalResults();
+        return;
+    }
+
+    const node = gameData[nodeKey];
+    if (!node) return;
+
+    locationBadgeEl.textContent = node.location;
+    if (node.isEmergency) {
+        locationBadgeEl.classList.add('emergency-badge');
+    } else {
+        locationBadgeEl.classList.remove('emergency-badge');
+    }
+
+    scenarioTextEl.textContent = node.text;
+    speakingPromptEl.innerHTML = node.prompt || "🗣️ <strong>Speaking Task:</strong> Read your chosen option out loud before clicking!";
+    speakingPromptEl.classList.remove('hidden');
+    optionsContainerEl.innerHTML = '';
+
+    const shuffledOptions = shuffleArray(node.options);
+    shuffledOptions.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option';
+        btn.textContent = option.text;
+        btn.onclick = (e) => handleChoice(option, node, e.target);
+        optionsContainerEl.appendChild(btn);
+    });
+}
+
+function handleChoice(option, currentNode, targetBtn) {
+    feedbackEl.style.display = 'block';
+    feedbackEl.textContent = option.feedback || option.failReason;
+
+    if (option.score === -1) {
+        currentScore -= 1;
+        scoreDisplayEl.textContent = currentScore;
+        feedbackEl.className = 'feedback-banner error';
+        if (targetBtn) {
+            targetBtn.disabled = true;
+            targetBtn.style.opacity = '0.5';
+            targetBtn.style.cursor = 'not-allowed';
+        }
+        return;
+    }
+
+    if (currentNode.isEmergency) {
+        decisionCount++;
+        decisionCountEl.textContent = `${decisionCount} / 10`;
+
+        if (!option.survive) {
+            locationBadgeEl.textContent = "CRITICAL OFFICE FAILURE";
+            locationBadgeEl.classList.add('emergency-badge');
+            scenarioTextEl.textContent = option.failReason;
+            speakingPromptEl.classList.add('hidden');
+            optionsContainerEl.innerHTML = '';
+
+            feedbackEl.className = 'feedback-banner error';
+            restartBtnEl.classList.remove('hidden');
+            return;
+        } else {
+            currentScore += option.score;
+            scoreDisplayEl.textContent = currentScore;
+            feedbackEl.className = 'feedback-banner success';
+            currentNodeKey = option.next;
+            renderNode(currentNodeKey);
+            return;
+        }
+    }
+
+    currentScore += option.score;
+    decisionCount++;
+
+    scoreDisplayEl.textContent = currentScore;
+    decisionCountEl.textContent = `${decisionCount} / 10`;
+
+    if (option.score === 3) {
+        feedbackEl.className = 'feedback-banner success';
+    } else if (option.score === 2) {
+        feedbackEl.className = 'feedback-banner info-blue';
+    } else {
+        feedbackEl.className = 'feedback-banner warning';
+    }
+
+    currentNodeKey = option.next;
+    renderNode(currentNodeKey);
+}
+
+function renderFinalResults() {
+    optionsContainerEl.innerHTML = '';
+    speakingPromptEl.classList.add('hidden');
+    feedbackEl.style.display = 'none';
+    locationBadgeEl.classList.remove('emergency-badge');
+    locationBadgeEl.textContent = "Week Completed: Friday Evening";
+
+    let bandTitle = "";
+    let bandDescription = "";
+
+    if (currentScore >= 25) {
+        bandTitle = "Band 1: Senior Office & Operations Manager (25–30 Points)";
+        bandDescription = "Outstanding work! You handled clients, engineers, budgets, and emergencies calmly using clear, polite A2/B1 business English.";
+    } else if (currentScore >= 18) {
+        bandTitle = "Band 2: Competent Office Coordinator (18–24 Points)";
+        bandDescription = "Good job! You kept the office running smoothly. Practice giving clear timelines and proactive backup solutions to reach the top level.";
+    } else if (currentScore >= 11) {
+        bandTitle = "Band 3: Junior Office Assistant (11–17 Points)";
+        bandDescription = "You completed the week, though some responses were too brief or hesitant. Review the feedback and practice speaking the +3 point answers out loud.";
+    } else {
+        bandTitle = "Band 4: Unprepared Office Trainee (Under 11 Points)";
+        bandDescription = "Your week had several communication and organization problems. Review the warm-up vocabulary, practice speaking politely, and try again!";
+    }
+
+    scenarioTextEl.innerHTML = `
+        <h2>Work Week Completed!</h2>
+        <div class="final-score">Final Score: ${currentScore} / 30 pts</div>
+        <p style="margin-bottom: 12px;"><strong>${bandTitle}</strong></p>
+        <p style="line-height: 1.6; font-size: 1.05rem;">${bandDescription}</p>
+    `;
+
+    restartBtnEl.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>

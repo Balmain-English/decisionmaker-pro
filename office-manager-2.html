@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations & Office Manager Challenge (B1/B2): IT & Engineering Firm</title>
+    <style>
+        :root {
+            --bg-tech: #0f172a;
+            --card-bg: #ffffff;
+            --primary: #4338ca;
+            --primary-hover: #3730a3;
+            --primary-light: #e0e7ff;
+            --warning-amber: #d97706;
+            --success-green: #16a34a;
+            --info-blue: #2563eb;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --error-red: #dc2626;
+            --speak-purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-tech);
+            background-image: radial-gradient(#312e81 1.5px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 880px;
+            border-radius: 14px;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+            padding: 32px;
+            border: 3px solid var(--primary);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.48rem;
+        }
+
+        .level-pill {
+            background-color: var(--primary-light);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--text-dark);
+        }
+
+        .scenario-box {
+            margin-bottom: 20px;
+        }
+
+        .scenario-text {
+            font-size: 1.07rem;
+            line-height: 1.62;
+            margin-bottom: 15px;
+        }
+
+        .speaking-prompt {
+            background-color: #f3e8ff;
+            border: 2px dashed var(--speak-purple);
+            color: #581c87;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.96rem;
+            line-height: 1.45;
+        }
+
+        .feedback-banner {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.97rem;
+            line-height: 1.52;
+            display: none;
+            border-left: 5px solid;
+        }
+
+        .feedback-banner.success {
+            background-color: #f0fdf4;
+            color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .feedback-banner.info-blue {
+            background-color: #f0f9ff;
+            color: var(--info-blue);
+            border-color: var(--info-blue);
+        }
+
+        .feedback-banner.warning {
+            background-color: #fffbeb;
+            color: var(--warning-amber);
+            border-color: var(--warning-amber);
+        }
+
+        .feedback-banner.error {
+            background-color: #fef2f2;
+            color: var(--error-red);
+            border-color: var(--error-red);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.99rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.48;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .btn-action {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 26px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            display: inline-block;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            margin-left: 10px;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-score {
+            font-size: 2.1rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 11px;
+            background: var(--primary);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .badge.emergency-badge {
+            background: var(--error-red);
+        }
+
+        /* Landing Screen */
+        .landing-card {
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .landing-card h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin: 10px 0 16px;
+        }
+
+        .landing-card p {
+            font-size: 1.03rem;
+            line-height: 1.62;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .role-summary-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .role-summary-box h3 {
+            font-size: 1rem;
+            color: var(--primary-hover);
+            margin-bottom: 8px;
+        }
+
+        .role-summary-box ul {
+            padding-left: 20px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* Warm-Up Vocabulary Section */
+        .warmup-section {
+            margin-bottom: 24px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .warmup-section h3 {
+            color: var(--primary-hover);
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .warmup-instructions {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .vocab-row {
+            display: grid;
+            grid-template-columns: 215px 1fr;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vocab-row:last-child {
+            border-bottom: none;
+        }
+
+        .vocab-word {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.98rem;
+        }
+
+        .vocab-select, .gap-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.94rem;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .gap-select {
+            width: auto;
+            min-width: 175px;
+            display: inline-block;
+            margin: 2px 4px;
+            padding: 6px 10px;
+        }
+
+        .gap-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 1.68;
+        }
+
+        .gap-item:last-child {
+            border-bottom: none;
+        }
+
+        .correct-field {
+            border-color: var(--success-green) !important;
+            background-color: #f0fdf4 !important;
+            color: #14532d !important;
+        }
+
+        .incorrect-field {
+            border-color: var(--error-red) !important;
+            background-color: #fef2f2 !important;
+            color: #7f1d1d !important;
+        }
+
+        @media (max-width: 640px) {
+            .game-container {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 1.22rem;
+            }
+            .vocab-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <header id="game-header" class="hidden">
+        <div class="header-title-group">
+            <h1>Office &amp; Operations Manager Challenge</h1>
+            <span class="level-pill">CEFR B1 / B2</span>
+        </div>
+        <div class="status-bar" id="status-bar">
+            <span>Step: <span id="decision-count">Warm-Up</span></span>
+            <span>Score: <span id="score-display">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-body">
+        <!-- LANDING SCREEN -->
+        <div id="landing-screen" class="landing-card">
+            <span class="level-pill">CEFR B1 / B2 • UPPER-INTERMEDIATE OPERATIONS ROLE-PLAY</span>
+            <h2>Welcome to Vanguard Systems &amp; Engineering!</h2>
+            <p>You are the <strong>Office &amp; Operations Manager</strong> at a 45-person IT and hardware engineering consultancy. Your remit spans facilities management, vendor procurement, physical and data security compliance, cross-team conflict resolution, and executive reporting.</p>
+
+            <div class="role-summary-box">
+                <h3>Simulation Structure:</h3>
+                <ul>
+                    <li><strong>Stage 1 — Warm-Up Vocabulary:</strong> Master 6 operational &amp; compliance terms and apply them in 4 workplace contexts.</li>
+                    <li><strong>Stage 2 — 10-Step Executive Work Week:</strong> Navigate nuanced diplomatic dilemmas and high-stakes operational emergencies.</li>
+                    <li><strong>Spoken Delivery Practice:</strong> Articulate your chosen response <strong>out loud</strong> with confident, diplomatic intonation before submitting.</li>
+                </ul>
+            </div>
+
+            <button class="btn-action" onclick="startWarmup()">Start Warm-Up Vocabulary</button>
+            <button class="btn-secondary" onclick="startWorkWeek()">Skip to Monday Morning</button>
+        </div>
+
+        <!-- WARM-UP VOCABULARY SCREEN -->
+        <div id="warmup-screen" class="hidden">
+            <span class="badge">Pre-Game Warm-Up • Operational &amp; Workplace Terminology</span>
+            <p class="scenario-text">Before stepping into your Monday morning routine, calibrate your professional vocabulary with these 6 core operational terms.</p>
+
+            <!-- PART A: MATCHING -->
+            <div class="warmup-section">
+                <h3>Part A: Match the Term to Its Operational Definition</h3>
+                <p class="warmup-instructions">Select the accurate definition for each business &amp; facilities term.</p>
+                <div id="vocab-match-container"></div>
+            </div>
+
+            <!-- PART B: GAP-FILL -->
+            <div class="warmup-section">
+                <h3>Part B: Contextual Collocation &amp; Gap-Fill</h3>
+                <p class="warmup-instructions">Choose the most precise term to complete each operational update.</p>
+                <div id="vocab-gap-container"></div>
+            </div>
+
+            <div class="speaking-prompt">
+                🗣️ <strong>Speaking Warm-Up:</strong> Once verified, read all 4 completed sentences in Part B <strong>out loud</strong> at a natural executive pace before starting Monday!
+            </div>
+
+            <div id="warmup-feedback" class="feedback-banner"></div>
+
+            <button class="btn-action" onclick="checkWarmup()">Check Vocabulary</button>
+            <button class="btn-secondary" onclick="startWorkWeek()">Continue to Monday Morning &rarr;</button>
+        </div>
+
+        <!-- GAMEPLAY & FINAL SCREEN -->
+        <div id="gameplay-screen" class="hidden">
+            <div id="feedback" class="feedback-banner"></div>
+
+            <div class="scenario-box">
+                <span class="badge" id="location-badge">Situation 1/10: Monday Morning</span>
+                <div class="scenario-text" id="scenario-text">Loading scenario...</div>
+                <div class="speaking-prompt" id="speaking-prompt">🗣️ <strong>Speaking Task:</strong> Read your chosen answer out loud before clicking!</div>
+            </div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <button id="restart-btn" class="btn-action hidden" onclick="resetToLanding()">Play Again</button>
+        </div>
+    </main>
+</div>
+
+<script>
+const warmupVocab = [
+    {
+        id: "v1",
+        word: "1. procurement",
+        answer: "The formal process of sourcing, approving, and purchasing business equipment or services",
+        distractors: [
+            "A backup action plan prepared in case an unexpected disruption occurs",
+            "A legal contract protecting confidential technical prototypes and client data"
+        ]
+    },
+    {
+        id: "v2",
+        word: "2. escalation",
+        answer: "Referring an urgent or high-risk issue to senior management or technical specialists",
+        distractors: [
+            "Officially assigning funds, workspace, or time to a specific department",
+            "A point where workflow slows down due to resource or delivery delays"
+        ]
+    },
+    {
+        id: "v3",
+        word: "3. contingency",
+        answer: "A backup plan or secondary resource prepared for unexpected operational failures",
+        distractors: [
+            "The formal process of sourcing, approving, and purchasing business equipment",
+            "A legal contract protecting confidential technical prototypes and client data"
+        ]
+    },
+    {
+        id: "v4",
+        word: "4. NDA (Non-Disclosure Agreement)",
+        answer: "A binding legal agreement preventing visitors or contractors from sharing confidential information",
+        distractors: [
+            "Referring an urgent or high-risk issue to senior management or specialists",
+            "Officially assigning funds, workspace, or time to a specific department"
+        ]
+    },
+    {
+        id: "v5",
+        word: "5. bottleneck",
+        answer: "A constraint or delay that slows down an entire project or workflow",
+        distractors: [
+            "A backup plan or secondary resource prepared for unexpected operational failures",
+            "The formal process of sourcing, approving, and purchasing business equipment"
+        ]
+    },
+    {
+        id: "v6",
+        word: "6. allocate",
+        answer: "To formally distribute budget, room capacity, or equipment for a specific purpose",
+        distractors: [
+            "A constraint or delay that slows down an entire project or workflow",
+            "Referring an urgent or high-risk issue to senior management or specialists"
+        ]
+    }
+];
+
+const warmupGaps = [
+    {
+        id: "g1",
+        before: "Before entering the hardware R&D lab, all external contractors must sign an ",
+        after: " at reception.",
+        answer: "NDA",
+        options: ["NDA", "escalation", "bottleneck"]
+    },
+    {
+        id: "g2",
+        before: "To prevent a printing ",
+        after: " before the bid deadline, we routed large CAD drawings to our secondary plotter.",
+        answer: "bottleneck",
+        options: ["procurement", "bottleneck", "contingency"]
+    },
+    {
+        id: "g3",
+        before: "Out-of-cycle ",
+        after: " requests exceeding $2,000 require formal sign-off from the Finance Director.",
+        answer: "procurement",
+        options: ["procurement", "NDA", "allocate"]
+    },
+    {
+        id: "g4",
+        before: "We will ",
+        after: " two quiet focus pods on the second floor specifically for the embedded software team.",
+        answer: "allocate",
+        options: ["escalation", "allocate", "bottleneck"]
+    }
+];
+
+const gameData = {
+    sit_1: {
+        location: "Situation 1/10: Monday – 09:00 AM (Confidentiality & Early Auditors)",
+        text: "Two enterprise client auditors arrive 20 minutes early for a review with your Head of Engineering. However, the boardroom whiteboard still contains confidential architecture diagrams from an earlier internal sprint. How do you handle their arrival?",
+        prompt: "🗣️ Practice out loud: Welcome the auditors smoothly while protecting confidential whiteboard data.",
+        options: [
+            {
+                text: "'Good morning and welcome to Vanguard Systems. Please make yourselves comfortable in our hospitality lounge with a coffee while we finalize the boardroom setup—we will escort you in within five minutes.'",
+                score: 3,
+                next: "sit_2",
+                feedback: "Exemplary poise! You preserved client confidentiality, avoided mentioning the whiteboard issue, and gave a clear 5-minute window."
+            },
+            {
+                text: "'Welcome! Please take a seat in reception for a moment while I quickly wipe down the boardroom before your session starts.'",
+                score: 2,
+                next: "sit_2",
+                feedback: "Polite and practical, though framing it as 'finalizing the boardroom setup' in a lounge sounds even more polished."
+            },
+            {
+                text: "'Oh, you are quite early! Give me a few minutes to erase some secret client drawings off the board before you go in.'",
+                score: 1,
+                next: "sit_2",
+                feedback: "Avoid mentioning 'secret client drawings' to external visitors—it signals weak information security habits."
+            },
+            {
+                text: "'You are 20 minutes ahead of schedule and the room is still in use, so you will need to wait outside until 9:20.'",
+                score: -1,
+                next: "sit_2",
+                feedback: "Abrasive and inhospitable! Early visitors should always be hosted graciously."
+            }
+        ]
+    },
+
+    sit_2: {
+        location: "Situation 2/10: Monday – 01:30 PM (Senior Specialist Onboarding)",
+        text: "A newly hired Senior Systems Architect arrives for their afternoon induction, only to discover their encrypted workstation has not yet been provisioned by IT and their lab access badge is pending. How do you manage this?",
+        prompt: "🗣️ Practice out loud: Reassure the new hire, take ownership, and establish an immediate timeline.",
+        options: [
+            {
+                text: "'Welcome aboard! I have already escalated your workstation provisioning with IT—it will be ready by 2:30 PM. In the meantime, I have arranged a temporary visitor pass and scheduled your welcome briefing with the Engineering Lead.'",
+                score: 3,
+                next: "sit_3",
+                feedback: "Outstanding operational ownership! You escalated the bottleneck, provided an exact ETA, and kept their first afternoon productive."
+            },
+            {
+                text: "'Welcome to the team! Let me get you a temporary access badge now and follow up with IT to confirm when your laptop will be delivered.'",
+                score: 2,
+                next: "sit_3",
+                feedback: "Constructive and reassuring, though locking in a firm delivery time with IT makes the onboarding smoother."
+            },
+            {
+                text: "'Unfortunately, IT has a backlog today, so you may have to spend the afternoon reading policy PDFs on a spare monitor.'",
+                score: 1,
+                next: "sit_3",
+                feedback: "Too passive—an operations manager should actively escalate Day-1 blockers rather than accepting delays."
+            },
+            {
+                text: "'IT handles all hardware setups, not me, so you will need to walk over to their desk and sort it out yourself.'",
+                score: -1,
+                next: "sit_3",
+                feedback: "Poor leadership! Shifting internal coordination onto a new hire creates a terrible first impression."
+            }
+        ]
+    },
+
+    sit_3: {
+        location: "Situation 3/10: Tuesday – 10:15 AM (Pre-Bid Equipment Failure)",
+        text: "Two hours before a critical municipal engineering tender submission, the wide-format CAD plotter malfunctions with a firmware error. How do you prevent a submission bottleneck?",
+        prompt: "🗣️ Practice out loud: Communicate calmly, trigger a contingency plan, and confirm the deadline.",
+        options: [
+            {
+                text: "'I have logged a priority call with our hardware vendor. To avoid any bottleneck before your noon deadline, I have already arranged same-hour printing through our vetted local print partner—please send me the PDFs now.'",
+                score: 3,
+                next: "sit_4",
+                feedback: "Masterclass in contingency management! You protected the tender deadline while simultaneously initiating vendor repair."
+            },
+            {
+                text: "'The plotter is offline, so I am contacting the service technician right away. In the meantime, let us test whether the A3 printer on the second floor can handle draft copies.'",
+                score: 2,
+                next: "sit_4",
+                feedback: "Solid troubleshooting, though engineering tenders usually require full-scale drawings via an external contingency vendor."
+            },
+            {
+                text: "'I have submitted a support ticket to the manufacturer, so we will just have to hope they send someone before lunch.'",
+                score: 1,
+                next: "sit_4",
+                feedback: "Hoping is not a contingency plan! High-stakes bid deadlines require an immediate backup route."
+            },
+            {
+                text: "'We warned everyone last month that this plotter was unreliable—there is nothing I can do until the engineer arrives tomorrow.'",
+                score: -1,
+                next: "sit_4",
+                feedback: "Defeatist and unhelpful! Never abandon a team facing a client tender deadline."
+            }
+        ]
+    },
+
+    sit_4: {
+        location: "Situation 4/10: Tuesday – 03:00 PM (Cross-Team Workspace Friction)",
+        text: "The Lead Firmware Engineer complains that high-energy outbound calls from the business development team are disrupting deep-work debugging sprints. How do you resolve this diplomatically?",
+        prompt: "🗣️ Practice out loud: Validate both teams' needs and propose a structured workspace allocation.",
+        options: [
+            {
+                text: "'I completely understand how critical uninterrupted focus is during sprint week. I will allocate Glass Room B to the business development team for afternoon call blocks and review acoustic partition options for next quarter.'",
+                score: 3,
+                next: "sit_5",
+                feedback: "Diplomatic and strategic! You solved the immediate noise conflict without alienating sales, plus proposed a long-term fix."
+            },
+            {
+                text: "'That is fair feedback. I will speak with the sales lead today to ask that longer client calls be taken in the phone booths.'",
+                score: 2,
+                next: "sit_5",
+                feedback: "Good mediation, though formally allocating a dedicated room ensures consistent compliance."
+            },
+            {
+                text: "'Open-plan offices are naturally lively—have your developers tried using noise-cancelling headphones during peak call hours?'",
+                score: 1,
+                next: "sit_5",
+                feedback: "Dismissive of engineering focus needs; putting the entire burden on developers damages morale."
+            },
+            {
+                text: "'I will send a strict email telling the sales team to keep their voices down because engineering work is more important.'",
+                score: -1,
+                next: "sit_5",
+                feedback: "Divisive! Pitting departments against one another undermines company culture."
+            }
+        ]
+    },
+
+    sit_5: {
+        isEmergency: true,
+        location: "Situation 5/10: Wednesday – 08:50 AM (EMERGENCY: Server Closet HVAC & UPS Alert)",
+        text: "CRITICAL ALERT: Building power fluctuates, triggering the server closet's Uninterruptible Power Supply (UPS) alarm, while the dedicated cooling unit fails to restart. Ambient temperatures are climbing rapidly during a live client software demo. What is your immediate response?",
+        prompt: "🗣️ Practice out loud: Execute rapid escalation, coordinate facilities, and safeguard live operations.",
+        options: [
+            {
+                text: "Escalate immediately to the Infrastructure Lead, dispatch emergency HVAC facilities technicians, deploy portable cooling units at the doorway, and alert the demo host to switch to the cloud backup environment.",
+                score: 3,
+                next: "sit_6",
+                survive: true,
+                feedback: "Text-book crisis response! Simultaneous infrastructure escalation, physical cooling, and client demo continuity prevented downtime."
+            },
+            {
+                text: "Call the Infrastructure Lead and building maintenance immediately so they can inspect the breaker and restart the cooling unit.",
+                score: 2,
+                next: "sit_6",
+                survive: true,
+                feedback: "Prompt escalation to the right teams, though alerting the live demo host to prepare a cloud failover adds vital protection."
+            },
+            {
+                text: "Email building maintenance marked 'High Importance' and monitor the thermometer outside the server closet every 20 minutes.",
+                score: 1,
+                next: "sit_6",
+                survive: true,
+                feedback: "Far too slow for thermal runaway! Never rely on email during an active server cooling failure."
+            },
+            {
+                text: "Mute the UPS buzzer so it does not disturb the client demo next door, and schedule a routine HVAC inspection for Friday.",
+                score: 0,
+                survive: false,
+                failReason: "CRITICAL INFRASTRUCTURE FAILURE: Silencing a UPS/thermal alert caused core servers to shut down mid-demo, resulting in data corruption and client contract penalties!"
+            }
+        ]
+    },
+
+    sit_6: {
+        location: "Situation 6/10: Wednesday – 02:15 PM (Out-of-Cycle Procurement Request)",
+        text: "The Lead DevOps Engineer requests immediate procurement of four high-spec workstations ($9,500 total), but Q4 operational expenditure (OpEx) caps have already been reached. How do you respond?",
+        prompt: "🗣️ Practice out loud: Uphold financial governance diplomatically while exploring viable alternatives.",
+        options: [
+            {
+                text: "'I recognize those workstations will accelerate your build pipelines, but our Q4 OpEx budget is fully allocated. Let us prepare a brief business case for the Finance Director—either for emergency capital approval or priority Q1 procurement.'",
+                score: 3,
+                next: "sit_7",
+                feedback: "Superb financial diplomacy! You enforced budget discipline while partnering with engineering on an executive business case."
+            },
+            {
+                text: "'We have hit our Q4 spending cap, so I cannot raise a purchase order this month. I can place these at the top of the Q1 procurement queue.'",
+                score: 2,
+                next: "sit_7",
+                feedback: "Clear and polite boundary, though offering to co-author an exception request shows stronger strategic support."
+            },
+            {
+                text: "'Split the order into two smaller invoices so it stays under my approval threshold and we can bypass Finance review.'",
+                score: 1,
+                next: "sit_7",
+                feedback: "Serious compliance violation! Splitting invoices to evade approval limits is an audit red flag."
+            },
+            {
+                text: "'Finance will reject that immediately—tell your team to make do with their current machines until next year.'",
+                score: -1,
+                next: "sit_7",
+                feedback: "Blunt and unhelpful! Offer structured pathways rather than flatly shutting down technical needs."
+            }
+        ]
+    },
+
+    sit_7: {
+        location: "Situation 7/10: Thursday – 10:45 AM (NDA & Lab Access Compliance)",
+        text: "An unescorted third-party telecom contractor bypasses reception and attempts to enter the restricted hardware R&D lab without signing an NDA or wearing a visitor pass. How do you intervene?",
+        prompt: "🗣️ Practice out loud: Intervene firmly yet courteously, citing security and NDA protocols.",
+        options: [
+            {
+                text: "'Excuse me—for security and client confidentiality compliance, all external contractors must sign an NDA, wear a visitor pass, and be escorted inside the R&D lab. Let me get you checked in at reception right away.'",
+                score: 3,
+                next: "sit_8",
+                feedback: "Flawless compliance enforcement! Firm, respectful, and crystal clear on both NDA and escort requirements."
+            },
+            {
+                text: "'Hello there—restricted lab access requires a visitor badge from reception first. Could you step back to the front desk with me?'",
+                score: 2,
+                next: "sit_8",
+                feedback: "Polite and effective, though explicitly mentioning the mandatory NDA and escort policy ensures full compliance."
+            },
+            {
+                text: "'Hi, sorry to interrupt—did anyone happen to give you a visitor badge when you came up the stairs?'",
+                score: 1,
+                next: "sit_8",
+                feedback: "Too tentative! Access control in an R&D facility requires clear, authoritative direction."
+            },
+            {
+                text: "'Stop right there! You are trespassing in a secure engineering zone—leave the corridor immediately!'",
+                score: -1,
+                next: "sit_8",
+                feedback: "Overly hostile! Always assume an honest mistake first while firmly redirecting the visitor."
+            }
+        ]
+    },
+
+    sit_8: {
+        location: "Situation 8/10: Thursday – 03:30 PM (Customs & Courier Bottleneck)",
+        text: "Custom-manufactured PCB boards needed for Friday morning's hardware integration test are held at local courier customs clearance. The Hardware Lead asks for an urgent status update. How do you handle it?",
+        prompt: "🗣️ Practice out loud: Provide transparent tracking details, proactive mitigation, and a follow-up time.",
+        options: [
+            {
+                text: "'The shipment is currently clearing local customs. I have already submitted our commercial invoice to the broker to expedite release, and delivery is scheduled before 9:30 AM tomorrow. I will update you by 5:00 PM today with final confirmation.'",
+                score: 3,
+                next: "sit_9",
+                feedback: "Proactive logistics management! Submitting customs paperwork directly and setting a 5:00 PM check-in removes uncertainty."
+            },
+            {
+                text: "'Courier tracking shows a customs hold, so the boards will likely arrive tomorrow morning rather than today. I will notify you once they clear.'",
+                score: 2,
+                next: "sit_9",
+                feedback: "Transparent and calm, though contacting the courier broker directly helps prevent further delays."
+            },
+            {
+                text: "'International couriers are completely unpredictable—there is no way to know whether it will arrive tomorrow or next week.'",
+                score: 1,
+                next: "sit_9",
+                feedback: "Unhelpful! An operations manager actively engages the carrier rather than shrugging at delays."
+            },
+            {
+                text: "'If your team needed those boards by Friday, you should have ordered them two weeks earlier instead of blaming logistics.'",
+                score: -1,
+                next: "sit_9",
+                feedback: "Defensive and counterproductive! Focus on solving the bottleneck rather than assigning blame."
+            }
+        ]
+    },
+
+    sit_9: {
+        isEmergency: true,
+        location: "Situation 9/10: Friday – 09:15 AM (EMERGENCY: Social Engineering / Tailgating Attempt)",
+        text: "SECURITY ALERT: An unfamiliar person carrying a toolbox asks a junior engineer to hold open the badge-controlled server & R&D door, claiming 'IT sent me to check the network switches.' They have no visitor badge and are not on today's visitor log. What do you do right now?",
+        prompt: "🗣️ Practice out loud: Prevent unauthorized physical access calmly and verify credentials through IT.",
+        options: [
+            {
+                text: "Step in politely, prevent the door from being held open, escort the individual to reception to verify their identity with the IT Manager, and log a security incident.",
+                score: 3,
+                next: "sit_10",
+                survive: true,
+                feedback: "Textbook physical security! You stopped a classic tailgating attempt without creating a scene and verified via IT."
+            },
+            {
+                text: "Ask the person to wait at reception while you phone the IT Manager to confirm whether an external technician was scheduled.",
+                score: 2,
+                next: "sit_10",
+                survive: true,
+                feedback: "Good verification instinct—just make sure the secure door stays closed and the visitor is escorted back to reception."
+            },
+            {
+                text: "Let them into the corridor so they can get started, then send a Slack message to IT asking if they recognize the contractor.",
+                score: 1,
+                next: "sit_10",
+                survive: true,
+                feedback: "Serious breach of protocol! Never grant unverified physical access before confirming authorization."
+            },
+            {
+                text: "Hold the door open for them yourself since they are carrying tools and clearly look like a legitimate technician.",
+                score: 0,
+                survive: false,
+                failReason: "CRITICAL SECURITY BREACH: Facilitating tailgating allowed an unauthorized individual into the server room, violating ISO 27001 physical security controls!"
+            }
+        ]
+    },
+
+    sit_10: {
+        location: "Situation 10/10: Friday – 04:30 PM (Executive Operations Briefing)",
+        text: "You conclude the week with a 5-minute executive briefing for the Managing Director and Head of Engineering. How do you deliver your closing summary?",
+        prompt: "🗣️ Practice out loud: Present a concise, metrics-backed executive summary with clear next steps.",
+        options: [
+            {
+                text: "'To summarize this week's operations: zero downtime following Wednesday's HVAC escalation, 100% R&D visitor NDA compliance, and customs clearance secured for tomorrow's PCB delivery. On Monday, I will circulate the Q1 workstation procurement proposal for your review.'",
+                score: 3,
+                next: "finish",
+                feedback: "Executive perfection! Crisp metrics, risk mitigation highlights, and a clear action item for Monday."
+            },
+            {
+                text: "'Overall, a productive week—our new architect is onboarded, the server cooling issue was resolved without downtime, and next week's deliveries are on track.'",
+                score: 2,
+                next: "finish",
+                feedback: "Strong, confident wrap-up; adding specific compliance or budget action items elevates it to senior operations level."
+            },
+            {
+                text: "'We survived a very chaotic week with printer breakdowns, noisy teams, and courier delays, so I am relieved it is finally Friday.'",
+                score: 1,
+                next: "finish",
+                feedback: "Focuses too heavily on stress rather than operational outcomes and solutions."
+            },
+            {
+                text: "'Nothing major to report—everything is in my weekly spreadsheet if you want to read through the details.'",
+                score: -1,
+                next: "finish",
+                feedback: "Missed leadership opportunity! Executives rely on concise verbal synthesis, not raw spreadsheets."
+            }
+        ]
+    }
+};
+
+let currentScore = 0;
+let decisionCount = 0;
+let currentNodeKey = "sit_1";
+
+const landingScreenEl = document.getElementById('landing-screen');
+const warmupScreenEl = document.getElementById('warmup-screen');
+const gameplayScreenEl = document.getElementById('gameplay-screen');
+const gameHeaderEl = document.getElementById('game-header');
+
+const scenarioTextEl = document.getElementById('scenario-text');
+const speakingPromptEl = document.getElementById('speaking-prompt');
+const optionsContainerEl = document.getElementById('options-container');
+const scoreDisplayEl = document.getElementById('score-display');
+const decisionCountEl = document.getElementById('decision-count');
+const locationBadgeEl = document.getElementById('location-badge');
+const feedbackEl = document.getElementById('feedback');
+const restartBtnEl = document.getElementById('restart-btn');
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function renderWarmup() {
+    const matchContainer = document.getElementById('vocab-match-container');
+    const gapContainer = document.getElementById('vocab-gap-container');
+    matchContainer.innerHTML = '';
+    gapContainer.innerHTML = '';
+
+    warmupVocab.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'vocab-row';
+
+        const label = document.createElement('div');
+        label.className = 'vocab-word';
+        label.textContent = item.word;
+
+        const select = document.createElement('select');
+        select.className = 'vocab-select';
+        select.id = item.id;
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- Select operational definition --';
+        select.appendChild(defaultOpt);
+
+        const choices = shuffleArray([item.answer, ...item.distractors]);
+        choices.forEach(choiceText => {
+            const opt = document.createElement('option');
+            opt.value = choiceText;
+            opt.textContent = choiceText;
+            select.appendChild(opt);
+        });
+
+        row.appendChild(label);
+        row.appendChild(select);
+        matchContainer.appendChild(row);
+    });
+
+    warmupGaps.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gap-item';
+
+        const select = document.createElement('select');
+        select.className = 'gap-select';
+        select.id = item.id;
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '-- term --';
+        select.appendChild(defaultOpt);
+
+        shuffleArray(item.options).forEach(optWord => {
+            const opt = document.createElement('option');
+            opt.value = optWord;
+            opt.textContent = optWord;
+            select.appendChild(opt);
+        });
+
+        div.appendChild(document.createTextNode(`${idx + 1}. ${item.before}`));
+        div.appendChild(select);
+        div.appendChild(document.createTextNode(item.after));
+        gapContainer.appendChild(div);
+    });
+}
+
+function startWarmup() {
+    landingScreenEl.classList.add('hidden');
+    gameplayScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    warmupScreenEl.classList.remove('hidden');
+
+    decisionCountEl.textContent = 'Warm-Up';
+    scoreDisplayEl.textContent = '0';
+    document.getElementById('warmup-feedback').style.display = 'none';
+
+    renderWarmup();
+}
+
+function checkWarmup() {
+    let correctCount = 0;
+    const totalItems = warmupVocab.length + warmupGaps.length;
+
+    warmupVocab.forEach(item => {
+        const sel = document.getElementById(item.id);
+        sel.classList.remove('correct-field', 'incorrect-field');
+        if (sel.value === item.answer) {
+            sel.classList.add('correct-field');
+            correctCount++;
+        } else {
+            sel.classList.add('incorrect-field');
+        }
+    });
+
+    warmupGaps.forEach(item => {
+        const sel = document.getElementById(item.id);
+        sel.classList.remove('correct-field', 'incorrect-field');
+        if (sel.value === item.answer) {
+            sel.classList.add('correct-field');
+            correctCount++;
+        } else {
+            sel.classList.add('incorrect-field');
+        }
+    });
+
+    const fb = document.getElementById('warmup-feedback');
+    fb.style.display = 'block';
+    if (correctCount === totalItems) {
+        fb.className = 'feedback-banner success';
+        fb.textContent = `Spot on! ${correctCount} / ${totalItems} correct. Read the 4 completed sentences in Part B out loud, then click "Continue to Monday Morning"!`;
+    } else {
+        fb.className = 'feedback-banner warning';
+        fb.textContent = `You scored ${correctCount} / ${totalItems}. Review the highlighted fields and adjust your selections, or proceed to Monday Morning when ready.`;
+    }
+}
+
+function startWorkWeek() {
+    landingScreenEl.classList.add('hidden');
+    warmupScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    gameplayScreenEl.classList.remove('hidden');
+
+    currentScore = 0;
+    decisionCount = 0;
+    currentNodeKey = "sit_1";
+
+    scoreDisplayEl.textContent = currentScore;
+    decisionCountEl.textContent = "0 / 10";
+
+    feedbackEl.style.display = 'none';
+    speakingPromptEl.classList.remove('hidden');
+    restartBtnEl.classList.add('hidden');
+
+    renderNode(currentNodeKey);
+}
+
+function resetToLanding() {
+    gameplayScreenEl.classList.add('hidden');
+    warmupScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.add('hidden');
+    landingScreenEl.classList.remove('hidden');
+}
+
+function renderNode(nodeKey) {
+    if (nodeKey === "finish") {
+        renderFinalResults();
+        return;
+    }
+
+    const node = gameData[nodeKey];
+    if (!node) return;
+
+    locationBadgeEl.textContent = node.location;
+    if (node.isEmergency) {
+        locationBadgeEl.classList.add('emergency-badge');
+    } else {
+        locationBadgeEl.classList.remove('emergency-badge');
+    }
+
+    scenarioTextEl.textContent = node.text;
+    speakingPromptEl.innerHTML = node.prompt || "🗣️ <strong>Speaking Task:</strong> Read your chosen option out loud before clicking!";
+    speakingPromptEl.classList.remove('hidden');
+    optionsContainerEl.innerHTML = '';
+
+    const shuffledOptions = shuffleArray(node.options);
+    shuffledOptions.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option';
+        btn.textContent = option.text;
+        btn.onclick = (e) => handleChoice(option, node, e.target);
+        optionsContainerEl.appendChild(btn);
+    });
+}
+
+function handleChoice(option, currentNode, targetBtn) {
+    feedbackEl.style.display = 'block';
+    feedbackEl.textContent = option.feedback || option.failReason;
+
+    if (option.score === -1) {
+        currentScore -= 1;
+        scoreDisplayEl.textContent = currentScore;
+        feedbackEl.className = 'feedback-banner error';
+        if (targetBtn) {
+            targetBtn.disabled = true;
+            targetBtn.style.opacity = '0.5';
+            targetBtn.style.cursor = 'not-allowed';
+        }
+        return;
+    }
+
+    if (currentNode.isEmergency) {
+        decisionCount++;
+        decisionCountEl.textContent = `${decisionCount} / 10`;
+
+        if (!option.survive) {
+            locationBadgeEl.textContent = "CRITICAL OPERATIONAL FAILURE";
+            locationBadgeEl.classList.add('emergency-badge');
+            scenarioTextEl.textContent = option.failReason;
+            speakingPromptEl.classList.add('hidden');
+            optionsContainerEl.innerHTML = '';
+
+            feedbackEl.className = 'feedback-banner error';
+            restartBtnEl.classList.remove('hidden');
+            return;
+        } else {
+            currentScore += option.score;
+            scoreDisplayEl.textContent = currentScore;
+            feedbackEl.className = 'feedback-banner success';
+            currentNodeKey = option.next;
+            renderNode(currentNodeKey);
+            return;
+        }
+    }
+
+    currentScore += option.score;
+    decisionCount++;
+
+    scoreDisplayEl.textContent = currentScore;
+    decisionCountEl.textContent = `${decisionCount} / 10`;
+
+    if (option.score === 3) {
+        feedbackEl.className = 'feedback-banner success';
+    } else if (option.score === 2) {
+        feedbackEl.className = 'feedback-banner info-blue';
+    } else {
+        feedbackEl.className = 'feedback-banner warning';
+    }
+
+    currentNodeKey = option.next;
+    renderNode(currentNodeKey);
+}
+
+function renderFinalResults() {
+    optionsContainerEl.innerHTML = '';
+    speakingPromptEl.classList.add('hidden');
+    feedbackEl.style.display = 'none';
+    locationBadgeEl.classList.remove('emergency-badge');
+    locationBadgeEl.textContent = "Week Completed: Friday Evening";
+
+    let bandTitle = "";
+    let bandDescription = "";
+
+    if (currentScore >= 25) {
+        bandTitle = "Band 1: Head of Workplace Operations (25–30 Points)";
+        bandDescription = "Exceptional performance! You balanced diplomatic stakeholder communication, strict NDA/security governance, financial controls, and crisis contingency planning at a strong B2 level.";
+    } else if (currentScore >= 18) {
+        bandTitle = "Band 2: Competent Operations Manager (18–24 Points)";
+        bandDescription = "Solid leadership! You maintained smooth daily operations. Focus on pairing diplomatic refusals with proactive business cases or contingency options to reach the top tier.";
+    } else if (currentScore >= 11) {
+        bandTitle = "Band 3: Associate Office Coordinator (11–17 Points)";
+        bandDescription = "You completed the week, though several responses lacked decisive escalation or diplomatic framing. Review the feedback banners and rehearse the +3 point phrases aloud.";
+    } else {
+        bandTitle = "Band 4: Junior Operations Trainee (Under 11 Points)";
+        bandDescription = "Significant compliance and communication gaps emerged during the week. Revisit the warm-up terminology, practice spoken diplomatic phrasing, and replay the simulation.";
+    }
+
+    scenarioTextEl.innerHTML = `
+        <h2>Executive Work Week Completed!</h2>
+        <div class="final-score">Final Score: ${currentScore} / 30 pts</div>
+        <p style="margin-bottom: 12px;"><strong>${bandTitle}</strong></p>
+        <p style="line-height: 1.62; font-size: 1.05rem;">${bandDescription}</p>
+    `;
+
+    restartBtnEl.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
