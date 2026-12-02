@@ -1,0 +1,2885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia &amp; Crest Hospitality: Supplier Pitch &amp; Account Simulation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8F6F2',
+            stonewarm: '#EFECE6',
+            navy: '#1B2A4A',
+            navylight: '#2A3F6B',
+            brass: '#B8860B',
+            brasslight: '#FBF5E6',
+            terracotta: '#C05621',
+            terralight: '#FDF0EA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F2;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for clean editorial look */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EFECE6; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brass/20 selection:text-navy">
+
+  <!-- Top Navigation & Live Telemetry Bar -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b border-brass/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-brass/20 border border-brass flex items-center justify-center text-brass font-editorial font-bold text-lg">
+          A&amp;C
+        </div>
+        <div>
+          <h1 class="font-editorial text-base sm:text-lg font-bold tracking-wide text-white leading-tight">
+            Aurelia &amp; Crest Hospitality
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-300">
+            B2B Sales &amp; Graphic Design Account Simulation
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="hud-path" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-medium text-slate-200">
+          Phase 1: Inquiry Brief
+        </span>
+        <span id="hud-stage" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-medium text-slate-200">
+          Stage: Intro
+        </span>
+        <span id="hud-score" class="px-2.5 py-1 rounded-full bg-brass/25 border border-brass/50 font-semibold text-amber-200">
+          Score: 0 / 135 pts
+        </span>
+        <span id="hud-seed" title="Active Fisher-Yates Permutation Seed" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300">
+          FY-Seed: #----
+        </span>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button id="btn-guide" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Facilitator &amp; Vocab</span>
+        </button>
+        <button id="btn-reshuffle" type="button" class="px-3 py-1.5 rounded-lg bg-brass hover:bg-amber-600 text-white text-xs font-semibold transition shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>New Run (Shuffle)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Visual Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-800">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-brass to-amber-400 transition-all duration-500" style="width: 5%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic phase content renders here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-stonewarm/60 py-4 px-4 text-center text-xs text-slate-500">
+    Aurelia &amp; Crest Hospitality Group &bull; B2B Merchandising, FF&amp;E/OS&amp;E &amp; Graphic Design Training Simulation &bull; Powered by Fisher-Yates Permutation Engine
+  </footer>
+
+  <!-- Facilitator & Vocabulary Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-xl font-bold">Facilitator Rubric &amp; Industry Lexicon</h2>
+          <p class="text-xs text-slate-300">Pedagogical guide, scoring structure, Fisher-Yates engine details &amp; key terminology</p>
+        </div>
+        <button id="btn-close-guide" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
+        <!-- Scoring & Path Overview -->
+        <section class="bg-alabaster rounded-xl p-4 border border-slate-200">
+          <h3 class="font-bold text-navy text-base mb-2">1. Simulation Architecture &amp; Scoring Rubric (Max 135 pts)</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5">
+            <li><strong>Phase 1 (Warm-Up):</strong> Trainees analyze Elena Vance's 172-word inquiry email, complete 3 comprehension checks, match 6 industry terms, and hold a pair alignment discussion.</li>
+            <li><strong>Phase 2 (Gatekeeper Email):</strong> 4 shuffled replies. Choosing the <em>Refusal</em> ends the exercise immediately. The remaining 3 launch distinct 12-stage chronological tracks:
+              <span class="block mt-1 text-slate-600">&bull; <strong>Path 1 (+15 pts):</strong> Strategic Partner Track (segmented, consultative, safety-aware).</span>
+              <span class="block text-slate-600">&bull; <strong>Path 2 (+8 pts):</strong> Commercial Vendor Track (polite catalog quote, needs differentiation).</span>
+              <span class="block text-slate-600">&bull; <strong>Path 3 (+3 pts):</strong> High-Friction Recovery Track (over-promised price/speed, requires damage control).</span>
+            </li>
+            <li><strong>Phase 3 (12 Chronological Stages):</strong> Each stage awards <strong>10 pts</strong> (Optimal Sales + Design synergy), <strong>7 pts</strong> (Solid single-discipline compromise), <strong>4 pts</strong> (Reactive/short-sighted), or <strong>1 pt</strong> (Margin-eroding, brand-offending, or non-compliant).</li>
+            <li><strong>Final Tiers:</strong>
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs">108–135 pts: Excellent Work</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold text-xs">80–107 pts: Well Done</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">50–79 pts: Fine</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold text-xs">&lt;50 pts: Poor (Legal Dispute)</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Fisher-Yates Mechanics -->
+        <section class="bg-brasslight/60 rounded-xl p-4 border border-brass/30">
+          <h3 class="font-bold text-navy text-base mb-1">2. Fisher-Yates Replay Engine</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Every new run executes an unbiased <code class="bg-white px-1.5 py-0.5 rounded border text-xs">fisherYatesShuffle()</code> across: (a) the 4 Phase-2 email reply options, (b) the 4 decision options inside every single one of the 36 scenario nodes, and (c) operational context modifiers (e.g., Q3 resort opening rush, flagship audit, eco-packaging mandate) so pairs cannot memorize option positions across replays.
+          </p>
+        </section>
+
+        <!-- Complete Lexicon -->
+        <section>
+          <h3 class="font-bold text-navy text-base mb-3">3. Core B2B Hospitality, Sales &amp; Graphic Design Glossary</h3>
+          <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Toast / Modal (No window.confirm / window.alert) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="font-editorial text-lg font-bold text-navy">Start a Fresh Simulation Run?</h3>
+      <p class="text-sm text-slate-600">
+        This will reset your current score and re-run the <strong>Fisher-Yates shuffle</strong> across all email options, scenario choices, and operational modifiers.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
+          Cancel
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-lg bg-navy hover:bg-navylight text-white text-sm font-semibold">
+          Reshuffle &amp; Restart
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * AURELIA & CREST HOSPITALITY: B2B SALES & GRAPHIC DESIGN SIMULATION
+ * Single-File Interactive Training App with Fisher-Yates Permutation Engine
+ * ============================================================================
+ */
+
+// 1. UNBIASED FISHER-YATES SHUFFLE ALGORITHM
+function fisherYatesShuffle(inputArray) {
+  const arr = [...inputArray];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// 2. HOTEL PORTFOLIO & LEXICON DATA
+const HOTEL_TIERS = [
+  { name: "Crest Express", tier: "Budget", vibe: "High-turnover, durable, cost-engineered essentials", color: "bg-slate-100 text-slate-800 border-slate-300" },
+  { name: "Solis Shores", tier: "Holiday Resort", vibe: "Family-focused, UV/salt-resistant, vibrant kids' club gear", color: "bg-amber-50 text-amber-900 border-amber-300" },
+  { name: "Aurelia Work", tier: "Lower-End Business", vibe: "Clean, functional, modular desk & lobby accents", color: "bg-sky-50 text-sky-900 border-sky-300" },
+  { name: "Vespera Urban", tier: "Upper-End City Break", vibe: "Boutique, design-led, tactile storytelling pieces", color: "bg-indigo-50 text-indigo-900 border-indigo-300" },
+  { name: "The Aurelia Grand", tier: "Top-End Luxury", vibe: "Bespoke heirloom finishes, custom Pantone & brass/linen", color: "bg-brasslight text-amber-950 border-brass/50" }
+];
+
+const GLOSSARY_TERMS = [
+  { term: "Brand Architecture", def: "How a parent company structures and differentiates its sub-brands (from budget to luxury) so each tier maintains distinct identity without diluting equity." },
+  { term: "FF&E / OS&E", def: "Furniture, Fixtures & Equipment (movable furniture, decor lamps) vs. Operating Supplies & Equipment (guest amenities, children's play kits, branded merch)." },
+  { term: "SKU Standardization", def: "Using shared structural molds or base cores across hotel tiers while varying surface finishes/prints to lower unit costs and MOQs." },
+  { term: "EN-71 / ASTM F963", def: "Mandatory European (EN-71) and US (ASTM) toy & children's product safety standards governing non-toxic inks, small-part choking hazards, and mechanical durability." },
+  { term: "MOQ (Minimum Order Quantity)", def: "The smallest production batch a factory or print house can run economically per SKU, finish, or custom color setup." },
+  { term: "Value Engineering (VE)", def: "Redesigning materials, print processes, or packaging to hit a client's target landed cost while preserving visual intent and durability." },
+  { term: "Pantone PMS vs. CMYK", def: "Spot ink matching (Pantone) for exact luxury brand color consistency vs. four-color process printing (CMYK) for cost-effective full-color graphics." },
+  { term: "Dieline & Bleed", def: "The flat technical vector template showing cut, crease, and glue lines, plus 3–5mm extra artwork bleed to prevent white edges after die-cutting." },
+  { term: "Incoterms (EXW / FOB / DDP)", def: "International trade terms defining where risk and freight/customs costs transfer from supplier to hotel group (e.g., DDP = Delivered Duty Paid to hotel warehouse)." },
+  { term: "Pre-Production Sample (PPS)", def: "A physical prototype produced on final tooling with exact substrates and inks, signed off by the client before mass manufacturing begins." }
+];
+
+// 3. INITIAL EMAIL (STRICTLY UNDER 200 WORDS — 172 WORDS)
+const INITIAL_EMAIL = {
+  from: "Elena Vance <e.vance@aureliacrest.com>",
+  role: "Group Marketing & Brand Experience Director, Aurelia & Crest Hospitality Group",
+  to: "New Business & Design Studio Team",
+  subject: "Supplier RFI: Multi-Tier Decorative Articles, Guest Merch & Children's Equipment",
+  date: "Tuesday, 09:40 AM",
+  body: `Dear Team,
+
+I am writing from Aurelia & Crest Hospitality Group as we review our approved supplier roster for an upcoming cross-portfolio refresh. We operate 68 properties across five distinct brand tiers: Crest Express (budget), Solis Shores (family holiday resorts), Aurelia Work (value business), Vespera Urban (upper-upscale city breaks), and The Aurelia Grand (flagship luxury).
+
+We are seeking a creative manufacturing partner capable of designing and producing cohesive decorative articles, bespoke guest merchandise, and children's hospitality equipment—ranging from kids' club activity packs to durable playroom furnishings.
+
+Because our brand architecture spans starkly different price points and aesthetic codes, we need a partner who respects strict brand guidelines while balancing SKU standardization with tier-appropriate finishes. Additionally, all children's items must meet rigorous EN-71 and ASTM safety compliance, and our seasonal resort deadlines require reliable lead times.
+
+Would your studio and production team be interested in pitching for this account? If so, please outline how you would approach a multi-tier brief of this scope.
+
+Warm regards,
+
+Elena Vance
+Group Marketing & Brand Experience Director
+Aurelia & Crest Hospitality Group`
+};
+
+// 4. PHASE 1: COMPREHENSION & VOCABULARY EXERCISES
+const COMPREHENSION_QUESTIONS = [
+  {
+    id: "comp1",
+    question: "What is the primary creative and commercial challenge highlighted in Elena Vance's email?",
+    options: [
+      "Designing a single identical product line to be placed unchanged in all 68 hotels.",
+      "Balancing cost-saving SKU standardization with distinct aesthetic finishes across five very different hotel tiers.",
+      "Replacing all structural hotel architecture and heavy bathroom plumbing across Europe."
+    ],
+    correctIndex: 1,
+    explanation: "Elena explicitly notes their brand architecture spans five tiers from budget (Crest Express) to luxury (The Aurelia Grand), requiring SKU standardization paired with tier-appropriate finishes."
+  },
+  {
+    id: "comp2",
+    question: "Which non-negotiable regulatory and operational requirements does Elena mention?",
+    options: [
+      "EN-71 / ASTM safety compliance for children's items and dependable lead times for seasonal resorts.",
+      "Exclusive use of digital-only NFTs instead of physical guest merchandise.",
+      "A mandatory 10-year price freeze with zero minimum order quantities."
+    ],
+    correctIndex: 0,
+    explanation: "For Solis Shores and family touchpoints, children's equipment must pass EN-71/ASTM testing, and resort launches hinge on reliable lead times."
+  },
+  {
+    id: "comp3",
+    question: "Why should BOTH your Salesperson and Graphic Designer collaborate on the initial response?",
+    options: [
+      "Only the Graphic Designer is allowed to discuss pricing, while Sales creates vector dielines.",
+      "Elena is evaluating both creative capability (brand guidelines, bespoke design) and commercial execution (multi-tier scaling, compliance, lead times).",
+      "Because the email is an automatic spam message that requires dual sign-off to delete."
+    ],
+    correctIndex: 1,
+    explanation: "Winning multi-tier hospitality accounts requires aligning design feasibility (substrates, brand fidelity) with commercial structure (MOQs, tier pricing, compliance)."
+  }
+];
+
+const VOCAB_MATCH_ITEMS = [
+  { id: "v1", term: "Brand Architecture", correctDef: "The structured hierarchy of sub-brands (budget to luxury) and how each maintains its own identity." },
+  { id: "v2", term: "SKU Standardization", correctDef: "Sharing core product shapes or components across tiers while varying finishes to optimize cost." },
+  { id: "v3", term: "EN-71 / ASTM Compliance", correctDef: "Certified physical and chemical safety standards required for children's toys and play equipment." },
+  { id: "v4", term: "Bespoke", correctDef: "Custom-designed and manufactured specifically to a client's unique brief rather than off-the-shelf." },
+  { id: "v5", term: "Lead Times", correctDef: "Total elapsed time from artwork sign-off and deposit to final factory production and delivery." },
+  { id: "v6", term: "Brand Guidelines", correctDef: "The official rulebook governing typography, Pantone colors, logo clear-space, and material tone." }
+];
+
+// 5. PHASE 2: FOUR EMAIL REPLY OPTIONS (SHUFFLED VIA FISHER-YATES)
+const EMAIL_REPLY_OPTIONS = [
+  {
+    id: "reply_path1",
+    pathKey: "path1",
+    points: 15,
+    tag: "Strategic Consultative Pitch",
+    subject: "Re: Multi-Tier Portfolio Refresh — Tailored Design & Production Proposal for Aurelia & Crest",
+    body: `Dear Elena,
+
+Thank you for reaching out—Aurelia & Crest's five-tier brand architecture is an ideal fit for our integrated studio and manufacturing team.
+
+Rather than a one-size-fits-all catalog approach, we propose structuring your collection around modular SKU standardization: sharing durable structural cores for items like kids' club seating and lobby accents, while differentiating surface substrates, Pantone-matched finishes, and packaging from Crest Express up to The Aurelia Grand. Every children's item is engineered from day one to pass EN-71 and ASTM F963 testing using certified non-toxic inks.
+
+To prepare targeted moodboards and tiered landed-cost estimates, could you share your Q3/Q4 resort rollout windows, approximate property counts per tier, and existing brand guidelines? We would love to schedule a 30-minute discovery call next week with our Senior Account Lead and Lead Hospitality Designer.
+
+Best regards,
+Account & Design Direction Team`,
+    feedbackTitle: "High Marketing & Design Synergy (+15 pts) — Strategic Partner Track Unlocked",
+    salesNote: "Strong consultative positioning: you segmented value across all five hotel tiers, introduced modular SKU standardization to protect margins, and asked high-value qualifying questions (rollout windows, property counts).",
+    designNote: "Excellent design credibility: you addressed Pantone color fidelity, substrate differentiation, and proactive EN-71/ASTM non-toxic compliance right in the pitch."
+  },
+  {
+    id: "reply_path2",
+    pathKey: "path2",
+    points: 8,
+    tag: "Standard Commercial Catalog Reply",
+    subject: "Re: Supplier RFI — Company Profile, Standard Catalog & General Pricing",
+    body: `Dear Elena,
+
+Thank you for considering our company for Aurelia & Crest Hospitality Group's upcoming refresh. We would certainly be interested in working with your hotels.
+
+We have over ten years of experience supplying decorative accessories, custom-printed guest merchandise, and children's activity kits to hospitality clients. We can print or engrave your hotel logos onto a wide variety of existing catalog products, and our partner factories work with standard safety-tested materials.
+
+I have attached our general corporate brochure and indicative EXW price list. Please let us know which specific item codes and quantities you would like quoted, and our team will gladly prepare a formal estimate.
+
+Kind regards,
+Sales & Studio Team`,
+    feedbackTitle: "Basic Commercial Competence (+8 pts) — Standard Vendor Track Unlocked",
+    salesNote: "Polite and professional, but overly transactional. Sending an undifferentiated catalog and EXW price list puts the heavy lifting on Elena and risks commoditizing your bid.",
+    designNote: "Mentioning logo application on existing catalog items misses Elena's desire for bespoke tier differentiation across budget, resort, and luxury sub-brands."
+  },
+  {
+    id: "reply_path3",
+    pathKey: "path3",
+    points: 3,
+    tag: "Aggressive Low-Price Over-Promise",
+    subject: "Re: Lowest Prices & Fastest Turnaround for Aurelia & Crest!",
+    body: `Dear Elena,
+
+We would love to supply all 68 of your hotels! Whatever decorative articles, merch, or kids' furniture you need, we guarantee we can beat any competitor's quote by at least 20% and deliver custom samples within 48 hours.
+
+We don't have strict minimum order quantities—even for custom luxury pieces—and we can start full production immediately without lengthy paperwork or red tape. Just send over your logos and target prices, and we will get started right away!
+
+Looking forward to your order,
+Sales Team`,
+    feedbackTitle: "Weak Marketing & Risky Commitments (+3 pts) — High-Friction Recovery Track Unlocked",
+    salesNote: "Red flag for an experienced Marketing Director: promising a 20% discount and zero MOQs before seeing specs destroys your gross margin and signals desperation.",
+    designNote: "Promising 48-hour custom samples and skipping 'red tape' raises serious alarms regarding EN-71/ASTM child safety testing and brand guideline accuracy."
+  },
+  {
+    id: "reply_refusal",
+    pathKey: "refusal",
+    points: 0,
+    tag: "Polite Capacity Refusal",
+    subject: "Re: Supplier RFI — Declining Participation at This Time",
+    body: `Dear Elena,
+
+Thank you very much for thinking of our studio for Aurelia & Crest Hospitality Group's multi-tier refresh.
+
+After reviewing the breadth of your five hotel categories and the specialized EN-71/ASTM certification requirements for children's equipment, we have decided not to submit a proposal at this time, as our current studio and production capacity is fully committed through the next two quarters.
+
+We wish you and your team every success with the rollout and hope our paths cross on a future single-tier project.
+
+Warm regards,
+Studio & Account Management`,
+    feedbackTitle: "Opportunity Politely Declined — Simulation Concluded",
+    salesNote: "While protecting capacity is a legitimate business choice, declining removes you from a lucrative 68-property multi-tier framework opportunity.",
+    designNote: "No design concepts were pitched. In a classroom setting, discuss when walking away is smart versus how modular scoping could have made the brief manageable."
+  }
+];
+
+// 6. REPLAY CONTEXT MODIFIERS (SHUFFLED ON EACH NEW RUN FOR VARIETY)
+const REPLAY_MODIFIERS = [
+  {
+    code: "MOD-RESORT-RUSH",
+    title: "Q2 Solis Shores Family Surge",
+    note: "Elena mentions early summer bookings at Solis Shores resorts are up 28%, putting extra scrutiny on children's club durability and on-time port arrival."
+  },
+  {
+    code: "MOD-LUXURY-AUDIT",
+    title: "The Aurelia Grand Flagship Rebrand",
+    note: "The Group CEO is personally inspecting The Aurelia Grand's tactile guest amenities this quarter, elevating Pantone accuracy and sustainable luxury packaging."
+  },
+  {
+    code: "MOD-ECO-MANDATE",
+    title: "Corporate Plastic-Free Charter",
+    note: "Aurelia & Crest's board just passed a strict plastic-free OS&E mandate, challenging both Sales margins and Design substrate choices across all 5 tiers."
+  },
+  {
+    code: "MOD-BUDGET-SCALE",
+    title: "Crest Express 22-Hotel Expansion",
+    note: "Twelve newly acquired budget properties are converting to Crest Express, testing your SKU standardization and high-volume value engineering."
+  }
+];
+
+// 7. COMPLETE 36-NODE CHRONOLOGICAL SCENARIO ENGINE (12 STAGES x 3 PATHS)
+// Helper to build structured stage objects cleanly
+function createStage(stageNum, timeline, title, situation, salesFocus, designFocus, discussionPrompt, choices) {
+  return { stageNum, timeline, title, situation, salesFocus, designFocus, discussionPrompt, choices };
+}
+
+const PATH_SCENARIOS = {
+  // =========================================================================
+  // PATH 1: STRATEGIC PARTNER TRACK (High Initial Competence)
+  // =========================================================================
+  path1: [
+    createStage(
+      1, "Week 1 • Discovery & Brand Audit",
+      "Structuring the Five-Tier Discovery Workshop",
+      "Elena loves your modular SKU proposal and invites your Salesperson and Graphic Designer to a 60-minute discovery session with her brand managers. She shares five thick brand manuals and asks how you will prevent budget Crest Express items from cannibalizing the luxury feel of The Aurelia Grand.",
+      "Define clear commercial tier boundaries, target landed-cost brackets per hotel tier, and volume rebate thresholds.",
+      "Establish a visual hierarchy matrix: distinct tactile substrates, typography treatments, and finish elevations per tier.",
+      "How do Sales and Design jointly present a cohesive collection that shares tooling while looking unmistakably distinct across five hotel tiers?",
+      [
+        {
+          points: 10,
+          label: "Present a 'Good-Better-Best-Bespoke' architecture matrix pairing shared structural cores with tier-specific finishes (matte kraft/CMYK for Crest Express vs. debossed linen/Pantone metallic & solid brass for The Aurelia Grand).",
+          salesEval: "Textbook consultative selling—protects factory efficiency while justifying higher margins on upper-upscale and luxury SKUs.",
+          designEval: "Demonstrates mastery of brand architecture: distinct surface finishes, tactile contrast, and strict adherence to each sub-brand's visual code.",
+          vocab: ["Brand Architecture", "SKU Standardization", "Tactile Finishes"],
+          consequence: "Elena's brand managers praised your tier matrix, giving your studio creative autonomy on the initial moodboards."
+        },
+        {
+          points: 7,
+          label: "Propose designing five completely separate, ground-up collections with zero shared molds or components so every hotel brand feels 100% unique.",
+          salesEval: "Signals high creative effort, but creating 5 separate tooling setups inflates MOQs and risks blowing Elena's budget.",
+          designEval: "Visually ambitious, though ignoring shared structural geometry creates unnecessary production complexity.",
+          vocab: ["Tooling Costs", "MOQ", "Bespoke"],
+          consequence: "Elena liked the bespoke ambition, though procurement flagged concerns about higher tooling fees."
+        },
+        {
+          points: 4,
+          label: "Suggest using the exact same white ceramic and plastic base items across all five tiers, changing only the printed logo color.",
+          salesEval: "Lowers unit cost, but under-delivers on the luxury and boutique tiers where Elena expects experiential storytelling.",
+          designEval: "Logo-slapping undermines upper-tier brand equity and ignores substrate differentiation.",
+          vocab: ["Brand Equity", "Substrate", "Commoditization"],
+          consequence: "Vespera Urban and Aurelia Grand managers pushed back, warning that identical bases feel too 'budget'."
+        },
+        {
+          points: 1,
+          label: "Ask Elena to rank the five hotel brands by revenue and tell her you will focus only on the top two luxury brands first.",
+          salesEval: "Alienates stakeholders from the 45+ budget, business, and resort properties that drive steady volume.",
+          designEval: "Fails the multi-tier brief by ignoring the kids' club resort segment entirely.",
+          vocab: ["Portfolio Coverage", "Account Scope"],
+          consequence: "Tension arose on the call as the Solis Shores resort director felt sidelined."
+        }
+      ]
+    ),
+    createStage(
+      2, "Week 2 • Moodboards & Materiality",
+      "Translating Abstract Brand Words into Physical Substrates",
+      "For Vespera Urban (upper-end city break) and Solis Shores (holiday resort), the brand books use keywords like 'sun-bleached coastal tactility' and 'industrial-warm nocturnal.' Your designer must present moodboards while Sales anchors material feasibility.",
+      "Verify that proposed eco-substrates and coastal coatings fit target FOB/DDP unit budgets without triggering punitive customs tariffs.",
+      "Curate physical material swatches (FSC-certified birch, recycled terrazzo, saltwater-resistant matte laminates) rather than flat screen-only JPEGs.",
+      "Why do physical substrate swatches matter as much as digital renders when pitching to hospitality marketing directors?",
+      [
+        {
+          points: 10,
+          label: "Ship a curated physical 'Tactile Swatch Box' ahead of the call—pairing FSC birch, recycled stone-composite, and UV-matte finishes with transparent tier-by-tier unit cost bands.",
+          salesEval: "Eliminates late-stage sticker shock by tying material choices directly to commercial price brackets early.",
+          designEval: "Tactile swatch boxes create immediate emotional buy-in and prove you understand hospitality wear-and-tear.",
+          vocab: ["FSC-Certified", "UV-Matte Laminate", "Landed Cost"],
+          consequence: "Elena kept your Tactile Swatch Box on her desk and approved 90% of your material palette immediately."
+        },
+        {
+          points: 7,
+          label: "Deliver stunning 3D photorealistic renders with detailed Pantone callouts, promising to source matching physical materials after final order sign-off.",
+          salesEval: "Fast and low upfront sample cost, but deferring material sourcing creates margin risk if a rendered texture proves costly.",
+          designEval: "Great visual storytelling, yet digital renders alone can mislead clients on weight, grain, and matte sheen.",
+          vocab: ["3D Rendering", "Pantone PMS", "Sourcing Risk"],
+          consequence: "Elena loved the renders, though she asked for physical proof before locking in The Aurelia Grand."
+        },
+        {
+          points: 4,
+          label: "Send a standard supplier catalog PDF with sticky notes suggesting which existing items roughly match her keywords.",
+          salesEval: "Safe on overhead, but feels underwhelming after your strong consultative opening email.",
+          designEval: "Misses the opportunity to exercise creative direction and custom industrial/graphic design.",
+          vocab: ["Off-the-Shelf", "Creative Direction"],
+          consequence: "Elena reminded your team that she hired you for bespoke design leadership, not catalog resale."
+        },
+        {
+          points: 1,
+          label: "Propose untreated natural silk and porous unsealed limestone for Solis Shores poolside decorative trays because they look authentic.",
+          salesEval: "Will trigger massive replacement claims and warranty disputes within weeks of resort deployment.",
+          designEval: "Severe functional oversight: chlorine, sunscreen, and humidity will ruin unsealed porous materials immediately.",
+          vocab: ["Hospitality Grade", "Material Durability", "Warranty Liability"],
+          consequence: "Resort operations rejected the material spec as unusable around pools and beach clubs."
+        }
+      ]
+    ),
+    createStage(
+      3, "Week 3 • Children's Equipment & Safety Engineering",
+      "Designing the Solis Shores Kids' Club Activity & Furniture Capsule",
+      "Solis Shores wants a signature children's hospitality capsule: modular playroom stools, branded wooden puzzles, and waterproof pool-side activity packs for ages 3–10. Elena stresses zero tolerance for safety shortcuts.",
+      "Build EN-71 Parts 1/2/3 and ASTM F963 accredited lab testing fees into the project amortization schedule transparently.",
+      "Engineer rounded 3mm+ corner radii, choke-tube compliant part dimensions (>31.7mm), and certified migration-free soy/water-based inks.",
+      "How do Sales and Design turn strict child-safety regulations into a competitive selling point rather than a bottleneck?",
+      [
+        {
+          points: 10,
+          label: "Present an 'Age-Graded Safety & Play Blueprint' showing choke-safe geometry, non-toxic water-based ink certificates, and amortized EN-71/ASTM lab testing bundled cleanly across the 18-resort rollout.",
+          salesEval: "Turns regulatory compliance into an enterprise moat—competitors cutting corners cannot match your audit trail.",
+          designEval: "Integrates ergonomics, rounded edges, and certified low-VOC coatings directly into the industrial and graphic design.",
+          vocab: ["EN-71 / ASTM F963", "Choke-Tube Compliance", "Low-VOC Inks", "Amortization"],
+          consequence: "Aurelia & Crest's legal and risk team fast-tracked your studio as a pre-vetted family hospitality supplier."
+        },
+        {
+          points: 7,
+          label: "Design charming illustrations and modular stools, noting in fine print that third-party safety testing will be billed separately at cost if requested.",
+          salesEval: "Protects your margin from surprise lab bills, but billing testing as an extra add-on can irritate corporate buyers.",
+          designEval: "Creative output is strong, though safety geometry should be baked into initial CAD drawings rather than bolted on later.",
+          vocab: ["Third-Party Lab Testing", "CAD Specification"],
+          consequence: "Procurement approved the designs but negotiated hard over who absorbs the €3,800 lab certification bill."
+        },
+        {
+          points: 4,
+          label: "Suggest sourcing generic unbranded plastic toys from a wholesale market and applying custom vinyl logo stickers.",
+          salesEval: "Quick turnaround, but sticker-applied branding peels off in resort pools and creates a choking hazard.",
+          designEval: "Weak graphic integration; adhesive decals fail durability tests and look cheap at an upscale resort.",
+          vocab: ["Adhesive Failure", "Choking Hazard", "Sub-Standard Branding"],
+          consequence: "Elena rejected the sticker proposal immediately due to child ingestion risks."
+        },
+        {
+          points: 1,
+          label: "Include tiny magnetic game tokens and solvent-based glossy lacquer to make the colors pop, assuming hotel staff will supervise children.",
+          salesEval: "Exposes both your company and the hotel chain to severe product liability lawsuits and mandatory recalls.",
+          designEval: "Violates fundamental EN-71/ASTM small-part magnet and heavy-metal/solvent migration rules.",
+          vocab: ["Product Recall", "Solvent Migration", "Strict Liability"],
+          consequence: "A near-dealbreaker: Elena warned that any non-compliant spec would terminate negotiations."
+        }
+      ]
+    ),
+    createStage(
+      4, "Week 4 • Tiered Pricing, MOQs & Value Engineering",
+      "Resolving the Boutique Volume Paradox at Vespera Urban",
+      "Vespera Urban only has 9 boutique hotels, meaning quantities per property are small (150–250 units per SKU), yet Elena wants custom debossed brass-accented room trays and bespoke city-guide folios at a tight target price.",
+      "Use value engineering (VE) and multi-property batching to protect gross margin without inflating Vespera Urban's MOQ.",
+      "Swap solid milled brass for brushed brass-anodized aluminum inlays and use blind debossing + 1-color foil on dyed cotton board.",
+      "Where should you hold firm on price versus where can clever design value-engineering save the deal?",
+      [
+        {
+          points: 10,
+          label: "Propose a Value-Engineered dual option: keep solid brass for The Aurelia Grand (higher budget) while using brushed brass-anodized aluminum + dyed cotton board for Vespera Urban, hitting target cost at a 42% gross margin.",
+          salesEval: "Demonstrates commercial agility: solves the low-MOQ boutique crunch while safeguarding healthy studio/production margin.",
+          designEval: "Smart material substitution that preserves the warm metallic aesthetic and tactile deboss without feeling 'faux'.",
+          vocab: ["Value Engineering (VE)", "Gross Margin", "Anodized Finish", "Blind Debossing"],
+          consequence: "Elena praised your transparent VE breakdown and signed off on the Vespera Urban commercial quote."
+        },
+        {
+          points: 7,
+          label: "Hold your original high luxury quote firm, explaining that boutique 9-hotel volumes simply cannot achieve economies of scale.",
+          salesEval: "Protects unit margin if accepted, but risks losing the boutique tier to a more flexible competitor.",
+          designEval: "Maintains pure material integrity, though misses an opportunity to solve a constraint creatively.",
+          vocab: ["Economies of Scale", "Unit Margin"],
+          consequence: "Elena accepted fewer SKUs for Vespera Urban to stay inside her budget ceiling."
+        },
+        {
+          points: 4,
+          label: "Slash your price by 25% to win the boutique order, hoping to make up the lost margin later on high-volume budget orders.",
+          salesEval: "Dangerous 'loss-leader' habit: sets an unsustainable price anchor that procurement will demand on every future reorder.",
+          designEval: "Forces rushed studio hours with zero buffer for pre-production proofing.",
+          vocab: ["Price Anchoring", "Loss Leader", "Margin Erosion"],
+          consequence: "Finance questioned your thin margin, leaving zero room for unexpected freight or sampling costs."
+        },
+        {
+          points: 1,
+          label: "Secretly substitute thin painted plastic for metal without telling Elena so you can hit her target price quietly.",
+          salesEval: "Fraudulent specification substitution—guaranteed to trigger contract termination and chargebacks upon inspection.",
+          designEval: "Destroys visual and tactile quality; painted plastic scratches immediately.",
+          vocab: ["Spec Substitution", "Chargeback", "Breach of Contract"],
+          consequence: "Samples revealed the unauthorized plastic swap, severely damaging trust."
+        }
+      ]
+    ),
+    createStage(
+      5, "Week 5 • Color Management & Pre-Press",
+      "Controlling Pantone Brand Fidelity Across Diverse Materials",
+      "The Aurelia Grand's signature color is 'Imperial Midnight' (Pantone 2767 C), which must appear consistently across glazed stoneware, woven linen robes/bags, brushed metal tags, and coated paper boxes.",
+      "Include color-drawdown and wet-proof sign-off milestones in the contract so subjective color disputes cannot delay invoicing.",
+      "Create substrate-specific ink drawdowns and CMYK/Pantone bridge profiles, accounting for how porous linen absorbs ink differently than glazed ceramic.",
+      "Why does a single Pantone number look completely different on unbleached linen versus gloss ceramic, and how do you manage client expectations?",
+      [
+        {
+          points: 10,
+          label: "Produce physical substrate drawdowns across ceramic, textile, and paper—establishing a signed 'Master Visual Tolerance Standard' (Delta-E < 2.0) before mass production.",
+          salesEval: "Contractual clarity: signed physical standards eliminate subjective rejection disputes at final delivery.",
+          designEval: "Deep pre-press expertise—calibrating ink density per substrate ensures perceptual color harmony across materials.",
+          vocab: ["Ink Drawdown", "Delta-E Tolerance", "Substrate Absorption", "Pre-Press"],
+          consequence: "Elena signed the Master Color Standard sheet, locking in objective quality criteria."
+        },
+        {
+          points: 7,
+          label: "Send calibrated digital PDFs with Pantone spot-color tags and rely on each factory's standard color-matching department.",
+          salesEval: "Saves two weeks of pre-press coordination, though shifts quality risk onto individual factories.",
+          designEval: "Digital PDFs cannot accurately simulate textile weave absorption or kiln glaze shifts.",
+          vocab: ["Spot Color", "Kiln Glaze Shift"],
+          consequence: "The ceramic glaze came back slightly warmer than the linen bag, requiring minor rework."
+        },
+        {
+          points: 4,
+          label: "Convert everything to standard 4-color CMYK process printing across all materials to simplify artwork files.",
+          salesEval: "Reduces plate setup fees slightly, but disappoints luxury brand managers expecting rich spot-ink depth.",
+          designEval: "CMYK builds of deep navy (2767 C) often shift toward purple or muddy charcoal on uncoated stocks.",
+          vocab: ["CMYK Process", "Color Shift", "Uncoated Stock"],
+          consequence: "The Aurelia Grand's brand manager noted the navy looked slightly purplish on paper boxes."
+        },
+        {
+          points: 1,
+          label: "Tell Elena that exact color matching across different materials is impossible so she will have to accept whatever comes out of production.",
+          salesEval: "Unprofessional pushback that signals lack of quality control in upper-end hospitality.",
+          designEval: "Ignores standard color-management practices like drawdowns and spectral measurement.",
+          vocab: ["Quality Assurance", "Color Management"],
+          consequence: "Elena questioned whether your studio has true luxury hospitality experience."
+        }
+      ]
+    ),
+    createStage(
+      6, "Week 6 • Sustainable Packaging & Unboxing",
+      "Eliminating Single-Use Plastics Across 68 Properties",
+      "Aurelia & Crest's Sustainability Committee reviews your packaging dielines. Currently, guest welcome gifts and children's packs use polybags and foam inserts. They want 100% plastic-free, curbside-recyclable packaging that still protects fragile ceramics in transit.",
+      "Calculate volumetric shipping efficiency (CBM) of molded pulp vs. flat-packed folding cartons so freight costs do not spike.",
+      "Engineer structural die-cut origami corrugated inserts and soy-ink printed belly bands with clean bleed/fold dielines.",
+      "How can structural graphic design replace plastic bubble wrap and polybags while enhancing the guest unboxing experience?",
+      [
+        {
+          points: 10,
+          label: "Redesign structural dielines using die-cut fluted kraft suspension inserts, glassine protective wraps, and flat-packed folding cartons—cutting CBM freight volume by 18% while eliminating all plastic.",
+          salesEval: "A double win: satisfies the Sustainability Committee AND lowers sea/road freight cost per unit.",
+          designEval: "Structural packaging excellence—clean dielines, 3mm bleed, and tactile unbleached typography elevate unboxing.",
+          vocab: ["Structural Dieline", "Glassine Wrap", "CBM Freight Optimization", "Flat-Pack"],
+          consequence: "The Sustainability Committee featured your packaging dielines as a benchmark case study."
+        },
+        {
+          points: 7,
+          label: "Switch to custom-molded bamboo pulp trays for every item, accepting a 15% higher tooling cost and bulkier carton dimensions.",
+          salesEval: "Meets eco goals, though bulkier shipping cartons increase warehouse and freight charges.",
+          designEval: "Premium eco-look, even if molded pulp tooling takes longer to modify.",
+          vocab: ["Molded Pulp", "Volumetric Weight"],
+          consequence: "Approved for luxury tiers, though Crest Express asked for a flatter, cheaper carton."
+        },
+        {
+          points: 4,
+          label: "Use 'oxo-degradable' plastic bags printed with a green leaf icon to appear eco-friendly quickly.",
+          salesEval: "High greenwashing risk—many European jurisdictions ban oxo-degradable plastics.",
+          designEval: "Putting a green leaf icon on plastic violates modern anti-greenwashing brand guidelines.",
+          vocab: ["Greenwashing", "Regulatory Compliance"],
+          consequence: "Corporate sustainability rejected the bags immediately as non-compliant."
+        },
+        {
+          points: 1,
+          label: "Ship all ceramics loose in bulk master cartons without individual protective inserts to save packaging cost.",
+          salesEval: "High breakage rates in transit will trigger expensive replacement shipments and missed hotel openings.",
+          designEval: "Eliminates branded guest unboxing entirely.",
+          vocab: ["Transit Breakage", "Drop-Test Standards"],
+          consequence: "14% of initial test cartons suffered chipped edges during courier transit."
+        }
+      ]
+    ),
+    createStage(
+      7, "Week 7 • Pre-Production Samples (PPS) & Sign-Off",
+      "Catching a Subtle Defect in the Golden Sample Review",
+      "Your Pre-Production Samples (PPS) arrive at Elena's headquarters. Everything looks sharp except on the Aurelia Work desk organizer: the laser-engraved logo sits 2mm off-center due to a jig alignment tolerance, and the children's wooden puzzle box lid is slightly tight for small hands.",
+      "Document clear PPS sign-off checklists and hold mass assembly until jig calibration is verified, protecting final acceptance.",
+      "Update the vector engraving jig file with registration pins and adjust lid die-cut tolerance by +0.4mm for smooth child ergonomics.",
+      "When a Pre-Production Sample has minor functional/alignment flaws right before mass production, how do you balance schedule pressure against perfection?",
+      [
+        {
+          points: 10,
+          label: "Proactively flag both micro-issues before Elena spots them—supplying a corrected jig registration file and +0.4mm lid tolerance revision within 48 hours via air-courier for formal Golden Sample sign-off.",
+          salesEval: "Builds immense client trust: catching your own flaw proves your QC gate works before 20,000 units are ruined.",
+          designEval: "Precision technical troubleshooting across vector registration jigs and physical die-cut tolerances.",
+          vocab: ["Pre-Production Sample (PPS)", "Registration Jig", "Die-Cut Tolerance", "Golden Sample"],
+          consequence: "Elena remarked that your proactive QC saved them from an embarrassing rollout issue."
+        },
+        {
+          points: 7,
+          label: "Ship the PPS as-is, adding a cover note promising that mass production will fix the alignment and tight lid automatically.",
+          salesEval: "Never start mass production without a corrected physical Golden Sample—verbal promises don't stop factory defects.",
+          designEval: "Good diagnosis, but skipping physical verification of the +0.4mm tolerance is risky.",
+          vocab: ["Verbal Assurance", "QC Gate"],
+          consequence: "Elena insisted on seeing a corrected physical sample before releasing the 30% production deposit."
+        },
+        {
+          points: 4,
+          label: "Hope Elena doesn't notice the 2mm off-center engraving or tight puzzle lid so you don't lose three days on the timeline.",
+          salesEval: "Gambling on client oversight risks a full batch rejection later.",
+          designEval: "Compromises both visual symmetry and child usability.",
+          vocab: ["Batch Rejection", "Ergonomics"],
+          consequence: "Elena's brand manager spotted the off-center engraving immediately with a ruler."
+        },
+        {
+          points: 1,
+          label: "Argue that 2mm off-center engraving and tight lids are 'charming artisanal handcrafted variations' on factory-made goods.",
+          salesEval: "Using 'artisanal' as an excuse for poor QC destroys professional credibility.",
+          designEval: "Confuses intentional craft texture with sloppy mechanical registration.",
+          vocab: ["Quality Control Failure", "Client Credibility"],
+          consequence: "Elena issued a formal warning regarding QC accountability."
+        }
+      ]
+    ),
+    createStage(
+      8, "Week 9 • Mid-Production & Scope Creep",
+      "Handling a Late Request for 12 Custom Resort Mascot Plush Toys",
+      "Halfway through mass production, the Solis Shores Resort Marketing Lead asks if you can add 4,000 custom plush sea-turtle mascots to the same container—with custom woven labels—without moving the delivery date or increasing the PO budget significantly.",
+      "Separate the new SKU onto a dedicated Change Order (CO) with realistic air/sea split logistics and full EN-71 plush testing timelines.",
+      "Prepare clean vector embroidery/woven-label artwork while warning that plush toys require seam-strength pull testing under EN-71.",
+      "How do Sales and Design push back constructively on mid-production scope creep without sounding uncooperative?",
+      [
+        {
+          points: 10,
+          label: "Welcome the creative idea enthusiastically, then issue a structured Change Order separating the plush mascot into Phase 1B (allowing proper EN-71 seam/stuffing testing) while air-freighting 300 launch units for resort opening day.",
+          salesEval: "Protects your main container deadline and captures incremental revenue at healthy margin without eating unbilled costs.",
+          designEval: "Safeguards child safety (plush seam pull-tests and embroidered eyes instead of plastic beads) and woven label legibility.",
+          vocab: ["Change Order (CO)", "Scope Creep", "Split Shipment", "Seam Pull-Test"],
+          consequence: "Elena approved the Phase 1B Change Order and praised your creative launch-day air-freight solution."
+        },
+        {
+          points: 7,
+          label: "Politely decline the mascot entirely, explaining that your production schedule is locked until next quarter.",
+          salesEval: "Protects current timeline, though leaves incremental add-on revenue on the table.",
+          designEval: "Avoids rushed artwork, but misses a fun brand-building touchpoint.",
+          vocab: ["Production Lock", "Opportunity Cost"],
+          consequence: "Current delivery stayed on schedule, though Solis Shores sourced a generic mascot elsewhere."
+        },
+        {
+          points: 4,
+          label: "Squeeze the 4,000 plush mascots into the current PO at cost and rush them without formal lab testing to meet the container.",
+          salesEval: "Destroys profitability and jeopardizes the entire main shipment if the plush factory delays loading.",
+          designEval: "Skipping plush safety testing violates EN-71 requirements.",
+          vocab: ["Container Delay", "Compliance Exposure"],
+          consequence: "The plush factory missed container cutoff by 5 days, delaying the entire Solis Shores shipment."
+        },
+        {
+          points: 1,
+          label: "Buy cheap off-the-shelf plush turtles with glued-on plastic button eyes and sew your own tag onto them.",
+          salesEval: "Severe legal and safety violation—glued button eyes are a primary toddler choking hazard.",
+          designEval: "Unethical relabeling and dangerous non-compliant product construction.",
+          vocab: ["Choking Hazard", "Product Liability"],
+          consequence: "Resort safety inspectors flagged the button eyes immediately and impounded the stock."
+        }
+      ]
+    ),
+    createStage(
+      9, "Week 11 • Logistics, Incoterms & Customs",
+      "Navigating Port Congestion Before the Summer Resort Launch",
+      "A labor strike at the primary European port threatens a 10-day customs delay for your main sea freight container carrying Solis Shores and Vespera Urban goods. Under your contract, you agreed to DDP (Delivered Duty Paid) to their regional distribution hubs.",
+      "Activate contingency routing (alternative port discharge + bonded rail/trucking) and communicate proactively with transparent tracking.",
+      "Verify that outer master cartons carry high-contrast GS1/SSCC barcode labels and tier color-coding so warehouse teams can cross-dock in hours.",
+      "How do logistics planning and clear outer-carton graphic labeling work together during a supply chain disruption?",
+      [
+        {
+          points: 10,
+          label: "Reroute the container to an uncongested secondary port with bonded road transport, while leveraging your color-coded tier carton graphics and scannable barcodes to cut hub receiving time from 3 days to 4 hours.",
+          salesEval: "Honors your DDP obligation seamlessly and demonstrates enterprise supply-chain resilience.",
+          designEval: "Shows that functional information design (color-coded carton bands, bold tier icons, crisp barcodes) solves real operational bottlenecks.",
+          vocab: ["DDP (Delivered Duty Paid)", "Cross-Docking", "Information Design", "Contingency Routing"],
+          consequence: "Goods reached every resort 48 hours ahead of opening—Elena called it a 'textbook save'."
+        },
+        {
+          points: 7,
+          label: "Keep the container at the congested port to save rerouting fees, sending Elena daily status updates apologizing for the force majeure delay.",
+          salesEval: "Saves immediate trucking cost, though testing the client's patience right before peak summer season.",
+          designEval: "Standard carton markings work adequately once goods eventually clear.",
+          vocab: ["Force Majeure", "Demurrage"],
+          consequence: "Goods arrived 6 days late, requiring hotels to use temporary backup amenities."
+        },
+        {
+          points: 4,
+          label: "Demand that Aurelia & Crest pay an emergency $12,000 surcharge before you release the goods from customs.",
+          salesEval: "Under DDP terms, customs clearance and delivery risk sit with the seller—demanding ransom fees destroys goodwill.",
+          designEval: "Unrelated to design, though delays prevent creative rollout.",
+          vocab: ["Incoterm Liability", "Commercial Goodwill"],
+          consequence: "Elena paid under protest, but legal flagged your team as difficult during disruptions."
+        },
+        {
+          points: 1,
+          label: "Go silent for a week while hoping the port strike resolves itself, leaving Elena's regional managers guessing where their inventory is.",
+          salesEval: "Worst possible client-management behavior during a logistics crisis.",
+          designEval: "Plain unlabeled brown cartons further slow down frantic warehouse sorting.",
+          vocab: ["Communication Breakdown", "Supply Chain Visibility"],
+          consequence: "Panic across 18 resort managers led to emergency escalation to the COO."
+        }
+      ]
+    ),
+    createStage(
+      10, "Week 13 • Post-Rollout Quality Audit",
+      "Responding to an Isolated Glaze Crazing Report at One Property",
+      "Two weeks after installation, the General Manager at The Aurelia Grand Zurich reports fine hairline 'crazing' (micro-cracks in the glaze) on 18 of 120 bespoke bedside carafes after commercial dishwasher cycles.",
+      "Execute a rapid no-fault root-cause investigation, ship immediate air-replacements, and credit/replace the affected batch cleanly.",
+      "Audit kiln firing curve logs and dishwasher thermal-shock specs, updating care-card typography and glaze formulation for future runs.",
+      "How should a strategic supplier handle an isolated post-delivery quality issue at a flagship luxury hotel?",
+      [
+        {
+          points: 10,
+          label: "Dispatch 30 air-freighted replacements from your QC reserve within 72 hours, conduct a kiln thermal-shock root-cause audit, and deliver updated engraved care icons + reformulated glaze specs.",
+          salesEval: "Turns a localized defect into a demonstration of five-star accountability—Zero disruption to luxury guests.",
+          designEval: "Combines material engineering (thermal-shock glaze) with subtle, elegant care-instruction iconography.",
+          vocab: ["Thermal Shock", "Root-Cause Analysis (RCA)", "QC Reserve Stock", "Iconography"],
+          consequence: "The Zurich GM sent a glowing note to Elena praising your rapid, zero-drama resolution."
+        },
+        {
+          points: 7,
+          label: "Offer a 15% credit on the invoice for the 18 damaged carafes and include replacements in next quarter's regular sea shipment.",
+          salesEval: "Fair financial credit, though leaving a flagship luxury hotel short of carafes for 10 weeks hurts guest experience.",
+          designEval: "Addresses the issue eventually, but lacks immediate diagnostic feedback.",
+          vocab: ["Credit Memo", "Lead-Time Lag"],
+          consequence: "Accepted, though Zurich housekeeping had to borrow mismatched carafes temporarily."
+        },
+        {
+          points: 4,
+          label: "Blame the hotel's housekeeping staff for washing the carafes in commercial dishwashers instead of hand-washing them.",
+          salesEval: "Hospitality items MUST withstand commercial dishwashers unless explicitly contracted otherwise—blaming hotel staff backfires.",
+          designEval: "Failing to include clear dishwasher/hand-wash icons on the base stamp was a design oversight.",
+          vocab: ["Commercial Dishwash-Safe", "Back-Stamp Spec"],
+          consequence: "Elena reminded you that all OS&E must be engineered for commercial hotel housekeeping."
+        },
+        {
+          points: 1,
+          label: "Refuse responsibility, citing that Elena signed the Golden Sample so any post-delivery cracks are the hotel's problem.",
+          salesEval: "Misuses PPS sign-off to dodge latent manufacturing defects—invites immediate legal escalation.",
+          designEval: "Ignores clear glaze thermal-shock failure.",
+          vocab: ["Latent Defect", "Warranty Breach"],
+          consequence: "Aurelia & Crest's legal counsel served a formal notice of non-conformance."
+        }
+      ]
+    ),
+    createStage(
+      11, "Week 16 • Cross-Selling & Seasonal Expansion",
+      "Pitching the Winter & Festive Retail Boutique Capsule",
+      "Impressed by guest feedback on your decorative articles and kids' packs, Elena mentions guests at Solis Shores and The Aurelia Grand keep asking to buy the items in the hotel lobby shops. She asks for ideas for a Q4 Festive Retail & Gifting capsule.",
+      "Propose a high-margin retail-ready program (barcoded gift boxes, tiered wholesale pricing, and replenishment thresholds).",
+      "Design collectible retail packaging with storytelling hang-tags, gold/blind foil accents, and QR links to the hotel's brand heritage.",
+      "How does designing for hotel retail gift shops differ from designing in-room operational OS&E?",
+      [
+        {
+          points: 10,
+          label: "Pitch a turnkey 'Stay-to-Home Retail Capsule' featuring retail-ready gift packaging, storytelling hang-tags, UPC barcodes, and a consolidated replenishment model across 30 flagship & resort boutiques.",
+          salesEval: "Expands your account from an operational cost center (OS&E) into a profit-generating retail revenue stream for the hotel group.",
+          designEval: "Elevates shelf appeal with collector packaging, foil-stamped belly bands, and narrative hang-tags.",
+          vocab: ["Retail-Ready Packaging", "Cross-Selling", "Replenishment Model", "Hang-Tag Storytelling"],
+          consequence: "Elena invited your team to co-present the Q4 retail capsule to Aurelia & Crest's Chief Commercial Officer."
+        },
+        {
+          points: 7,
+          label: "Offer to pack the existing in-room items in plain white gift boxes with a printed price sticker so they can be sold in lobby shops.",
+          salesEval: "Quick to execute, though plain boxes limit the retail price point the hotels can charge guests.",
+          designEval: "Misses the emotional gift-wrapping and shelf-presence design needed for luxury retail.",
+          vocab: ["Perceived Value", "Shelf Presence"],
+          consequence: "Approved for Solis Shores gift shops, though The Aurelia Grand wanted richer packaging."
+        },
+        {
+          points: 4,
+          label: "Suggest the hotels simply sell the unpackaged display items straight off the lobby shelves and reorder whenever they run out.",
+          salesEval: "Unstructured ad-hoc reorders cause stockouts during peak holiday weeks.",
+          designEval: "No retail packaging or gift presentation.",
+          vocab: ["Stockout Risk", "Ad-Hoc Ordering"],
+          consequence: "Lobby managers struggled with inventory tracking and damaged unpacked items."
+        },
+        {
+          points: 1,
+          label: "Tell Elena your company only makes bulk hotel supplies and cannot handle retail barcodes or gift packaging.",
+          salesEval: "Turns down high-margin recurring expansion revenue.",
+          designEval: "Shows narrow packaging design capability.",
+          vocab: ["Account Expansion", "Retail Packaging"],
+          consequence: "A competing agency won the lucrative Q4 retail gifting contract."
+        }
+      ]
+    ),
+    createStage(
+      12, "Week 20 • Annual Executive Partnership Review",
+      "Securing the Multi-Year Global Preferred Supplier Agreement",
+      "At the year-end executive review, Elena and the VP of Procurement evaluate whether to sign a 3-year Master Service Agreement (MSA) covering all 68 existing properties plus 14 new hotels opening next year—in exchange for volume tier rebates and dedicated studio hours.",
+      "Structure a balanced 3-year MSA with tiered annual volume rebates, raw-material indexation clauses, and guaranteed studio SLA response times.",
+      "Present a living 'Digital Brand & Asset Portal' housing approved dielines, Pantone standards, EN-71 certificates, and seasonal concept lookbooks.",
+      "What final commercial and creative commitments cement a long-term strategic partnership rather than a one-off vendor relationship?",
+      [
+        {
+          points: 10,
+          label: "Present an executive partnership roadmap: a 3-year MSA with transparent volume rebate tiers, raw-material index protection, dedicated studio SLAs, and an interactive Digital Brand & Compliance Portal.",
+          salesEval: "Locks in multi-year recurring revenue while protecting margins against commodity inflation.",
+          designEval: "Institutionalizes your studio inside their workflow via a centralized dieline, Pantone, and compliance portal.",
+          vocab: ["Master Service Agreement (MSA)", "Volume Rebate Tiers", "SLA (Service Level Agreement)", "Digital Asset Portal"],
+          consequence: "Elena and the VP of Procurement signed the 3-year Strategic Partnership Agreement on the spot."
+        },
+        {
+          points: 7,
+          label: "Agree to all of Procurement's 8% discount demands for a 3-year lock-in without adding raw-material index protection or minimum annual volume commitments.",
+          salesEval: "Wins the contract, though uncapped inflation risk and non-binding volumes could squeeze margins in Year 2.",
+          designEval: "Retains creative work, though studio hours may feel stretched.",
+          vocab: ["Inflation Indexation", "Minimum Volume Commitment"],
+          consequence: "Contract signed, though your finance director flagged tight Year-2 margin buffers."
+        },
+        {
+          points: 4,
+          label: "Ask to keep things informal on a purchase-order-by-purchase-order basis rather than signing an SLA or rebate structure.",
+          salesEval: "Leaves the door wide open for competitors to poach individual hotel tiers next season.",
+          designEval: "Prevents long-term R&D investment into custom tooling.",
+          vocab: ["Transactional Vendor", "Account Retention"],
+          consequence: "Procurement kept you on the roster, but opened next year's luxury tender to rival studios."
+        },
+        {
+          points: 1,
+          label: "Demand a 15% across-the-board price hike now that their hotels rely on your custom tooling.",
+          salesEval: "Opportunistic hold-up tactics destroy executive trust and trigger immediate re-sourcing.",
+          designEval: "Ends collaborative creative partnership.",
+          vocab: ["Opportunistic Pricing", "Re-Sourcing"],
+          consequence: "Procurement initiated an immediate RFP to replace your company across all five brands."
+        }
+      ]
+    )
+  ],
+
+  // =========================================================================
+  // PATH 2: COMMERCIAL VENDOR TRACK (Basic Catalog Reply — Needs Elevation)
+  // =========================================================================
+  path2: [
+    createStage(
+      1, "Week 1 • Post-Catalog Follow-Up",
+      "Overcoming the 'Generic Catalog Vendor' First Impression",
+      "Elena replies briefly to your catalog email: 'Thanks for the brochure. Most items look geared toward mid-market hotels, and we need clear differentiation from budget Crest Express up to The Aurelia Grand, plus EN-71 certified kids' gear. How would you adapt?'",
+      "Pivot immediately from passive catalog quoting to consultative tier segmentation and discovery.",
+      "Show how base catalog forms can be re-engineered with custom Pantone finishes, upgraded substrates, and bespoke graphics.",
+      "How do you recover when a prospective client views your initial catalog pitch as too generic for a multi-tier hotel group?",
+      [
+        {
+          points: 10,
+          label: "Acknowledge the gap honestly and send a 1-page 'Tier Adaptation Mini-Deck' showing how three core catalog silhouettes transform into Crest Express, Solis Shores, and Aurelia Grand editions with certified kids' finishes.",
+          salesEval: "Smart pivot—demonstrates commercial responsiveness and reframes you from catalog reseller to solutions partner.",
+          designEval: "Proves graphic and material versatility by re-skinning silhouettes with authentic tier finishes.",
+          vocab: ["Consultative Pivot", "Silhouette Re-Engineering", "Tier Differentiation"],
+          consequence: "Elena appreciated the fast turnaround and invited your team to a briefing call."
+        },
+        {
+          points: 7,
+          label: "Send a second, larger PDF catalog highlighting your luxury hotel references and offering a 5% introductory discount.",
+          salesEval: "Shows track record, though discounting before scoping still treats the brief like a commodity.",
+          designEval: "Relies on past projects rather than tailored visual thinking for Aurelia & Crest.",
+          vocab: ["Social Proof", "Commodity Discounting"],
+          consequence: "Elena agreed to include you in the standard RFP round alongside four other vendors."
+        },
+        {
+          points: 4,
+          label: "Ask Elena to circle the exact SKU numbers she likes in your catalog and tell you what logos to print on them.",
+          salesEval: "Puts all creative and strategic labor back onto a busy Marketing Director.",
+          designEval: "Reduces your studio to an order-taking print shop.",
+          vocab: ["Order-Taking", "Passive Selling"],
+          consequence: "Elena replied that her team lacks time to curate your catalog manually."
+        },
+        {
+          points: 1,
+          label: "Reply that your catalog products are already high quality and don't need modification for different hotel tiers.",
+          salesEval: "Directly contradicts the client's core brand architecture requirement.",
+          designEval: "Ignores luxury vs. budget aesthetic principles.",
+          vocab: ["Brand Mismatch", "Inflexibility"],
+          consequence: "Elena dropped your company from consideration for the upper-upscale and luxury tiers."
+        }
+      ]
+    ),
+    createStage(
+      2, "Week 2 • Competitive RFP Briefing",
+      "Standing Out in a Four-Vendor Mid-Tier & Resort Tender",
+      "You are invited to quote on a 25-SKU package covering Crest Express (budget), Aurelia Work (business), and Solis Shores (holiday resort). Three rival catalog vendors are quoting identical items.",
+      "Bundle landed DDP pricing with flexible tier-split MOQs so procurement sees lower total administrative friction.",
+      "Add custom visual mockups showing cohesive graphic storytelling across guest rooms and kids' club touchpoints.",
+      "When competing against three vendors with similar factory capabilities, what combination of Sales and Design moves wins the shortlist?",
+      [
+        {
+          points: 10,
+          label: "Submit a structured proposal pairing landed DDP tier pricing with custom 3D brand mockups, substrate swatches, and a unified kids' club activity theme.",
+          salesEval: "Differentiates on total landed certainty and multi-brand ease rather than pure race-to-the-bottom price.",
+          designEval: "Visual mockups elevate perceived value immediately compared to dry spreadsheet quotes.",
+          vocab: ["DDP Landed Pricing", "Visual Mockups", "Value Differentiation"],
+          consequence: "You moved from 'generic catalog vendor' into the top two shortlisted suppliers."
+        },
+        {
+          points: 7,
+          label: "Undercut competitors by 8% on unit EXW prices while keeping artwork customization strictly limited to 1-color pad printing.",
+          salesEval: "Competitive on headline price, though EXW leaves freight/duty headaches to the client.",
+          designEval: "1-color pad printing looks dated on vibrant Solis Shores resort items.",
+          vocab: ["EXW (Ex-Works)", "Pad Printing"],
+          consequence: "Procurement liked your unit prices, though marketing felt the 1-color prints looked plain."
+        },
+        {
+          points: 4,
+          label: "Submit a raw Excel spreadsheet of factory unit prices with zero visual mockups or material samples.",
+          salesEval: "Blends into the crowd—forces procurement to evaluate you purely on lowest unit price.",
+          designEval: "Zero graphic design presence in a marketing-led pitch.",
+          vocab: ["Spreadsheet Selling", "Price Commoditization"],
+          consequence: "Your bid sat at the bottom of Elena's pile until procurement asked for clarification."
+        },
+        {
+          points: 1,
+          label: "Copy-paste competitor product photos into your presentation and claim you can make them cheaper.",
+          salesEval: "Unethical and signals zero original manufacturing capability.",
+          designEval: "Intellectual property red flag.",
+          vocab: ["IP Infringement", "Credibility Loss"],
+          consequence: "Elena immediately disqualified the copied slides."
+        }
+      ]
+    ),
+    createStage(
+      3, "Week 3 • Children's Equipment Compliance",
+      "Upgrading Standard Kids' Packs to EN-71 / ASTM Standards",
+      "Elena's safety officer reviews your proposed Solis Shores kids' activity pack (wooden tangram, crayons, waterproof drawstring bag). Your standard catalog version only has basic internal factory self-declarations, not accredited EN-71/ASTM lab certificates.",
+      "Negotiate a shared or amortized third-party testing fee into the 18-resort rollout volume so compliance doesn't kill your margin.",
+      "Replace standard paraffin crayons and solvent inks with EN-71 Part 3 certified beeswax/soy crayons and water-based screen inks.",
+      "How do you upgrade a standard promotional kids' kit to pass strict international hotel safety audits?",
+      [
+        {
+          points: 10,
+          label: "Upgrade all components to EN-71/ASTM certified materials (non-toxic soy crayons, water-based inks, reinforced drawstring safety breakaway) and amortize accredited lab testing across the multi-resort PO.",
+          salesEval: "Protects gross margin via volume amortization while eliminating hotel liability concerns.",
+          designEval: "Addresses physical safety details (breakaway cord, non-toxic pigments) alongside vibrant resort illustration.",
+          vocab: ["EN-71 Part 3", "Breakaway Safety Cord", "Lab Amortization"],
+          consequence: "Safety compliance passed cleanly, securing the Solis Shores children's contract."
+        },
+        {
+          points: 7,
+          label: "Agree to pay for full accredited lab testing out of your own pocket without adjusting unit prices.",
+          salesEval: "Secures the order, though absorbs $4,200 directly out of your net profit.",
+          designEval: "Ensures safe materials are verified.",
+          vocab: ["Margin Absorption", "Net Profit"],
+          consequence: "Order won, though your sales manager flagged the compressed profit margin."
+        },
+        {
+          points: 4,
+          label: "Add a 'For Ages 6+ Only — Not a Toy' warning label to bypass toy safety testing rules.",
+          salesEval: "Hotels know families with 3-year-olds will grab lobby kids' packs regardless of fine-print labels.",
+          designEval: "Warning stickers clash with welcoming resort hospitality graphics.",
+          vocab: ["Regulatory Loophole", "Age-Grading"],
+          consequence: "Aurelia & Crest's legal team rejected the 'not a toy' disclaimer."
+        },
+        {
+          points: 1,
+          label: "Insist your factory's internal stamp is legally sufficient and refuse external testing.",
+          salesEval: "Blocks you from supplying any family resort properties.",
+          designEval: "Leaves chemical ink migration unverified.",
+          vocab: ["Self-Declaration Risk", "Audit Failure"],
+          consequence: "Solis Shores removed all children's items from your scope."
+        }
+      ]
+    ),
+    createStage(
+      4, "Week 4 • Expanding into Upper-Upscale",
+      "Earning a Trial Shot at Vespera Urban",
+      "Because your resort kids' kit proposal was thorough, Elena offers a small trial test for Vespera Urban (upper-end city break): 1,200 custom welcome amenity trays and city-guide folios. However, your standard catalog finishes feel too 'corporate business.'",
+      "Structure a realistic small-batch setup fee and propose a scalable reorder price tier if the 9-hotel pilot succeeds.",
+      "Elevate tactile appeal using dyed textured bookcloth, blind debossing, and warm metallic foil stamping instead of glossy laminated paper.",
+      "How can graphic finishing techniques transform an ordinary business folio into an upper-upscale boutique hotel piece?",
+      [
+        {
+          points: 10,
+          label: "Propose textured bookcloth with blind debossing and warm copper foil stamping, paired with a transparent setup amortization schedule that drops unit price by 18% on reorders.",
+          salesEval: "Makes the boutique pilot commercially viable while incentivizing long-term reorder volume.",
+          designEval: "Tactile bookcloth and blind debossing deliver instant boutique sophistication.",
+          vocab: ["Blind Debossing", "Foil Stamping", "Bookcloth Substrate", "Reorder Tier"],
+          consequence: "Vespera Urban's brand director loved the tactile proof and approved the boutique pilot."
+        },
+        {
+          points: 7,
+          label: "Use standard coated art paper with matte lamination and spot UV gloss over the logo to keep tooling cheap.",
+          salesEval: "Hits target price easily, though feels closer to Aurelia Work (business) than upper-upscale Vespera Urban.",
+          designEval: "Spot UV + matte lam is clean, but lacks true artisanal texture.",
+          vocab: ["Spot UV", "Matte Lamination"],
+          consequence: "Accepted as an interim solution, though Elena asked for richer materials next season."
+        },
+        {
+          points: 4,
+          label: "Quote a sky-high luxury price with a 5,000-unit MOQ, forcing Vespera Urban to buy four years of inventory upfront.",
+          salesEval: "Unrealistic MOQ for a 9-hotel boutique brand.",
+          designEval: "Good materials, wrong commercial packaging.",
+          vocab: ["Excess Inventory", "MOQ Mismatch"],
+          consequence: "Procurement rejected the 5,000-unit MOQ."
+        },
+        {
+          points: 1,
+          label: "Deliver leftover Aurelia Work business folios with a Vespera Urban sticker over the old logo.",
+          salesEval: "Unacceptable quality shortcut.",
+          designEval: "Visible cover-up sticker ruins brand integrity.",
+          vocab: ["Brand Dilution", "Improper Rework"],
+          consequence: "Immediate rejection and loss of the boutique pilot."
+        }
+      ]
+    ),
+    createStage(
+      5, "Week 5 • Artwork & Pre-Press Discipline",
+      "Fixing Low-Resolution Client Assets & Bleed Errors",
+      "When Elena's regional marketing coordinator sends artwork for Crest Express and Solis Shores, half the logos are 72-dpi RGB PNG files pulled from a website, and the dielines lack bleed.",
+      "Clarify in writing that pre-press vector reconstruction beyond 2 hours is billed cleanly or included as a value-add milestone, preventing silent timeline slippage.",
+      "Rebuild logos into clean CMYK/Pantone vector paths, convert RGB to print-calibrated profiles, and extend artwork 3mm past the dieline cut edge.",
+      "Why is printing a 72-dpi RGB website PNG directly onto physical hotel merchandise a guaranteed production disaster?",
+      [
+        {
+          points: 10,
+          label: "Audit all files immediately, vectorize the logos cleanly, convert RGB to calibrated CMYK/Pantone profiles with 3mm bleed, and send a visual Pre-Press Proof Sheet for sign-off.",
+          salesEval: "Prevents costly factory reprints and positions your studio as a dependable technical safety net.",
+          designEval: "Essential pre-press hygiene: eliminates pixelation, white edge slivers, and muddy RGB-to-CMYK color shifts.",
+          vocab: ["Vectorization", "3mm Bleed", "RGB vs. CMYK", "Pre-Press Proof"],
+          consequence: "Zero print defects occurred across the initial print run, earning high marks from brand ops."
+        },
+        {
+          points: 7,
+          label: "Email the coordinator asking her to track down vector EPS files from their external ad agency before you start.",
+          salesEval: "Correct division of responsibility, though waiting 5 days for a busy coordinator slows your production slot.",
+          designEval: "Protects print resolution, at the cost of schedule momentum.",
+          vocab: ["Vector EPS", "Critical Path Delay"],
+          consequence: "Artwork sign-off slipped by 6 days while waiting for agency files."
+        },
+        {
+          points: 4,
+          label: "Upscale the 72-dpi PNGs in Photoshop and print them as-is to stay on schedule.",
+          salesEval: "Meets the date on paper, but soft, pixelated logos trigger quality complaints upon delivery.",
+          designEval: "Raster upscaling cannot replace crisp vector curves on physical packaging.",
+          vocab: ["Pixelation", "Raster vs. Vector"],
+          consequence: "Crest Express managers complained that their signage and trays looked blurry."
+        },
+        {
+          points: 1,
+          label: "Print with zero bleed so white paper slivers show along every folded box edge.",
+          salesEval: "Triggers reprint chargebacks.",
+          designEval: "Basic graphic production failure.",
+          vocab: ["Trim Line", "White Edge Sliver"],
+          consequence: "3,000 folding cartons had to be scrapped and reprinted at your expense."
+        }
+      ]
+    ),
+    createStage(
+      6, "Week 6 • Sustainability & Packaging",
+      "Meeting Aurelia & Crest's New Polybag-Free Rule",
+      "Mid-project, Elena informs all vendors that Aurelia & Crest has banned single-use polybags for guest merchandise. Your standard factory packs every mug and kids' kit in clear plastic bags.",
+      "Source cost-neutral paper belly bands or glassine sleeves so switching off plastic doesn't erode your quoted gross margin.",
+      "Design printed kraft paper belly bands and folded tuck-top cartons with water-based varnish to prevent scuffing in transit.",
+      "How do you replace protective plastic polybags in transit without causing scuff damage or blowing the budget?",
+      [
+        {
+          points: 10,
+          label: "Transition to scuff-resistant aqueous-coated tuck cartons and printed kraft belly bands—keeping unit cost flat while giving hotels an attractive plastic-free presentation.",
+          salesEval: "Neutralizes a potential cost spike and keeps you fully compliant with new corporate ESG rules.",
+          designEval: "Aqueous coating prevents ink rub-off during transit without plastic lamination.",
+          vocab: ["Aqueous Coating", "Belly Band", "ESG Compliance"],
+          consequence: "Your swift plastic-free transition impressed Elena's sustainability lead."
+        },
+        {
+          points: 7,
+          label: "Switch to certified compostable PLA bio-bags and pass the $0.14/unit surcharge directly onto Elena's invoice.",
+          salesEval: "Protects your margin, though passing unapproved surcharges creates friction with procurement.",
+          designEval: "Bio-bags look identical to plastic unless clearly labeled.",
+          vocab: ["PLA Bio-Plastic", "Pass-Through Surcharge"],
+          consequence: "Procurement approved the surcharge reluctantly after budget review."
+        },
+        {
+          points: 4,
+          label: "Remove the polybags and ship items bare inside master cartons, risking surface scratches.",
+          salesEval: "Saves packaging cost upfront, risks high damage claims upon arrival.",
+          designEval: "Printed surfaces scuff against cardboard dividers during sea freight.",
+          vocab: ["Surface Scuffing", "Transit Protection"],
+          consequence: "8% of mugs arrived with light glaze scuffs."
+        },
+        {
+          points: 1,
+          label: "Keep using standard polybags anyway, assuming warehouse staff will throw them away before guests see them.",
+          salesEval: "Direct violation of client compliance instructions.",
+          designEval: "Ignores corporate sustainability mandate.",
+          vocab: ["Non-Compliance", "Contract Violation"],
+          consequence: "Receiving docks rejected two pallets for containing banned single-use plastics."
+        }
+      ]
+    ),
+    createStage(
+      7, "Week 7 • Golden Sample & Production QC",
+      "Handling a Minor Shade Variation on Solis Shores Beach Totes",
+      "Your factory's pre-production sample of the woven canvas beach tote for Solis Shores shows a slightly warmer coral shade than the Pantone swatch because the natural unbleached cotton canvas has a warm undertone.",
+      "Get written sign-off on the physical canvas sample with a +/- 5% textile tolerance clause before cutting 8,000 yards of fabric.",
+      "Adjust the screen-print ink formula with a slightly cooler pigment mix to compensate for the warm unbleached canvas base.",
+      "How does a graphic designer compensate when printing bright inks onto warm unbleached natural textiles?",
+      [
+        {
+          points: 10,
+          label: "Formulate a custom pigment-corrected screen ink to neutralize the warm cotton undertone, then secure Elena's written sign-off on the revised physical tote sample.",
+          salesEval: "Locks in objective sign-off on the real textile substrate before bulk fabric cutting.",
+          designEval: "Demonstrates real print-production craft: adjusting ink hue for substrate base tone.",
+          vocab: ["Substrate Undertone", "Pigment Compensation", "Bulk Fabric Cut"],
+          consequence: "The corrected coral tote matched Solis Shores' brand palette accurately."
+        },
+        {
+          points: 7,
+          label: "Send the warm-tinted sample to Elena as-is and ask her to sign a waiver accepting the color shift.",
+          salesEval: "Legally safe if signed, though asking the client to lower visual standards weakens your creative standing.",
+          designEval: "Misses an easy ink-mix fix.",
+          vocab: ["Color Waiver", "Visual Standards"],
+          consequence: "Elena signed off to save time, though noted it wasn't an exact match."
+        },
+        {
+          points: 4,
+          label: "Bleach all 8,000 yards of canvas bright white with harsh chlorine chemicals so standard ink looks accurate.",
+          salesEval: "Adds unexpected chemical processing costs and delays.",
+          designEval: "Destroys the organic 'sun-bleached coastal' look Solis Shores wanted.",
+          vocab: ["Chemical Bleaching", "Aesthetic Drift"],
+          consequence: "The stark white canvas clashed with the resort's natural coastal aesthetic."
+        },
+        {
+          points: 1,
+          label: "Proceed straight to mass production without showing Elena the coral shift, hoping she won't compare it to the Pantone book.",
+          salesEval: "High risk of bulk rejection and chargebacks.",
+          designEval: "Ignores visible color deviation.",
+          vocab: ["Unapproved Deviation", "Bulk Rejection"],
+          consequence: "Resort marketing flagged the off-color totes upon arrival."
+        }
+      ]
+    ),
+    createStage(
+      8, "Week 9 • Urgent Hotel Opening Request",
+      "Accommodating a Fast-Track Order for 4 New Crest Express Properties",
+      "Aurelia & Crest acquires 4 budget hotels and needs Crest Express welcome signage, keycard holders, and lobby mugs in 21 days—half your normal lead time.",
+      "Offer a split-delivery solution: local digital print bridge stock for Day 1 opening, followed by standard sea/road replenishment at contracted rates.",
+      "Use pre-approved modular vector templates with variable property names so studio prep takes hours rather than weeks.",
+      "How can Sales and Design collaborate to hit an impossible 21-day opening deadline without losing money?",
+      [
+        {
+          points: 10,
+          label: "Deploy a 'Fast-Track Bridge' plan: produce 25% opening stock locally via digital print/laser using modular variable-data templates, while shipping the remaining 75% via standard production.",
+          salesEval: "Solves the client's urgent opening crisis profitably without blowing up factory schedules.",
+          designEval: "Modular vector templates with variable data ensure zero layout errors under intense speed.",
+          vocab: ["Split-Delivery Bridge", "Variable Data Printing", "Modular Templates"],
+          consequence: "All 4 newly acquired Crest Express hotels opened on time with branded gear."
+        },
+        {
+          points: 7,
+          label: "Air-freight the entire 4-hotel bulk order from overseas and ask Aurelia & Crest to pay the $9,500 air cargo bill.",
+          salesEval: "Transparent cost pass-through, though heavy ceramic mugs via air freight are painfully expensive.",
+          designEval: "Maintains identical factory finish across all units.",
+          vocab: ["Air Freight Surcharge", "Weight-to-Value Ratio"],
+          consequence: "Procurement approved reluctantly due to lack of alternatives."
+        },
+        {
+          points: 4,
+          label: "Absorb the air-freight cost yourself to win brownie points, wiping out your profit on the entire order.",
+          salesEval: "Generous but commercially unsustainable.",
+          designEval: "No impact on design.",
+          vocab: ["Unrecovered Freight", "Profit Erosion"],
+          consequence: "Your finance team flagged the negative margin on the order."
+        },
+        {
+          points: 1,
+          label: "Promise 21-day delivery via normal sea freight knowing full well the ship takes 32 days.",
+          salesEval: "Guaranteed missed opening date and breach of SLA.",
+          designEval: "Rushed artwork for nothing.",
+          vocab: ["False Promise", "SLA Breach"],
+          consequence: "The 4 hotels opened with blank unbranded supplies, causing sharp friction."
+        }
+      ]
+    ),
+    createStage(
+      9, "Week 11 • Inventory & Warehousing",
+      "Managing Multi-Property Drop-Shipping Across 45 Hotels",
+      "Instead of shipping to one central warehouse, Aurelia & Crest asks if you can drop-ship mixed pallet quantities directly to 45 individual hotels across six countries.",
+      "Price a structured per-drop pick-and-pack fulfillment fee and verify customs/VAT rules for cross-border shipments.",
+      "Design clear, multi-lingual outer carton content manifests and hotel-tier color labels so front-desk staff don't open the wrong boxes.",
+      "What operational and graphic details prevent chaos when drop-shipping directly to dozens of individual hotels?",
+      [
+        {
+          points: 10,
+          label: "Implement a per-property pick-and-pack fulfillment tier with automated ASN tracking, paired with color-coded hotel-tier carton labels and illustrated unpacking guides.",
+          salesEval: "Turns complex multi-site logistics into a clean, billable value-added service.",
+          designEval: "Clear visual hierarchy on shipping cartons prevents receiving errors at busy hotel loading docks.",
+          vocab: ["Drop-Shipping", "Pick-and-Pack Fulfillment", "ASN (Advance Ship Notice)"],
+          consequence: "99.2% of cartons reached the exact right hotels without mis-shipments."
+        },
+        {
+          points: 7,
+          label: "Agree to drop-ship to all 45 hotels at no extra charge using your existing unit prices.",
+          salesEval: "Delights procurement, though 45 separate courier consignments eat heavily into your margin.",
+          designEval: "Standard labels work reasonably well.",
+          vocab: ["Fulfillment Overhead", "Margin Dilution"],
+          consequence: "Deliveries succeeded, though logistics costs ran 11% over budget."
+        },
+        {
+          points: 4,
+          label: "Refuse individual hotel shipping and dump all 45 pallets at their corporate office lobby.",
+          salesEval: "Technically follows old terms, but creates an operational nightmare for Elena's headquarters.",
+          designEval: "Unmarked pallets cause sorting confusion.",
+          vocab: ["Inflexible Fulfillment", "Client Friction"],
+          consequence: "Elena's team had to hire emergency local movers to clear their headquarters."
+        },
+        {
+          points: 1,
+          label: "Ship unlabeled mixed cartons randomly across properties and tell hotel GMs to trade extras among themselves.",
+          salesEval: "Total operational breakdown.",
+          designEval: "Zero carton labeling system.",
+          vocab: ["Inventory Chaos", "Delivery Failure"],
+          consequence: "Luxury items ended up at budget hotels and vice versa."
+        }
+      ]
+    ),
+    createStage(
+      10, "Week 14 • Quality Incident Response",
+      "Fixing Smudged Ink on Kids' Waterproof Activity Mats",
+      "At two Solis Shores resorts, lifeguards report that sunscreen lotion causes the black outline ink on the children's waterproof activity mats to smudge onto kids' hands.",
+      "Immediately quarantine remaining stock, issue a proactive replacement batch at your cost, and verify non-toxic chemical compliance.",
+      "Switch from standard surface ink to UV-cured or subsurface reverse-printed polypropylene so sunscreen oils never touch the ink layer.",
+      "How does subsurface (reverse) printing solve chemical/sunscreen abrasion on children's resort products?",
+      [
+        {
+          points: 10,
+          label: "Quarantine the affected batch immediately, ship air-replacements, and re-engineer the mats using subsurface reverse-printing sealed beneath matte clear polypropylene—making ink 100% immune to sunscreen.",
+          salesEval: "Fast, transparent containment protects family safety and preserves your resort contract.",
+          designEval: "Subsurface reverse printing permanently locks inks away from skin contact and chemical oils.",
+          vocab: ["Subsurface Reverse Printing", "Batch Quarantine", "Chemical Abrasion Resistance"],
+          consequence: "Resort safety directors commended your rapid engineering fix."
+        },
+        {
+          points: 7,
+          label: "Add an extra clear over-varnish coat on top of the ink and replace the two resorts' stock.",
+          salesEval: "Reasonable containment, though top varnishes can still wear down over a long summer.",
+          designEval: "Improves rub resistance moderately.",
+          vocab: ["Over-Varnish", "Rub Resistance"],
+          consequence: "Solved the immediate smudge, though heavier wear appeared late in summer."
+        },
+        {
+          points: 4,
+          label: "Tell the resorts to instruct parents not to let children use the mats after applying sunscreen.",
+          salesEval: "Completely unrealistic at a beach/pool holiday resort.",
+          designEval: "Fails real-world user-context testing.",
+          vocab: ["User-Context Failure", "Deflection"],
+          consequence: "Elena rejected the excuse and demanded a technical fix."
+        },
+        {
+          points: 1,
+          label: "Deny the smudge issue and claim the resorts stored the mats improperly.",
+          salesEval: "Destroys trust on a child-facing product.",
+          designEval: "Ignores obvious ink-formulation failure.",
+          vocab: ["Accountability Failure", "Brand Risk"],
+          consequence: "Solis Shores pulled all your children's items from their resorts."
+        }
+      ]
+    ),
+    createStage(
+      11, "Week 17 • Moving Up the Value Chain",
+      "Pitching Bespoke Pieces for The Aurelia Grand",
+      "Having proven reliability across the mid-tier and resort properties, you get a rare chance to pitch 3 bespoke decorative items for The Aurelia Grand (top-end luxury) alongside your regular quarterly review.",
+      "Propose a dedicated luxury pricing tier with small-batch artisan MOQs and high-touch concierge account management.",
+      "Showcase heirloom materials (honed travertine, brushed solid brass, debossed full-grain vegetable-tanned leather) with restrained monogramming.",
+      "What must change in both Sales posture and Graphic Design restraint when pitching top-end luxury vs. budget/resort tiers?",
+      [
+        {
+          points: 10,
+          label: "Present an understated 'Quiet Luxury' capsule—honed travertine trays, brushed solid brass, and blind-debossed vegetable-tanned leather with micro-monograms—backed by dedicated concierge QC.",
+          salesEval: "Elevates your company out of the 'mid-market vendor' box into high-margin luxury territory.",
+          designEval: "Demonstrates luxury restraint: tactile weight, authentic materials, and subtle tonal branding instead of loud logos.",
+          vocab: ["Quiet Luxury", "Tonal Branding", "Heirloom Substrates", "Concierge QC"],
+          consequence: "The Aurelia Grand approved a 5-property luxury pilot for Q4."
+        },
+        {
+          points: 7,
+          label: "Offer your existing Vespera Urban boutique items with larger gold-foil logos to make them look more luxurious.",
+          salesEval: "Easy to quote, though oversized gold logos often read as 'flashy' rather than true luxury.",
+          designEval: "Oversized branding contradicts top-end luxury codes.",
+          vocab: ["Logo Scale", "Sub-Brand Differentiation"],
+          consequence: "Approved only for back-of-house staff gifting rather than guest suites."
+        },
+        {
+          points: 4,
+          label: "Quote the luxury items at budget prices to guarantee winning the order.",
+          salesEval: "In luxury hospitality, suspiciously cheap quotes signal inferior materials rather than value.",
+          designEval: "Leaves zero budget for authentic brass or stone.",
+          vocab: ["Price-Quality Signaling", "Luxury Positioning"],
+          consequence: "The Aurelia Grand's creative director doubted your luxury credentials."
+        },
+        {
+          points: 1,
+          label: "Tell Elena you prefer sticking strictly to Crest Express budget mugs because luxury is too fussy.",
+          salesEval: "Caps your company's growth ceiling permanently.",
+          designEval: "Abandons creative progression.",
+          vocab: ["Growth Ceiling", "Account Stagnation"],
+          consequence: "You remained locked strictly in low-margin budget tenders."
+        }
+      ]
+    ),
+    createStage(
+      12, "Week 20 • Annual Vendor Performance Review",
+      "Graduating from Catalog Vendor to Preferred Chain Supplier",
+      "At year-end, Aurelia & Crest consolidates its supplier roster from 14 vendors down to 5 Approved Preferred Suppliers. Your team presents your annual performance scorecard and next-year roadmap.",
+      "Summarize your on-time delivery KPIs, propose proactive stock-forecasting buffers, and lock in preferred supplier status.",
+      "Deliver a cohesive 'Year-2 Design Evolution Lookbook' refreshing seasonal colors while preserving existing tooling investments.",
+      "How do you synthesize a year of steady operational execution and creative growth into a permanent preferred-supplier seat?",
+      [
+        {
+          points: 10,
+          label: "Present a data-backed KPI scorecard (98.5% OTIF delivery, zero safety incidents) alongside a Year-2 Seasonal Color & Texture Refresh Lookbook that reuses Year-1 tooling to save the chain 12%.",
+          salesEval: "Combines hard operational reliability with proactive cost-saving account management.",
+          designEval: "Shows strategic design stewardship: refreshing seasonal palettes without forcing costly re-tooling.",
+          vocab: ["OTIF (On-Time In-Full)", "Tooling Reuse", "Preferred Supplier Status"],
+          consequence: "Aurelia & Crest named your company an Approved Preferred Supplier for the chain."
+        },
+        {
+          points: 7,
+          label: "Offer an across-the-board 3% renewal discount if they keep you on the preferred supplier list.",
+          salesEval: "Retains the account, though relies on price concessions rather than strategic value.",
+          designEval: "No forward-looking creative roadmap presented.",
+          vocab: ["Renewal Discount", "Vendor Retention"],
+          consequence: "Kept on the approved roster for standard recurring orders."
+        },
+        {
+          points: 4,
+          label: "Show up with the exact same Year-1 catalog PDF and ask what they want to reorder.",
+          salesEval: "Passive account management risks losing share to hungrier competitors.",
+          designEval: "Zero seasonal evolution.",
+          vocab: ["Passive Account Management"],
+          consequence: "Retained as a backup vendor rather than primary preferred partner."
+        },
+        {
+          points: 1,
+          label: "Skip the formal presentation and simply email an updated price list showing a 9% increase.",
+          salesEval: "Alienates procurement during a supplier consolidation review.",
+          designEval: "Zero creative engagement.",
+          vocab: ["Vendor Consolidation", "Account Loss"],
+          consequence: "Removed from the core preferred supplier roster."
+        }
+      ]
+    )
+  ],
+
+  // =========================================================================
+  // PATH 3: HIGH-FRICTION RECOVERY TRACK (Over-Promised Price & Speed)
+  // =========================================================================
+  path3: [
+    createStage(
+      1, "Week 1 • Credibility Reset",
+      "Walking Back an Unrealistic '48-Hour Sample & 20% Off' Promise",
+      "Elena replies skeptically to your aggressive email: 'A 20% discount with zero MOQs and 48-hour custom samples sounds too good to be true—especially given EN-71 child safety rules and five distinct hotel tiers. Explain realistically how you actually deliver this.'",
+      "Reset commercial expectations transparently without looking dishonest—segmenting rapid digital mockups from physical safety-tested prototypes.",
+      "Clarify that while 3D CAD renders and digital proofs take 48 hours, genuine physical EN-71 prototypes require proper tooling and cure times.",
+      "How do Sales and Design regain credibility after an overly aggressive sales email triggers skepticism from an experienced client?",
+      [
+        {
+          points: 10,
+          label: "Own the distinction transparently: deliver photorealistic 3D CAD & Pantone concept proofs in 48 hours, while mapping a realistic 12-day physical Golden Sample and accredited EN-71 lab testing schedule.",
+          salesEval: "Honest recalibration saves the deal—clients respect transparency far more than compounding an impossible promise.",
+          designEval: "Separates fast digital visualization from disciplined physical prototyping and safety certification.",
+          vocab: ["Expectation Reset", "3D CAD Proofing", "Prototyping Lead Time"],
+          consequence: "Elena appreciated your candor and gave you a cautious probationary trial on Crest Express and Solis Shores."
+        },
+        {
+          points: 7,
+          label: "Send quick paper mockups within 48 hours to technically honor the speed claim, while admitting custom luxury tooling needs more time.",
+          salesEval: "Partially salvages credibility, though margin pressure from the 20% discount claim still looms.",
+          designEval: "Paper mockups help visualize scale, though feel rough.",
+          vocab: ["Mockup", "Margin Pressure"],
+          consequence: "Elena allowed you to quote, though procurement held you tightly to aggressive price targets."
+        },
+        {
+          points: 4,
+          label: "Double down and claim you have secret overnight factories that bypass normal safety and tooling timelines.",
+          salesEval: "Deepens distrust—experienced hospitality buyers know safety certifications cannot happen overnight.",
+          designEval: "Signals reckless disregard for material curing and QA.",
+          vocab: ["Credibility Deficit", "Compliance Red Flag"],
+          consequence: "Elena restricted your quote strictly to low-risk budget items."
+        },
+        {
+          points: 1,
+          label: "Send generic stock photos downloaded from the internet within 48 hours and pretend they are custom samples.",
+          salesEval: "Immediate fraud—guarantees blacklisting.",
+          designEval: "Complete misrepresentation of studio capability.",
+          vocab: ["Misrepresentation", "Blacklisting"],
+          consequence: "Elena's team reverse-image-searched the photos and terminated contact."
+        }
+      ]
+    ),
+    createStage(
+      2, "Week 2 • Margin Recovery & Scoping",
+      "Escaping the '20% Cheaper' Trap Without Losing the Deal",
+      "Procurement holds you to your email's '20% below competitor quote' claim on a 15,000-unit order across Crest Express and Aurelia Work. At that price, your factory runs at a -4% net loss.",
+      "Use structural value engineering (VE) and consolidated SKU standardization to legitimately hit the target price while restoring a positive margin.",
+      "Redesign multi-part assemblies into single-piece injection/stamped forms and optimize sheet nesting to cut material waste by 22%.",
+      "When a salesperson over-promises on price, how can Design and Engineering rescue gross margin without cheapening the product?",
+      [
+        {
+          points: 10,
+          label: "Re-engineer the product geometry for 1-piece molding and optimized sheet-nesting layout—cutting raw material waste by 22% so you hit procurement's target price at a healthy 28% gross margin.",
+          salesEval: "Rescues profitability legitimately through engineering efficiency rather than hidden corner-cutting.",
+          designEval: "Smart Design-for-Manufacturing (DFM) reduces part count and assembly labor while preserving clean lines.",
+          vocab: ["Design for Manufacturing (DFM)", "Sheet Nesting", "Margin Recovery"],
+          consequence: "Procurement signed the PO, impressed that you hit the price target with clean engineering."
+        },
+        {
+          points: 7,
+          label: "Explain that the 20% discount only applies to orders above 25,000 units, negotiating a 10% middle-ground price for 15,000 units.",
+          salesEval: "Reasonable commercial negotiation, though procurement feels slightly baited-and-switched.",
+          designEval: "Keeps original material specs intact.",
+          vocab: ["Volume Threshold", "Price Re-Negotiation"],
+          consequence: "Procurement accepted reluctantly, warning against future price surprises."
+        },
+        {
+          points: 4,
+          label: "Accept the -4% loss on the order just to get your foot in the door, hoping to raise prices later.",
+          salesEval: "Leaves zero financial buffer if anything goes wrong in production or freight.",
+          designEval: "Zero budget for proper proofing.",
+          vocab: ["Negative Margin", "Financial Fragility"],
+          consequence: "Every minor production hiccup immediately turned into out-of-pocket cash losses."
+        },
+        {
+          points: 1,
+          label: "Quietly downgrade stainless steel and heavy ceramic to thin hollow tin and fragile low-fire clay without telling procurement.",
+          salesEval: "Hidden spec degradation triggers massive defect claims and legal disputes.",
+          designEval: "Severe structural weakness.",
+          vocab: ["Spec Degradation", "Latent Defect"],
+          consequence: "Items dented and cracked during initial handling."
+        }
+      ]
+    ),
+    createStage(
+      3, "Week 3 • Children's Equipment Compliance Crisis",
+      "Fixing Uncertified Inks on the Solis Shores Kids' Activity Set",
+      "To hit your tight price and timeline, your junior buyer sourced standard commercial screen inks for the Solis Shores wooden kids' puzzles. Right before print run, your designer notices the ink batch lacks EN-71 Part 3 heavy-metal migration certification.",
+      "Absorb the 3-day schedule adjustment and swap to certified inks immediately—never ship uncertified children's goods.",
+      "Halt press setup immediately and switch to certified EN-71 Part 3 non-toxic water-based inks, recalibrating screen mesh counts.",
+      "Why is stopping the press over uncertified ink on a children's puzzle non-negotiable, even when already behind schedule?",
+      [
+        {
+          points: 10,
+          label: "Halt the press immediately, swap to certified EN-71 Part 3 water-based inks, recalibrate screen mesh density, and inform Elena transparently with a recovered shipping plan.",
+          salesEval: "Prevents catastrophic product recall and legal liability; transparency builds trust.",
+          designEval: "Protects child safety and adjusts screen mesh for water-based ink viscosity.",
+          vocab: ["EN-71 Part 3 Migration", "Press Stop", "Screen Mesh Calibration"],
+          consequence: "Elena thanked your team for prioritizing child safety over blind speed."
+        },
+        {
+          points: 7,
+          label: "Switch to certified inks quietly without telling Elena, working weekend overtime to recover the 3 lost days.",
+          salesEval: "Safe outcome, though overtime eats further into your thin margin.",
+          designEval: "Ensures full chemical safety compliance.",
+          vocab: ["Overtime Absorption", "Compliance Safeguard"],
+          consequence: "Batch passed safety inspection cleanly on arrival."
+        },
+        {
+          points: 4,
+          label: "Print the puzzles with the uncertified ink and apply a clear varnish over top hoping it seals the heavy metals inside.",
+          salesEval: "Fails chemical migration testing when toddlers chew on puzzle pieces.",
+          designEval: "Top varnish does not pass EN-71 substrate migration tests.",
+          vocab: ["Chemical Migration", "Failed Compliance"],
+          consequence: "Random port customs testing flagged elevated lead/phthalate levels and impounded the shipment."
+        },
+        {
+          points: 1,
+          label: "Run the uncertified ink anyway and falsify the batch certificate date to match an older test report.",
+          salesEval: "Criminal fraud and severe civil liability.",
+          designEval: "Complete ethical breakdown.",
+          vocab: ["Certificate Fraud", "Recall Liability"],
+          consequence: "Audit uncovered the mismatched batch code, triggering immediate contract termination and legal action."
+        }
+      ]
+    ),
+    createStage(
+      4, "Week 4 • Brand Guidelines Friction",
+      "Resolving Clashing Typography & Stretched Logos",
+      "Because your initial pitch skipped brand manual onboarding, your studio rushed layout files for Aurelia Work and Vespera Urban—stretching Vespera's serif wordmark horizontally by 12% to fit a narrow tray and using default Arial instead of their licensed brand typeface.",
+      "Pause plating for 24 hours to fix brand errors cleanly rather than billing the client for off-brand goods they can legally reject.",
+      "Restore 100% proportional vector lockup with proper clear-space, license the official brand typeface, and adjust layout hierarchy.",
+      "Why do luxury and upper-upscale hospitality brand directors treat stretched logos or substituted fonts as grounds for total order rejection?",
+      [
+        {
+          points: 10,
+          label: "Catch the distortion in internal pre-press QC, restore exact proportional vector lockups, install the licensed brand font, and submit clean proofs before making print plates.",
+          salesEval: "Prevents a 100% brand-non-conformance rejection at delivery.",
+          designEval: "Upholds core typographic integrity: never distort aspect ratios or substitute unapproved system fonts.",
+          vocab: ["Aspect Ratio Lockup", "Logo Clear-Space", "Typography Licensing"],
+          consequence: "Vespera Urban's brand director signed off on the corrected proofs without complaint."
+        },
+        {
+          points: 7,
+          label: "Ask Elena if Vespera Urban will grant a one-time exception for the stretched logo to avoid delaying plate-making by two days.",
+          salesEval: "Honest question, though asking a brand director to approve a distorted logo hurts your design reputation.",
+          designEval: "Shows awareness of the rule, but reluctance to fix a basic layout error.",
+          vocab: ["Brand Exception", "Layout Error"],
+          consequence: "Elena refused the exception and required the plates to be remade."
+        },
+        {
+          points: 4,
+          label: "Leave the stretched logo as-is, assuming nobody notices a 12% horizontal stretch on a tray.",
+          salesEval: "Brand managers spot distorted logos instantly.",
+          designEval: "Violates fundamental graphic design standards.",
+          vocab: ["Visual Distortion", "Brand Non-Conformance"],
+          consequence: "Vespera Urban rejected the entire tray batch upon inspection."
+        },
+        {
+          points: 1,
+          label: "Claim that stretching the logo was an 'avant-garde artistic interpretation' of their brand guidelines.",
+          salesEval: "Insults the client's intelligence.",
+          designEval: "Unprofessional excuse for sloppy vector handling.",
+          vocab: ["Unprofessionalism", "Client Alienation"],
+          consequence: "Elena removed your studio from all design-sensitive hotel tiers."
+        }
+      ]
+    ),
+    createStage(
+      5, "Week 5 • No-MOQ Fallout",
+      "Managing 14 Tiny Micro-Orders Across Different Finishes",
+      "Because you promised 'no minimum order quantities' in your first email, regional managers send 14 micro-orders of 25–40 units each in different Pantone colors—creating massive press wash-up and setup losses.",
+      "Propose a 'Gang-Run & Neutral Base' commercial solution: batching micro-orders onto shared press sheets or standardizing base colors with custom sleeves.",
+      "Design standardized neutral bases paired with digital-printed variable wraps/bands so micro-runs require zero spot-ink press wash-ups.",
+      "How can gang-run printing and modular sleeves rescue profitability when a client takes advantage of a 'no-MOQ' promise?",
+      [
+        {
+          points: 10,
+          label: "Consolidate the 14 micro-orders using neutral standardized base items paired with gang-run digitally printed belly bands and custom decals—cutting setup waste by 70%.",
+          salesEval: "Honors your no-MOQ promise without bankrupting your production floor.",
+          designEval: "Clever modular graphic system: shared physical core + custom gang-run printed sleeves.",
+          vocab: ["Gang-Run Printing", "Press Wash-Up", "Modular Sleeves"],
+          consequence: "All 14 micro-orders shipped smoothly while keeping your unit economics positive."
+        },
+        {
+          points: 7,
+          label: "Run all 14 separate Pantone press setups at a loss, but introduce a formal 250-unit MOQ policy for all future orders.",
+          salesEval: "Honors the initial promise cleanly, though absorbs heavy setup losses now.",
+          designEval: "Delivers exact Pantone spot colors per micro-order.",
+          vocab: ["Setup Amortization", "Policy Reset"],
+          consequence: "Delivered on time, though your finance team issued a strict margin warning."
+        },
+        {
+          points: 4,
+          label: "Combine all 14 orders into a single generic color without asking the regional managers so you only run the press once.",
+          salesEval: "Triggers immediate complaints from properties that ordered specific brand colors.",
+          designEval: "Ignores sub-brand color differentiation.",
+          vocab: ["Unauthorized Consolidation", "Color Mismatch"],
+          consequence: "Eight properties disputed their invoices for wrong colors."
+        },
+        {
+          points: 1,
+          label: "Cancel the 14 micro-orders abruptly and tell Elena 'no MOQ' was just marketing hype.",
+          salesEval: "Destroys remaining trust with procurement.",
+          designEval: "Abandons commitments.",
+          vocab: ["Breach of Promise", "Reputational Damage"],
+          consequence: "Procurement placed your account on probationary hold."
+        }
+      ]
+    ),
+    createStage(
+      6, "Week 6 • Packaging & Transit Durability",
+      "Preventing Breakage on Thin-Margin Ceramic Mugs",
+      "To save money on your tight Crest Express budget quote, your warehouse packed 4,000 ceramic lobby mugs in single-wall corrugated cartons with thin tissue paper. During a sample drop test, 3 out of 12 mugs shatter.",
+      "Invest $0.09/unit in double-wall corrugated dividers immediately—far cheaper than replacing shattered pallets and paying penalty fees.",
+      "Re-configure the carton grid dieline with interlocking 5-ply flute partitions and bold 'FRAGILE / THIS SIDE UP' visual icons.",
+      "Why is skipping an ISTA transit drop-test on fragile hospitality ceramics a classic false economy?",
+      [
+        {
+          points: 10,
+          label: "Upgrade immediately to 5-ply double-wall master cartons with interlocking corrugated cell dividers and clear handling iconography—passing the 1-meter drop test with zero breakage.",
+          salesEval: "Spends $360 on better cartons to prevent $8,000+ in breakage claims and delayed hotel openings.",
+          designEval: "Structural grid partitions and high-visibility handling graphics protect physical goods in transit.",
+          vocab: ["5-Ply Corrugated", "ISTA Drop-Test", "Cell Partitions"],
+          consequence: "Bulk ceramic shipment arrived at 22 Crest Express hotels with <0.3% breakage."
+        },
+        {
+          points: 7,
+          label: "Stuff extra scrap newspaper and loose packing peanuts around the mugs to cushion them cheaply.",
+          salesEval: "Low material cost, though loose fill shifts during sea vibration.",
+          designEval: "Messy unpacking experience for hotel housekeeping teams.",
+          vocab: ["Transit Vibration", "Loose Fill"],
+          consequence: "4% breakage occurred—manageable, though housekeeping complained about messy foam peanuts."
+        },
+        {
+          points: 4,
+          label: "Ship the single-wall cartons anyway and buy cheap cargo insurance hoping claims will cover broken mugs.",
+          salesEval: "Insurance claims take months to pay out and don't fix empty hotel shelves on opening day.",
+          designEval: "Ignores failed drop-test evidence.",
+          vocab: ["False Economy", "Claim Lag"],
+          consequence: "19% of mugs arrived shattered, causing an immediate shortage across 6 hotels."
+        },
+        {
+          points: 1,
+          label: "Ship the shattered-prone cartons and blame the trucking company when hotels open boxes of broken ceramic.",
+          salesEval: "Inadequate export packaging is legally the shipper's fault, not the carrier's.",
+          designEval: "Complete structural packaging failure.",
+          vocab: ["Insufficient Packaging", "Shipper Liability"],
+          consequence: "Aurelia & Crest deducted the full damaged shipment from your invoice."
+        }
+      ]
+    ),
+    createStage(
+      7, "Week 8 • Pre-Shipment Inspection",
+      "Discovering Off-Center Logo Printing on 2,000 Business Folios",
+      "During pre-shipment QC, your inspector discovers that 2,000 Aurelia Work desk folios have the silver foil logo stamped 6mm too low, overlapping a stitched seam.",
+      "Negotiate a transparent solution with Elena: rework/replace or offer a steep discount for back-of-house staff use while rushing clean guest-facing replacements.",
+      "Identify why the foil stamping die slipped on the stitched seam and add a recessed deboss bed so foil never crosses stitching.",
+      "When a visible manufacturing defect is caught right before shipping, how do you protect client trust while minimizing financial loss?",
+      [
+        {
+          points: 10,
+          label: "Disclose the defect upfront before shipping: offer the 2,000 seam-overlapping folios at a 65% discount for internal staff training while rushing 2,000 newly stamped folios with a recessed deboss bed for guest rooms.",
+          salesEval: "Turns a disaster into an honest, commercially creative recovery that keeps guest standards spotless.",
+          designEval: "Fixes the root mechanical flaw (recessed deboss bed away from seam height variation).",
+          vocab: ["Transparent Disclosure", "Recessed Deboss Bed", "Grade-B Salvage"],
+          consequence: "Elena respected your honesty—procurement bought the discounted batch for internal training and praised the clean guest batch."
+        },
+        {
+          points: 7,
+          label: "Scrap all 2,000 folios quietly and absorb a 10-day delay to reprint them cleanly.",
+          salesEval: "Protects quality, though an unexplained 10-day delay irritates hotel operations.",
+          designEval: "Fixes the visual defect.",
+          vocab: ["Scrap Loss", "Schedule Slippage"],
+          consequence: "Clean goods arrived 10 days late with a minor late-delivery penalty."
+        },
+        {
+          points: 4,
+          label: "Mix the 2,000 defective folios randomly inside cartons of good ones hoping hotel staff won't notice.",
+          salesEval: "Deceptive mixing ruins trust across the entire account.",
+          designEval: "Allows visibly flawed foil stamping into guest rooms.",
+          vocab: ["Batch Dilution", "Deceptive QC"],
+          consequence: "Housekeeping supervisors photographed the bad folios and escalated to headquarters."
+        },
+        {
+          points: 1,
+          label: "Ship all 2,000 defective folios and invoice full price, claiming seam overlap is normal.",
+          salesEval: "Guaranteed invoice dispute and chargeback.",
+          designEval: "Foil cracking over stitching is an obvious print defect.",
+          vocab: ["Foil Cracking", "Invoice Dispute"],
+          consequence: "Procurement froze all pending payments on your account."
+        }
+      ]
+    ),
+    createStage(
+      8, "Week 10 • Supply Chain & Freight Crunch",
+      "Facing a Peak-Season Ocean Freight Spike",
+      "Ocean container rates jump 40% right as your Solis Shores and Crest Express orders finish production. Your thin initial quote left almost zero freight contingency.",
+      "Present open-book freight bills and propose optimizing pallet cube utilization (floor-loading vs. palletizing) to fit everything into one 40'HQ container instead of two.",
+      "Adjust outer carton dimensions by 15mm so boxes interlock cleanly inside a 40-foot High Cube container with 96% space utilization.",
+      "How can carton dimension engineering and container cube optimization rescue a shipment from a sudden freight rate spike?",
+      [
+        {
+          points: 10,
+          label: "Re-engineer outer carton proportions to achieve 96% cube utilization inside a single 40'HQ container (eliminating a second LCL shipment) and share transparent freight documentation with procurement.",
+          salesEval: "Saves $4,800 in redundant freight fees through smart logistics engineering.",
+          designEval: "Structural carton sizing directly optimizes shipping container geometry.",
+          vocab: ["Cube Utilization", "40'HQ Container", "LCL vs. FCL"],
+          consequence: "Shipment sailed on budget without needing an emergency surcharge."
+        },
+        {
+          points: 7,
+          label: "Split the 40% freight spike 50/50 with Aurelia & Crest using open-book carrier invoices.",
+          salesEval: "Fair compromise when supported by transparent carrier quotes.",
+          designEval: "Standard carton layout.",
+          vocab: ["Open-Book Pricing", "Cost Sharing"],
+          consequence: "Procurement agreed to share half the spike due to transparent documentation."
+        },
+        {
+          points: 4,
+          label: "Hold the finished goods in your warehouse indefinitely until ocean freight rates drop next quarter.",
+          salesEval: "Misses the entire summer resort window and breaches delivery dates.",
+          designEval: "Seasonal resort graphics become outdated.",
+          vocab: ["Seasonal Obsolescence", "Delivery Breach"],
+          consequence: "Solis Shores canceled the late summer order."
+        },
+        {
+          points: 1,
+          label: "Add an unapproved $7,500 'administrative surcharge' onto the final invoice without prior agreement.",
+          salesEval: "Contractual violation—procurement refuses to pay unapproved add-ons.",
+          designEval: "No design relevance.",
+          vocab: ["Unapproved Billing", "Payment Freeze"],
+          consequence: "Legal placed your final settlement under dispute review."
+        }
+      ]
+    ),
+    createStage(
+      9, "Week 12 • Resort Guest Feedback",
+      "Addressing Fading Colors on Poolside Kids' Float Rings",
+      "After three weeks of intense Mediterranean sun and chlorinated pool water at Solis Shores, the bright magenta graphics on your inflatable kids' pool rings fade noticeably.",
+      "Acknowledge the UV fade issue quickly, offer a mid-season replacement run, and lock in UV-inhibitor specs for future resort orders.",
+      "Specify UV-stabilized outdoor pigments (Blue Wool Scale 7+) and phthalate-free matte PVC for all poolside/marine items.",
+      "Why do standard indoor CMYK printing inks fade within weeks at sunny outdoor holiday resorts?",
+      [
+        {
+          points: 10,
+          label: "Produce a rapid replacement batch using UV-stabilized outdoor pigments (Blue Wool Scale 7+) and chlorinated-water-resistant matte PVC, shipping replacements ahead of peak August occupancy.",
+          salesEval: "Proactive recovery salvages your resort reputation and proves technical accountability.",
+          designEval: "Specifies lightfastness ratings (Blue Wool Scale) essential for outdoor resort environments.",
+          vocab: ["UV-Stabilized Pigments", "Blue Wool Scale", "Lightfastness"],
+          consequence: "Solis Shores resort GMs praised the vibrant, fade-free replacement rings."
+        },
+        {
+          points: 7,
+          label: "Offer a 20% credit on the faded pool rings and promise UV inks for next year's order.",
+          salesEval: "Fair financial gesture, though faded rings remain in pools all summer.",
+          designEval: "Identifies the right technical fix for next season.",
+          vocab: ["Service Credit", "Next-Season Spec"],
+          consequence: "Accepted, though resort marketing noted the washed-out look in guest photos."
+        },
+        {
+          points: 4,
+          label: "Tell the resorts that fading is natural in the sun and recommend storing inflatable rings indoors during sunny afternoons.",
+          salesEval: "Absurd advice for poolside resort equipment.",
+          designEval: "Ignores basic outdoor lightfastness specifications.",
+          vocab: ["Specification Oversight", "Deflection"],
+          consequence: "Elena flagged the response as unhelpful and amateurish."
+        },
+        {
+          points: 1,
+          label: "Blame the hotel pool staff for putting too much chlorine in the water.",
+          salesEval: "Alienate resort operations by blaming standard pool sanitation.",
+          designEval: "Fails chemical-resistance accountability.",
+          vocab: ["Blame Shifting", "Account Friction"],
+          consequence: "Solis Shores refused to sign off on final acceptance."
+        }
+      ]
+    ),
+    createStage(
+      10, "Week 15 • Legal & Warranty Negotiation",
+      "Resolving Responsibility for Water-Damaged Lobby Brochure Racks",
+      "At three coastal properties, the MDF core inside your decorative lobby brochure racks swelled after floor mopping because the bottom edge was left unsealed.",
+      "Negotiate a constructive warranty settlement—replacing the bases with sealed waterproof PVC/aluminum plinths—rather than entering a costly legal battle.",
+      "Specify sealed marine-grade plywood or anodized aluminum plinth bases on all floor-standing lobby FF&E.",
+      "How do poor edge-sealing details on lobby furniture lead to warranty disputes, and how should Sales + Design resolve them?",
+      [
+        {
+          points: 10,
+          label: "Accept responsibility for the unsealed base edge, retrofit all affected racks with sealed anodized aluminum plinths at your cost, and update your FF&E technical spec sheet for future builds.",
+          salesEval: "Avoids protracted legal fees and proves you stand behind your furniture engineering.",
+          designEval: "Corrects a classic hospitality FF&E detail: floor-contact furniture must resist daily mopping moisture.",
+          vocab: ["Edge-Sealing", "Anodized Plinth", "FF&E Warranty"],
+          consequence: "Legal closed the dispute file cleanly, noting your constructive remediation."
+        },
+        {
+          points: 7,
+          label: "Offer to split the repair cost 50/50 with Aurelia & Crest, arguing housekeeping used excessively wet mops.",
+          salesEval: "Compromise avoids court, though leaves mild friction with hotel operations.",
+          designEval: "Adds waterproof edge-banding on repaired units.",
+          vocab: ["Cost-Split Settlement", "Edge-Banding"],
+          consequence: "Settled without litigation, though procurement remained cautious."
+        },
+        {
+          points: 4,
+          label: "Send cans of wood sealer to the hotel maintenance engineers and tell them to paint the bottoms themselves.",
+          salesEval: "Pushes warranty rework labor onto hotel staff.",
+          designEval: "Unprofessional field patch.",
+          vocab: ["Field Patch", "Warranty Shirk"],
+          consequence: "Hotel GMs refused and escalated to corporate legal."
+        },
+        {
+          points: 1,
+          label: "Refuse any remediation and threaten to counter-sue if Aurelia & Crest withholds final payment.",
+          salesEval: "Escalates an easily fixable $2,500 defect into a full-scale commercial lawsuit.",
+          designEval: "Defends a clear material specification flaw (raw MDF on wet floors).",
+          vocab: ["Litigation Escalation", "Payment Withholding"],
+          consequence: "Formal legal dispute initiated over defective workmanship and consequential floor staining."
+        }
+      ]
+    ),
+    createStage(
+      11, "Week 18 • Salvaging the Relationship",
+      "Proposing a Stabilized Year-2 Operational Plan",
+      "Despite early turbulence from your over-promised opening pitch, Elena acknowledges your team worked hard to fix issues when challenged. She asks how you would run things differently if kept on the vendor list for standard items.",
+      "Present a disciplined Service Level Agreement (SLA) with realistic lead times, transparent MOQs, and proactive QC gates.",
+      "Establish a standardized Brand Spec Sheet library so artwork, Pantone targets, and safety certs are locked before quoting.",
+      "How do you demonstrate organizational maturity after a bumpy first project?",
+      [
+        {
+          points: 10,
+          label: "Present a 'Lessons-Learned Governance Charter' featuring realistic 6-week lead times, locked Brand Spec Sheets, accredited pre-shipment lab checks, and transparent volume pricing.",
+          salesEval: "Demonstrates genuine operational growth and replaces risky ad-hoc promises with reliable governance.",
+          designEval: "Locks technical specs and safety standards upfront so creative execution stays calm and accurate.",
+          vocab: ["Governance Charter", "Pre-Shipment Inspection", "Spec Lock"],
+          consequence: "Elena noted significant improvement in your team's professionalism and discipline."
+        },
+        {
+          points: 7,
+          label: "Promise to keep your low introductory prices frozen for another year as an apology for early hiccups.",
+          salesEval: "Appeals to procurement, though risks repeating the same thin-margin stress.",
+          designEval: "No structural workflow changes.",
+          vocab: ["Price Freeze", "Margin Strain"],
+          consequence: "Kept on file for budget Crest Express reorders."
+        },
+        {
+          points: 4,
+          label: "Blame the early problems on your previous account rep and promise things will magically go smoother next time.",
+          salesEval: "Scapegoating without process changes rarely convinces senior directors.",
+          designEval: "No technical or pre-press improvements.",
+          vocab: ["Scapegoating", "Process Gap"],
+          consequence: "Elena remained skeptical about long-term reliability."
+        },
+        {
+          points: 1,
+          label: "Offer another round of '20% off & 48-hour delivery' promises to win back excitement.",
+          salesEval: "Repeats the exact mistake that caused the crisis.",
+          designEval: "Guarantees future rushed errors.",
+          vocab: ["Repeat Mistake", "Credibility Collapse"],
+          consequence: "Elena concluded your company never learns from operational mistakes."
+        }
+      ]
+    ),
+    createStage(
+      12, "Week 20 • Final Supplier Roster Decision",
+      "Facing the Year-End Procurement & Marketing Verdict",
+      "Aurelia & Crest finalizes next year's supplier allocations across its 68 hotels. Elena and Procurement hold a brief 20-minute closing call to decide your company's future status.",
+      "Position your company accurately for the tiers where you proved reliable (budget/business/resort) while committing to strict SLA metrics.",
+      "Showcase your updated Compliance & Quality Portfolio demonstrating every corrected spec, safety certificate, and refined dieline.",
+      "What final posture gives your company the strongest possible standing after a challenging recovery arc?",
+      [
+        {
+          points: 10,
+          label: "Deliver a crisp, humble, evidence-backed close: showcase your verified EN-71/ASTM files, improved transit packaging, and reliable Crest Express / Solis Shores reorder terms.",
+          salesEval: "Realistic, trustworthy positioning earns steady recurring business rather than over-reaching.",
+          designEval: "Clean technical documentation proves your studio can execute to hospitality standards.",
+          vocab: ["Account Stabilization", "Compliance Portfolio", "Recurring Reorders"],
+          consequence: "You secured a steady spot on the approved vendor roster for budget and resort reorders."
+        },
+        {
+          points: 7,
+          label: "Ask for a chance to re-pitch The Aurelia Grand luxury tier immediately with brand-new speculative designs.",
+          salesEval: "Slightly premature before cementing mid-tier consistency, though shows ambition.",
+          designEval: "Strong creative enthusiasm.",
+          vocab: ["Speculative Pitch", "Tier Progression"],
+          consequence: "Elena kept you on the standard roster while deferring luxury reviews until next year."
+        },
+        {
+          points: 4,
+          label: "Simply ask when the next purchase order will arrive without presenting any summary or improvements.",
+          salesEval: "Passive close leaves you categorized as an interchangeable backup vendor.",
+          designEval: "No visual wrap-up.",
+          vocab: ["Transactional Status", "Backup Vendor"],
+          consequence: "Placed in the 'call back if needed' overflow vendor pool."
+        },
+        {
+          points: 1,
+          label: "Demand full payment of disputed invoices before discussing any future collaboration.",
+          salesEval: "Hostile close ends commercial relationship and triggers formal legal arbitration.",
+          designEval: "Ends studio involvement.",
+          vocab: ["Legal Arbitration", "Relationship Termination"],
+          consequence: "Relationship terminated amid unresolved quality and warranty disputes."
+        }
+      ]
+    )
+  ]
+};
+
+// 8. APPLICATION STATE
+let state = {
+  seed: generateSeed(),
+  phase: "phase1", // "phase1" | "phase2" | "phase3" | "outcome"
+  activeModifier: null,
+  // Phase 1 interactive tracking
+  compAnswers: {}, // { comp1: index }
+  vocabMatches: {}, // { v1: defString }
+  selectedVocabTerm: null,
+  shuffledVocabDefs: [],
+  // Phase 2 tracking
+  shuffledEmails: [],
+  selectedEmail: null,
+  emailFeedbackShown: false,
+  // Phase 3 tracking
+  pathKey: null, // "path1" | "path2" | "path3" | "refusal"
+  stageIndex: 0, // 0 to 11
+  shuffledChoices: [],
+  selectedChoice: null,
+  lastConsequence: null,
+  // Scoring & History
+  score: 0,
+  history: [] // array of { stageLabel, choiceLabel, points, vocab }
+};
+
+function generateSeed() {
+  return Math.random().toString(36).substring(2, 6).toUpperCase();
+}
+
+function initRun() {
+  const newSeed = generateSeed();
+  const shuffledMods = fisherYatesShuffle(REPLAY_MODIFIERS);
+  const shuffledDefs = fisherYatesShuffle(VOCAB_MATCH_ITEMS.map(item => item.correctDef));
+  const shuffledEmails = fisherYatesShuffle(EMAIL_REPLY_OPTIONS);
+
+  state = {
+    seed: newSeed,
+    phase: "phase1",
+    activeModifier: shuffledMods[0],
+    compAnswers: {},
+    vocabMatches: {},
+    selectedVocabTerm: null,
+    shuffledVocabDefs: shuffledDefs,
+    shuffledEmails: shuffledEmails,
+    selectedEmail: null,
+    emailFeedbackShown: false,
+    pathKey: null,
+    stageIndex: 0,
+    shuffledChoices: [],
+    selectedChoice: null,
+    lastConsequence: null,
+    score: 0,
+    history: []
+  };
+
+  render();
+}
+
+// 9. HUD & PROGRESS BAR UPDATER
+function updateHUD() {
+  const hudPath = document.getElementById("hud-path");
+  const hudStage = document.getElementById("hud-stage");
+  const hudScore = document.getElementById("hud-score");
+  const hudSeed = document.getElementById("hud-seed");
+  const progressBar = document.getElementById("top-progress-bar");
+
+  hudSeed.textContent = `FY-Seed: #${state.seed}`;
+  hudScore.textContent = `Score: ${state.score} / 135 pts`;
+
+  if (state.phase === "phase1") {
+    hudPath.textContent = "Phase 1: Inquiry & Lexicon";
+    hudStage.textContent = "Pre-Pitch Analysis";
+    progressBar.style.width = "8%";
+  } else if (state.phase === "phase2") {
+    hudPath.textContent = "Phase 2: Pitch Response";
+    hudStage.textContent = "Gatekeeper Email";
+    progressBar.style.width = "16%";
+  } else if (state.phase === "phase3") {
+    const pathNames = {
+      path1: "Track A: Strategic Partner",
+      path2: "Track B: Commercial Vendor",
+      path3: "Track C: Recovery Track"
+    };
+    hudPath.textContent = pathNames[state.pathKey] || "Phase 3";
+    hudStage.textContent = `Stage ${state.stageIndex + 1} of 12`;
+    const pct = 18 + Math.round(((state.stageIndex + (state.selectedChoice ? 1 : 0)) / 12) * 76);
+    progressBar.style.width = `${pct}%`;
+  } else if (state.phase === "outcome") {
+    hudPath.textContent = "Phase 4: Executive Verdict";
+    hudStage.textContent = state.pathKey === "refusal" ? "Declined" : "Completed (12/12)";
+    progressBar.style.width = "100%";
+  }
+}
+
+// 10. WORD COUNTER HELPER
+function countWords(text) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+// 11. RENDER ROUTER
+function render() {
+  updateHUD();
+  const root = document.getElementById("app-root");
+
+  if (state.phase === "phase1") {
+    root.innerHTML = renderPhase1();
+    attachPhase1Events();
+  } else if (state.phase === "phase2") {
+    root.innerHTML = renderPhase2();
+    attachPhase2Events();
+  } else if (state.phase === "phase3") {
+    root.innerHTML = renderPhase3();
+    attachPhase3Events();
+  } else if (state.phase === "outcome") {
+    root.innerHTML = renderOutcome();
+    attachOutcomeEvents();
+  }
+}
+
+// ============================================================================
+// PHASE 1 RENDER: INITIAL EMAIL (<200 WORDS), COMPREHENSION, VOCAB & DISCUSSION
+// ============================================================================
+function renderPhase1() {
+  const wordCount = countWords(INITIAL_EMAIL.body);
+  const compAnsweredCount = Object.keys(state.compAnswers).length;
+  const vocabMatchedCount = Object.keys(state.vocabMatches).length;
+  const allReady = compAnsweredCount === COMPREHENSION_QUESTIONS.length && vocabMatchedCount === VOCAB_MATCH_ITEMS.length;
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Role & Scenario Banner -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brasslight text-brass font-semibold text-xs uppercase tracking-wider mb-1">
+              Pair Simulation Brief &bull; Salesperson + Graphic Designer
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">
+              Incoming RFI from Aurelia &amp; Crest Hospitality Group
+            </h2>
+          </div>
+          <div class="bg-alabaster border border-slate-200 rounded-xl px-3.5 py-2 text-xs max-w-xs">
+            <div class="font-semibold text-navy flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Active Run Context (${state.activeModifier.code})
+            </div>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">${state.activeModifier.note}</p>
+          </div>
+        </div>
+
+        <!-- 5 Hotel Tiers Overview Strip -->
+        <div class="mb-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Client Brand Architecture (68 Properties Across 5 Tiers)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            ${HOTEL_TIERS.map(t => `
+              <div class="rounded-xl p-2.5 border ${t.color} text-xs">
+                <div class="font-bold">${t.name}</div>
+                <div class="text-[11px] font-semibold opacity-80">${t.tier}</div>
+                <p class="text-[11px] mt-1 opacity-90 leading-snug">${t.vibe}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <!-- Initial Inquiry Email Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-stonewarm/80 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5 text-xs">
+            <div><span class="font-semibold text-slate-500">From:</span> <span class="font-semibold text-navy">${INITIAL_EMAIL.from}</span></div>
+            <div><span class="font-semibold text-slate-500">Subject:</span> <span class="font-medium text-slate-800">${INITIAL_EMAIL.subject}</span></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs border border-emerald-200">
+              Email Length: ${wordCount} / 200 words
+            </span>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 bg-white">
+          <div class="prose prose-slate max-w-none text-sm sm:text-[15px] leading-relaxed whitespace-pre-line text-slate-800 font-normal">${INITIAL_EMAIL.body}</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Exercise Grid: Comprehension + Vocabulary -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 1. Comprehension Check -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-editorial text-xl font-bold text-navy">1. Brief Comprehension Check</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${compAnsweredCount} / ${COMPREHENSION_QUESTIONS.length} Answered
+            </span>
+          </div>
+          <div class="space-y-5 flex-1">
+            ${COMPREHENSION_QUESTIONS.map((q, qIdx) => {
+              const userAns = state.compAnswers[q.id];
+              const isAnswered = userAns !== undefined;
+              return `
+                <div class="p-3.5 rounded-xl bg-alabaster border border-slate-200/80 space-y-2.5">
+                  <p class="text-xs sm:text-sm font-semibold text-navy">${qIdx + 1}. ${q.question}</p>
+                  <div class="space-y-1.5">
+                    ${q.options.map((opt, oIdx) => {
+                      let btnClass = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                      if (isAnswered) {
+                        if (oIdx === q.correctIndex) {
+                          btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium";
+                        } else if (oIdx === userAns) {
+                          btnClass = "bg-rose-50 border-rose-400 text-rose-900";
+                        } else {
+                          btnClass = "bg-white/60 border-slate-200 text-slate-400";
+                        }
+                      }
+                      return `
+                        <button type="button" data-comp-id="${q.id}" data-opt-idx="${oIdx}"
+                          class="comp-opt-btn w-full text-left p-2.5 rounded-lg border text-xs transition flex items-start gap-2 ${btnClass}">
+                          <span class="font-bold mt-0.5">${String.fromCharCode(65 + oIdx)}.</span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                  ${isAnswered ? `
+                    <div class="text-xs p-2.5 rounded-lg ${userAns === q.correctIndex ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/70 text-amber-950'}">
+                      <strong>${userAns === q.correctIndex ? 'Correct:' : 'Review:'}</strong> ${q.explanation}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- 2. Industry Vocabulary Matcher -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-editorial text-xl font-bold text-navy">2. Industry Vocabulary Match</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${vocabMatchedCount} / ${VOCAB_MATCH_ITEMS.length} Matched
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">
+            Click a <strong>Term</strong> on the left, then click its matching <strong>Professional Definition</strong> on the right.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+            <!-- Terms Column -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Key Terms</div>
+              ${VOCAB_MATCH_ITEMS.map(item => {
+                const isMatched = Boolean(state.vocabMatches[item.id]);
+                const isSelected = state.selectedVocabTerm === item.id;
+                let cls = "bg-alabaster hover:bg-brasslight/60 border-slate-200 text-navy";
+                if (isMatched) cls = "bg-emerald-50 border-emerald-500 text-emerald-900";
+                else if (isSelected) cls = "bg-navy text-white border-navy ring-2 ring-brass";
+                return `
+                  <button type="button" data-term-id="${item.id}" ${isMatched ? "disabled" : ""}
+                    class="vocab-term-btn w-full text-left p-2.5 rounded-xl border text-xs font-semibold transition flex items-center justify-between ${cls}">
+                    <span>${item.term}</span>
+                    ${isMatched ? '<span class="text-emerald-600 font-bold">&#10003;</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Definitions Column -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Definitions (Shuffled)</div>
+              ${state.shuffledVocabDefs.map((defText, idx) => {
+                const matchedEntry = Object.entries(state.vocabMatches).find(([_, d]) => d === defText);
+                const isUsed = Boolean(matchedEntry);
+                let cls = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                if (isUsed) cls = "bg-emerald-50/70 border-emerald-300 text-emerald-800 opacity-75";
+                else if (state.selectedVocabTerm) cls = "bg-white hover:border-brass hover:bg-brasslight/30 border-slate-300 text-slate-800 cursor-pointer";
+                return `
+                  <button type="button" data-def-idx="${idx}" ${isUsed ? "disabled" : ""}
+                    class="vocab-def-btn w-full text-left p-2.5 rounded-xl border text-[11px] leading-snug transition ${cls}">
+                    ${defText}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+          <div id="vocab-status-msg" class="mt-3 text-xs text-slate-500 min-h-[18px]"></div>
+        </div>
+      </div>
+
+      <!-- 3. Pair Discussion Prompt & Gate to Phase 2 -->
+      <div class="bg-navy text-white rounded-2xl p-5 sm:p-6 shadow-md border border-brass/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brass/25 border border-brass/50 text-amber-200 text-xs font-semibold">
+              3. Pair Alignment Discussion (3–5 Minutes)
+            </span>
+            <h3 class="font-editorial text-xl font-bold">Salesperson &amp; Graphic Designer Strategy Huddle</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Before reading the four response drafts, discuss together: <strong>(1)</strong> Which parts of Elena's email carry the highest commercial risk if over-promised? <strong>(2)</strong> How can your Graphic Designer's technical knowledge (substrates, Pantone, EN-71 safety) help the Salesperson differentiate your pitch without slashing prices?
+            </p>
+          </div>
+          <div class="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+            <button id="btn-to-phase2" type="button"
+              class="px-5 py-3 rounded-xl font-semibold text-sm transition shadow-lg flex items-center justify-center gap-2 ${allReady ? 'bg-brass hover:bg-amber-600 text-white cursor-pointer' : 'bg-white/15 hover:bg-white/25 text-amber-100 border border-white/20'}">
+              <span>Draft &amp; Choose Email Reply</span>
+              <span>&rarr;</span>
+            </button>
+            <span class="text-[11px] text-slate-300 text-center sm:text-right">
+              ${allReady ? 'All warm-up checks complete!' : 'Tip: Complete checks above first (or proceed directly)'}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachPhase1Events() {
+  document.querySelectorAll(".comp-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const compId = btn.getAttribute("data-comp-id");
+      const optIdx = parseInt(btn.getAttribute("data-opt-idx"), 10);
+      state.compAnswers[compId] = optIdx;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".vocab-term-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const termId = btn.getAttribute("data-term-id");
+      state.selectedVocabTerm = state.selectedVocabTerm === termId ? null : termId;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".vocab-def-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const defIdx = parseInt(btn.getAttribute("data-def-idx"), 10);
+      const chosenDef = state.shuffledVocabDefs[defIdx];
+      const statusEl = document.getElementById("vocab-status-msg");
+
+      if (!state.selectedVocabTerm) {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-terracotta font-semibold">Select a term on the left first, then click its definition.</span>`;
+        }
+        return;
+      }
+
+      const targetItem = VOCAB_MATCH_ITEMS.find(item => item.id === state.selectedVocabTerm);
+      if (targetItem && targetItem.correctDef === chosenDef) {
+        state.vocabMatches[targetItem.id] = chosenDef;
+        state.selectedVocabTerm = null;
+        render();
+      } else {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Not quite a match for "${targetItem.term}" — discuss the definition with your partner and try again!</span>`;
+        }
+      }
+    });
+  });
+
+  const btnPhase2 = document.getElementById("btn-to-phase2");
+  if (btnPhase2) {
+    btnPhase2.addEventListener("click", () => {
+      state.phase = "phase2";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// PHASE 2 RENDER: FOUR SHUFFLED EMAIL REPLIES (1 REFUSAL + 3 BRANCHING PATHS)
+// ============================================================================
+function renderPhase2() {
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Header Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-semibold">
+            Phase 2 &bull; Strategic Gatekeeper Decision
+          </span>
+          <span class="text-xs font-mono text-slate-500">
+            Options randomized via Fisher-Yates (Seed #${state.seed})
+          </span>
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">
+          Select Your Company's Reply to Elena Vance
+        </h2>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+          Review all <strong>four draft emails</strong> below with your partner. One declines the tender (ending the exercise immediately), while the other three launch <strong>three completely different 12-stage chronological paths</strong> reflecting your pitch's marketing and design maturity.
+        </p>
+      </div>
+
+      <!-- 4 Shuffled Email Options -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        ${state.shuffledEmails.map((emailOpt, idx) => {
+          const isSelected = state.selectedEmail && state.selectedEmail.id === emailOpt.id;
+          let cardBorder = "border-slate-200 hover:border-brass/70 bg-white";
+          if (isSelected) {
+            cardBorder = "border-navy ring-2 ring-brass bg-brasslight/20";
+          } else if (state.emailFeedbackShown) {
+            cardBorder = "border-slate-200 opacity-60 bg-white";
+          }
+
+          return `
+            <div class="rounded-2xl border p-5 shadow-sm transition flex flex-col justify-between ${cardBorder}">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-stonewarm text-navy font-bold text-xs">
+                    Draft Option ${String.fromCharCode(65 + idx)}
+                  </span>
+                  ${state.emailFeedbackShown && isSelected ? `
+                    <span class="px-2.5 py-1 rounded-full bg-navy text-amber-200 font-semibold text-xs">
+                      +${emailOpt.points} pts
+                    </span>
+                  ` : `
+                    <span class="text-[11px] text-slate-400 font-medium">Debate &amp; Select</span>
+                  `}
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Subject:</div>
+                <div class="text-xs sm:text-sm font-bold text-navy mb-3 pb-2 border-b border-slate-100">
+                  ${emailOpt.subject}
+                </div>
+                <div class="text-xs text-slate-700 whitespace-pre-line leading-relaxed bg-alabaster p-3.5 rounded-xl border border-slate-200/70 max-h-64 overflow-y-auto">${emailOpt.body}</div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <button type="button" data-email-id="${emailOpt.id}" ${state.emailFeedbackShown ? "disabled" : ""}
+                  class="select-email-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition ${isSelected ? 'bg-navy text-white' : 'bg-stonewarm hover:bg-navy hover:text-white text-navy'}">
+                  ${isSelected ? 'Selected Response &#10003;' : `Send Draft Option ${String.fromCharCode(65 + idx)}`}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <!-- Immediate Gatekeeper Feedback Drawer -->
+      ${state.emailFeedbackShown && state.selectedEmail ? `
+        <div class="bg-navy text-white rounded-2xl p-6 shadow-xl border-2 border-brass fade-in space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Immediate Pitch Evaluation</span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold mt-0.5">${state.selectedEmail.feedbackTitle}</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-brass text-white font-bold text-sm">
+              +${state.selectedEmail.points} Points
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <div class="font-bold text-amber-200 mb-1">Sales &amp; Marketing Assessment</div>
+              <p class="text-slate-100 leading-relaxed">${state.selectedEmail.salesNote}</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <div class="font-bold text-amber-200 mb-1">Graphic Design &amp; Production Assessment</div>
+              <p class="text-slate-100 leading-relaxed">${state.selectedEmail.designNote}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btn-start-path" type="button"
+              class="px-6 py-3 rounded-xl bg-brass hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2">
+              <span>${state.selectedEmail.pathKey === 'refusal' ? 'View Final Summary' : 'Begin 12-Stage Chronological Simulation'}</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function attachPhase2Events() {
+  document.querySelectorAll(".select-email-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (state.emailFeedbackShown) return;
+      const emailId = btn.getAttribute("data-email-id");
+      const chosen = state.shuffledEmails.find(e => e.id === emailId);
+      if (!chosen) return;
+
+      state.selectedEmail = chosen;
+      state.emailFeedbackShown = true;
+      state.pathKey = chosen.pathKey;
+      state.score = chosen.points;
+      state.history.push({
+        stageLabel: "Phase 2: Pitch Email",
+        choiceLabel: chosen.tag,
+        points: chosen.points,
+        vocab: ["RFI Response", "Brand Architecture"]
+      });
+
+      render();
+    });
+  });
+
+  const btnStartPath = document.getElementById("btn-start-path");
+  if (btnStartPath) {
+    btnStartPath.addEventListener("click", () => {
+      if (state.pathKey === "refusal") {
+        state.phase = "outcome";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      state.phase = "phase3";
+      state.stageIndex = 0;
+      state.selectedChoice = null;
+      state.lastConsequence = `Elena replied to your ${state.selectedEmail.tag.toLowerCase()}, kicking off Stage 1 of your account journey.`;
+      loadStageChoices();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+function loadStageChoices() {
+  const pathStages = PATH_SCENARIOS[state.pathKey];
+  const currentStage = pathStages[state.stageIndex];
+  state.shuffledChoices = fisherYatesShuffle(currentStage.choices);
+}
+
+// ============================================================================
+// PHASE 3 RENDER: 12 CHRONOLOGICAL SCENARIOS PER PATH
+// ============================================================================
+function renderPhase3() {
+  const pathStages = PATH_SCENARIOS[state.pathKey];
+  const stage = pathStages[state.stageIndex];
+
+  const pathBadgeMap = {
+    path1: { label: "Path 1: Strategic Partner Track", cls: "bg-emerald-100 text-emerald-900 border-emerald-300" },
+    path2: { label: "Path 2: Commercial Vendor Track", cls: "bg-sky-100 text-sky-900 border-sky-300" },
+    path3: { label: "Path 3: High-Friction Recovery Track", cls: "bg-amber-100 text-amber-900 border-amber-300" }
+  };
+  const badge = pathBadgeMap[state.pathKey];
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Previous Decision Consequence Banner -->
+      ${state.lastConsequence ? `
+        <div class="bg-stonewarm border-l-4 border-brass rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 shadow-sm">
+          <span class="font-bold text-brass uppercase tracking-wider shrink-0 mt-0.5">Chronology Link:</span>
+          <span>${state.lastConsequence}</span>
+        </div>
+      ` : ""}
+
+      <!-- Main Scenario Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <!-- Stage Metadata Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-navy text-white font-bold text-xs">
+              Stage ${stage.stageNum} of 12
+            </span>
+            <span class="px-2.5 py-1 rounded-full border text-xs font-semibold ${badge.cls}">
+              ${badge.label}
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              ${stage.timeline}
+            </span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">
+            Choices Shuffled (Fisher-Yates)
+          </span>
+        </div>
+
+        <!-- Title & Narrative -->
+        <div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mb-2.5">
+            ${stage.title}
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${stage.situation}
+          </p>
+        </div>
+
+        <!-- Dual Role Focus Cards (Salesperson vs Graphic Designer) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl p-4 bg-alabaster border border-slate-200/90">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-brass"></span>
+              Salesperson Focus
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${stage.salesFocus}</p>
+          </div>
+          <div class="rounded-xl p-4 bg-alabaster border border-slate-200/90">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              Graphic Designer Focus
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${stage.designFocus}</p>
+          </div>
+        </div>
+
+        <!-- Pair Discussion Prompt Box -->
+        <div class="rounded-xl p-4 bg-brasslight/70 border border-brass/35">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+            Pair Discussion Prompt — Debate Before Choosing
+          </div>
+          <p class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">
+            ${stage.discussionPrompt}
+          </p>
+        </div>
+
+        <!-- 4 Debatable Choices (Shuffled via Fisher-Yates) -->
+        <div class="space-y-3 pt-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Choose Your Joint Team Action (4 Plausible Options):
+          </div>
+          ${state.shuffledChoices.map((choice, idx) => {
+            const isChosen = state.selectedChoice === choice;
+            let btnCls = "bg-white hover:bg-alabaster hover:border-brass border-slate-200 text-slate-800 cursor-pointer";
+            if (state.selectedChoice) {
+              if (isChosen) {
+                btnCls = "bg-navy text-white border-navy ring-2 ring-brass";
+              } else {
+                btnCls = "bg-slate-50 border-slate-200 text-slate-400 cursor-default";
+              }
+            }
+
+            return `
+              <button type="button" data-choice-idx="${idx}" ${state.selectedChoice ? "disabled" : ""}
+                class="stage-choice-btn w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${btnCls}">
+                <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs ${isChosen ? 'bg-brass text-white' : 'bg-stonewarm text-navy'}">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span class="text-xs sm:text-sm leading-relaxed pt-0.5">${choice.label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <!-- Immediate Feedback Drawer -->
+      ${state.selectedChoice ? renderStageFeedback(state.selectedChoice, stage.stageNum) : ""}
+    </div>
+  `;
+}
+
+function renderStageFeedback(choice, stageNum) {
+  let qualityBadge = { text: "Optimal Synergy (+10 pts)", cls: "bg-emerald-500 text-white" };
+  if (choice.points === 7) qualityBadge = { text: "Solid Single-Discipline Trade-Off (+7 pts)", cls: "bg-sky-500 text-white" };
+  else if (choice.points === 4) qualityBadge = { text: "Reactive / Short-Sighted (+4 pts)", cls: "bg-amber-500 text-white" };
+  else if (choice.points === 1) qualityBadge = { text: "High Commercial / Brand Risk (+1 pt)", cls: "bg-rose-600 text-white" };
+
+  return `
+    <div class="bg-navy text-white rounded-2xl p-6 shadow-xl border-2 border-brass fade-in space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Immediate Decision Debrief &bull; Stage ${stageNum}</span>
+          <h3 class="font-editorial text-xl font-bold mt-0.5">Outcome &amp; Professional Analysis</h3>
+        </div>
+        <span class="px-3.5 py-1 rounded-full font-bold text-xs sm:text-sm ${qualityBadge.cls}">
+          ${qualityBadge.text}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+          <div class="font-bold text-amber-200 mb-1">Sales &amp; Commercial Impact</div>
+          <p class="text-slate-100 leading-relaxed">${choice.salesEval}</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+          <div class="font-bold text-amber-200 mb-1">Graphic Design &amp; Production Impact</div>
+          <p class="text-slate-100 leading-relaxed">${choice.designEval}</p>
+        </div>
+      </div>
+
+      <!-- Key Vocabulary Highlighted -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs text-slate-300 font-semibold">Key Terms Applied:</span>
+        ${choice.vocab.map(v => `
+          <span class="px-2.5 py-0.5 rounded-full bg-brass/25 border border-brass/50 text-amber-200 text-xs font-medium">
+            ${v}
+          </span>
+        `).join("")}
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button id="btn-next-stage" type="button"
+          class="px-6 py-3 rounded-xl bg-brass hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2">
+          <span>${stageNum < 12 ? `Continue to Stage ${stageNum + 1} of 12` : 'View Final Partnership Verdict'}</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function attachPhase3Events() {
+  document.querySelectorAll(".stage-choice-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (state.selectedChoice) return;
+      const idx = parseInt(btn.getAttribute("data-choice-idx"), 10);
+      const chosen = state.shuffledChoices[idx];
+      if (!chosen) return;
+
+      const stage = PATH_SCENARIOS[state.pathKey][state.stageIndex];
+      state.selectedChoice = chosen;
+      state.score += chosen.points;
+      state.history.push({
+        stageLabel: `Stage ${stage.stageNum}: ${stage.title}`,
+        choiceLabel: chosen.label,
+        points: chosen.points,
+        vocab: chosen.vocab
+      });
+
+      render();
+    });
+  });
+
+  const btnNext = document.getElementById("btn-next-stage");
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      state.lastConsequence = state.selectedChoice.consequence;
+      if (state.stageIndex < 11) {
+        state.stageIndex += 1;
+        state.selectedChoice = null;
+        loadStageChoices();
+      } else {
+        state.phase = "outcome";
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// PHASE 4 RENDER: FOUR FINAL OUTCOMES + REFUSAL + DEBRIEF SUMMARY
+// ============================================================================
+function renderOutcome() {
+  let outcome = null;
+
+  if (state.pathKey === "refusal") {
+    outcome = {
+      tier: "Opportunity Declined",
+      headline: "You politely declined Aurelia & Crest Hospitality Group's RFI.",
+      badgeCls: "bg-slate-200 text-slate-800 border-slate-300",
+      cardAccent: "border-slate-400",
+      narrative: "By declining upfront, your studio avoided operational strain and preserved current capacity, but stepped away from a 68-property multi-tier framework agreement. In your pair debrief, discuss what commercial or creative conditions would have made you say 'yes' instead."
+    };
+  } else if (state.score >= 108) {
+    outcome = {
+      tier: "Excellent Work",
+      headline: "The beginning of a long and profitable relationship for the two parties.",
+      badgeCls: "bg-emerald-100 text-emerald-900 border-emerald-400",
+      cardAccent: "border-emerald-500",
+      narrative: "Aurelia & Crest Hospitality Group has appointed your company as its Strategic Design & Merchandising Partner across all five hotel categories—from Crest Express to The Aurelia Grand. Elena Vance praised the seamless synergy between your Salesperson's commercial discipline (modular SKU pricing, DDP logistics, clean change orders) and your Graphic Designer's technical craft (Pantone drawdowns, EN-71 safety engineering, plastic-free structural dielines)."
+    };
+  } else if (state.score >= 80) {
+    outcome = {
+      tier: "Well Done",
+      headline: "Your company becomes one of the select group of regular suppliers for the chain, ensuring steady income.",
+      badgeCls: "bg-blue-100 text-blue-900 border-blue-400",
+      cardAccent: "border-blue-500",
+      narrative: "Procurement and Marketing have added your firm to Aurelia & Crest's Approved Preferred Supplier roster. You secured dependable recurring orders for decorative articles and seasonal children's kits, though a few single-discipline compromises kept you from capturing the exclusive multi-year creative lead across the ultra-luxury tier."
+    };
+  } else if (state.score >= 50) {
+    outcome = {
+      tier: "Fine",
+      headline: "We'll call you back if we need you again.",
+      badgeCls: "bg-amber-100 text-amber-900 border-amber-400",
+      cardAccent: "border-amber-500",
+      narrative: "Aurelia & Crest keeps your company on file as an ad-hoc transactional vendor for occasional budget overflow orders. While you delivered enough items to avoid outright cancellation, reactive pricing, delayed proofing, or missed brand nuances prevented Elena's team from trusting you with core seasonal launches."
+    };
+  } else {
+    outcome = {
+      tier: "Poor",
+      headline: "Legal disputes concerning the quality of the work and responsibility for some other problems that may have been caused by the poor work.",
+      badgeCls: "bg-rose-100 text-rose-900 border-rose-400",
+      cardAccent: "border-rose-600",
+      narrative: "Your account ended in formal legal arbitration. Unverified material substitutions, color migration and EN-71/ASTM compliance gaps on children's equipment, and unsealed moisture-damaged lobby fixtures triggered invoice freezes, chargebacks, and liability claims for consequential property damage."
+    };
+  }
+
+  // Collect unique vocabulary encountered
+  const uniqueVocab = [...new Set(state.history.flatMap(h => h.vocab || []))];
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Main Verdict Hero Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 ${outcome.cardAccent} shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="px-3.5 py-1 rounded-full border font-bold text-xs uppercase tracking-wider ${outcome.badgeCls}">
+            Final Verdict: ${outcome.tier}
+          </span>
+          <div class="text-sm font-bold text-navy bg-alabaster px-4 py-1.5 rounded-full border border-slate-200">
+            Final Score: ${state.score} / 135 pts &bull; Seed #${state.seed}
+          </div>
+        </div>
+
+        <blockquote class="font-editorial text-2xl sm:text-3xl font-bold text-navy leading-snug border-l-4 border-brass pl-4">
+          “${outcome.headline}”
+        </blockquote>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          ${outcome.narrative}
+        </p>
+
+        <!-- Outcome Tier Scale Reference -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs">
+          <div class="p-2.5 rounded-xl border ${state.score >= 108 && state.pathKey !== 'refusal' ? 'bg-emerald-50 border-emerald-500 font-bold text-emerald-950' : 'bg-alabaster border-slate-200 text-slate-500'}">
+            <div>108–135 pts</div>
+            <div class="font-semibold">Excellent Work</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score >= 80 && state.score < 108 && state.pathKey !== 'refusal' ? 'bg-blue-50 border-blue-500 font-bold text-blue-950' : 'bg-alabaster border-slate-200 text-slate-500'}">
+            <div>80–107 pts</div>
+            <div class="font-semibold">Well Done</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score >= 50 && state.score < 80 && state.pathKey !== 'refusal' ? 'bg-amber-50 border-amber-500 font-bold text-amber-950' : 'bg-alabaster border-slate-200 text-slate-500'}">
+            <div>50–79 pts</div>
+            <div class="font-semibold">Fine</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score < 50 && state.pathKey !== 'refusal' ? 'bg-rose-50 border-rose-500 font-bold text-rose-950' : 'bg-alabaster border-slate-200 text-slate-500'}">
+            <div>Below 50 pts</div>
+            <div class="font-semibold">Poor (Legal Dispute)</div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+          <p class="text-xs text-slate-500">
+            Want to test a different email reply or option order? Re-run with a fresh Fisher-Yates shuffle.
+          </p>
+          <button id="btn-play-again" type="button"
+            class="px-6 py-3 rounded-xl bg-navy hover:bg-navylight text-white font-semibold text-sm shadow-md transition flex items-center gap-2">
+            <span>Play Again (New Fisher-Yates Shuffle)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Post-Game Pair Debrief & Decision Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Stage-by-Stage Audit Log -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-editorial text-xl font-bold text-navy">Stage-by-Stage Decision Audit</h3>
+          <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            ${state.history.map(item => {
+              let ptBadge = "bg-slate-100 text-slate-700";
+              if (item.points >= 10) ptBadge = "bg-emerald-100 text-emerald-800";
+              else if (item.points >= 7) ptBadge = "bg-sky-100 text-sky-800";
+              else if (item.points >= 3) ptBadge = "bg-amber-100 text-amber-800";
+              else ptBadge = "bg-rose-100 text-rose-800";
+
+              return `
+                <div class="p-3 rounded-xl bg-alabaster border border-slate-200/80 flex items-start justify-between gap-3">
+                  <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-navy">${item.stageLabel}</div>
+                    <p class="text-xs text-slate-600 line-clamp-2">${item.choiceLabel}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 ${ptBadge}">
+                    +${item.points} pts
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Vocabulary & Classroom Reflection -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-editorial text-xl font-bold text-navy">Professional Lexicon Practiced</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${uniqueVocab.map(term => `
+              <span class="px-2.5 py-1 rounded-lg bg-brasslight border border-brass/30 text-amber-950 text-xs font-medium">
+                ${term}
+              </span>
+            `).join("")}
+          </div>
+
+          <div class="p-4 rounded-xl bg-navy text-white text-xs space-y-2 mt-4">
+            <div class="font-bold text-amber-300 uppercase tracking-wider">Pair Debrief Questions</div>
+            <ul class="list-disc pl-4 space-y-1.5 text-slate-200 leading-relaxed">
+              <li>Where did the Salesperson's commercial instincts clash with the Graphic Designer's technical standards?</li>
+              <li>Which single stage felt hardest to agree on, and why?</li>
+              <li>How early in a B2B hospitality pitch should safety compliance (EN-71/ASTM) and Pantone tolerances be introduced?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachOutcomeEvents() {
+  const btnAgain = document.getElementById("btn-play-again");
+  if (btnAgain) {
+    btnAgain.addEventListener("click", () => {
+      initRun();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// MODAL & GLOBAL CONTROLS INITIALIZATION
+// ============================================================================
+function setupGlobalControls() {
+  // Populate Glossary inside Facilitator Modal
+  const glossaryGrid = document.getElementById("glossary-grid");
+  if (glossaryGrid) {
+    glossaryGrid.innerHTML = GLOSSARY_TERMS.map(g => `
+      <div class="p-3 rounded-xl bg-alabaster border border-slate-200">
+        <div class="font-bold text-navy text-xs sm:text-sm">${g.term}</div>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${g.def}</p>
+      </div>
+    `).join("");
+  }
+
+  const guideModal = document.getElementById("guide-modal");
+  document.getElementById("btn-guide").addEventListener("click", () => {
+    guideModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-close-guide").addEventListener("click", () => {
+    guideModal.classList.add("hidden");
+  });
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) guideModal.classList.add("hidden");
+  });
+
+  // Custom Reset Confirmation Modal (No browser confirm/alert)
+  const confirmModal = document.getElementById("confirm-modal");
+  document.getElementById("btn-reshuffle").addEventListener("click", () => {
+    confirmModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+  });
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+    initRun();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Boot Application
+window.addEventListener("DOMContentLoaded", () => {
+  setupGlobalControls();
+  initRun();
+});
+</script>
+</body>
+</html>
