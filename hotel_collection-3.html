@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hotel Collection | Winning a Major Client</title>
+<style>
+:root{--ink:#182735;--muted:#617181;--navy:#17364d;--blue:#28627d;--teal:#247b78;--paper:#f4f6f7;--line:#d9e1e5;--white:#fff;--gold:#c08a36;--red:#a33c3c;--green:#287451}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142f43,#24566b);color:white;padding:28px max(22px,calc((100% - 1050px)/2))}
+header .eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#b9d3dc;font-weight:700}
+header h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:8px 0}
+header p{margin:8px 0 0;color:#e1edf1;max-width:760px}
+main{max-width:1050px;margin:28px auto;padding:0 18px 60px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:clamp(18px,3vw,30px);box-shadow:0 5px 18px #172f3d0a;margin-bottom:18px}
+h2{font-size:1.45rem;margin:0 0 12px;color:var(--navy)}h3{font-size:1.12rem;margin:0 0 8px;color:var(--navy)}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:.9rem}.tag{display:inline-block;background:#e8f1f4;color:#24566b;padding:4px 9px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tag.emergency-tag{background:#fbeaea;color:var(--red);border:1px solid #ecc6c6}
+.emergency-banner{background:linear-gradient(90deg,#9c2f2f,#b84343);color:#fff;padding:11px 16px;border-radius:10px;font-weight:700;font-size:.9rem;letter-spacing:.03em;margin-bottom:14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 12px #a33c3c24}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.hotel{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fbfcfc}.hotel strong{display:block;color:var(--navy)}
+.email{border-left:4px solid var(--teal);background:#f3f8f8;padding:17px 19px;border-radius:0 10px 10px 0;margin:16px 0}
+.email.emergency{border-left-color:var(--red);background:#fdf4f4}
+.email .meta{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:700;transition:.15s}
+button:focus-visible{outline:3px solid #e0a943;outline-offset:3px}
+.primary{background:var(--navy);color:white}.primary:hover{background:#24566b}.secondary{background:#e9eff2;color:var(--navy)}.secondary:hover{background:#dce7eb}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.question{padding:15px 0;border-top:1px solid var(--line)}.question:first-child{border-top:0}
+.question p{font-weight:650;margin:0 0 9px}.answers{display:grid;gap:8px}
+.answer{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px 12px;border-radius:9px;cursor:pointer;background:white}
+.answer:hover{border-color:#83a9b8;background:#f8fbfc}.answer input{margin-top:5px;accent-color:var(--teal)}
+.feedback{border-radius:10px;padding:14px 16px;margin-top:14px;background:#edf4f5;border:1px solid #d5e5e8}
+.feedback.good{background:#edf6f0;border-color:#cfe5d6}.feedback.warn{background:#fbf3e7;border-color:#ead8b8}.feedback.bad{background:#faeeee;border-color:#edcece}
+.progress-wrap{background:#dfe7eb;height:8px;border-radius:20px;overflow:hidden;margin:10px 0 6px}.progress{height:100%;background:var(--teal);width:0;transition:width .25s}
+.progress.emergency-bar{background:var(--red)}
+.status{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.status strong{color:var(--navy)}
+.option-list{display:grid;gap:11px;margin-top:16px}
+.choice{width:100%;text-align:left;background:white;border:1px solid var(--line);padding:15px;border-radius:11px;color:var(--ink);font-weight:500}
+.choice:hover{border-color:#6d9aaa;box-shadow:0 3px 10px #17364d10}
+.choice .letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e8f1f4;color:var(--navy);font-weight:800;margin-right:9px}
+.choice:disabled{opacity:1;cursor:default}
+.choice.selected{border:2px solid var(--teal);background:#f0f8f7}
+.choice .choice-text{font-weight:650}
+.choice .sub{display:block;color:var(--muted);font-size:.86rem;margin:6px 0 0 38px}
+.scorebox{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.metric{background:#f2f6f7;border:1px solid var(--line);padding:10px 14px;border-radius:9px;min-width:110px}
+.metric strong{display:block;font-size:1.25rem;color:var(--navy)}
+.hidden{display:none!important}.discussion{background:#fff9ed;border:1px solid #f0dfbd;border-radius:10px;padding:13px 15px;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px}
+ul{padding-left:21px}
+@media(max-width:600px){header{padding:24px 18px}.panel{padding:17px}.status{gap:8px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Business English · Interactive commercial simulation</div>
+ <h1>The Hotel Collection</h1>
+ <p><strong>Winning a Major Client</strong> — Can your team turn an initial enquiry into a profitable, long-term supplier relationship?</p>
+</header>
+<main>
+<section id="welcome" class="panel">
+ <span class="tag">Your role</span>
+ <h2>A major opportunity</h2>
+ <p>You work for <strong>Studio North</strong>, a company that designs, produces and supplies decorative objects, hotel accessories, children's equipment and bespoke visual products. Your team includes sales staff and graphic designers.</p>
+ <p>You have an opportunity to work with <strong>Meridian House Hotels</strong>, a fictional international hotel group. Its Marketing Director is reviewing suppliers and wants a partner who can understand the needs of very different properties.</p>
+ <div class="grid">
+  <div class="hotel"><strong>CityLite</strong>Budget hotels: durable, affordable, easy-to-replace products.</div>
+  <div class="hotel"><strong>Sunhaven Resorts</strong>Holiday resorts: family-friendly, practical and attractive products.</div>
+  <div class="hotel"><strong>Meridian Business</strong>Lower-end business hotels: functional, consistent and hard-wearing.</div>
+  <div class="hotel"><strong>Atelier City</strong>Upper-end city-break hotels: distinctive design and local character.</div>
+  <div class="hotel"><strong>The Meridian Collection</strong>Top-end hotels: premium materials, bespoke details and exceptional finish.</div>
+ </div>
+ <h3>How to play</h3>
+ <ul>
+  <li>Read the opening email and complete the comprehension and vocabulary checks.</li>
+  <li>Choose the response your company will send. One response ends the opportunity; the other three open different commercial paths.</li>
+  <li>Make <strong>twelve decisions</strong> on your chosen path, including an <strong>urgent emergency situation halfway through</strong>. Each decision affects your score and the client's confidence in your company.</li>
+  <li>Discuss the choices: there is rarely a perfect answer, but there are better and worse commercial decisions.</li>
+ </ul>
+ <p class="muted small">The game is designed for pairs or small groups. One learner can take the sales role and another the graphic-design role; agree on each decision together.</p>
+ <button class="primary" onclick="startGame()">Start the simulation</button>
+</section>
+
+<section id="opening" class="panel hidden">
+ <span class="tag">Stage 1 · Incoming email</span>
+ <h2>An invitation to discuss a new supply partnership</h2>
+ <div class="email">
+  <div class="meta"><strong>From:</strong> Elena Ward, Marketing Director, Meridian House Hotels<br><strong>To:</strong> Potential suppliers<br><strong>Subject:</strong> New supplier partnership – hotel accessories and guest products</div>
+  Dear Supplier,<br><br>
+  Meridian House Hotels is reviewing its suppliers of decorative articles, guest accessories and children's equipment across our 38 properties. Our portfolio ranges from budget and business hotels to family resorts, premium city-break hotels and five-star properties.<br><br>
+  We are looking for a flexible partner able to propose attractive, durable products at different price points. Requirements may include lobby and bedroom decorations, branded welcome gifts, children's activity packs, play-area equipment, signage and seasonal items. Some products will need to carry our brand identity; others should reflect the individual character of each hotel.<br><br>
+  We value reliable delivery, clear pricing, responsible materials and consistent quality. We would also welcome ideas for improving the guest experience and reducing unnecessary packaging.<br><br>
+  If this opportunity is of interest, please reply with a short introduction to your company, your relevant experience and an indication of the product categories you could support. We can then arrange an initial meeting.<br><br>
+  Kind regards,<br><strong>Elena Ward</strong><br>Marketing Director · Meridian House Hotels
+ </div>
+ <h3>Reading comprehension</h3>
+ <div id="comprehension"></div>
+ <h3>Professional vocabulary</h3>
+ <div id="vocabulary"></div>
+ <div class="discussion"><strong>Discuss:</strong> What information would you want to obtain before deciding whether this is an attractive client for Studio North? Which of the five hotel categories could offer the best opportunity, and why?</div>
+ <div class="actions"><button class="primary" id="checkReading" onclick="checkOpening()">Check answers</button><button class="secondary" onclick="showHint()">Show vocabulary hint</button></div>
+ <div id="openingFeedback" aria-live="polite"></div>
+</section>
+
+<section id="reply" class="panel hidden">
+ <span class="tag">Stage 2 · Your first response</span>
+ <h2>What will you send to Elena Ward?</h2>
+ <p>Choose the email that best represents Studio North. Consider tone, commercial awareness, relevance and the opportunity to build a relationship.</p>
+ <div id="initialChoices" class="option-list"></div>
+ <div class="discussion"><strong>Discuss before choosing:</strong> How much should you promise at this early stage? Should a supplier send a catalogue immediately, ask questions first, or propose a meeting?</div>
+ <div id="initialFeedback" aria-live="polite"></div>
+</section>
+
+<section id="game" class="panel hidden">
+ <div class="status"><span id="routeLabel"></span><span id="stageLabel"></span><span>Score: <strong id="score">0</strong></span></div>
+ <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+ <div class="small muted" id="progressText"></div>
+ <div id="emergencyBanner" class="emergency-banner hidden"><span>🚨 URGENT ESCALATION · MIDPOINT EMERGENCY</span></div>
+ <span class="tag" id="roleTag">Commercial decision</span>
+ <h2 id="scenarioTitle"></h2>
+ <p id="scenarioContext"></p>
+ <div class="email" id="scenarioDetail"></div>
+ <h3 id="questionTitle">What do you do?</h3>
+ <div id="scenarioChoices" class="option-list"></div>
+ <div id="scenarioFeedback" aria-live="polite"></div>
+ <div class="discussion" id="scenarioDiscussion"></div>
+ <div class="actions"><button class="primary hidden" id="nextScenario" onclick="nextStep()">Continue</button></div>
+</section>
+
+<section id="ending" class="panel hidden">
+ <span class="tag">Final evaluation</span>
+ <h2 id="endingTitle"></h2>
+ <p id="endingText"></p>
+ <div class="scorebox">
+  <div class="metric"><strong id="finalScore">0</strong><span class="small muted">Total points</span></div>
+  <div class="metric"><strong id="finalPath">—</strong><span class="small muted">Relationship path</span></div>
+  <div class="metric"><strong id="finalDecisions">0/12</strong><span class="small muted">Decisions made</span></div>
+ </div>
+ <h3>Debriefing: review your performance</h3>
+ <ol>
+  <li>Which decision—including the halfway emergency—had the greatest impact on the client's confidence? Why?</li>
+  <li>Where did sales and graphic design need to work together most closely?</li>
+  <li>How should a supplier balance creativity, cost, durability and brand consistency?</li>
+  <li>Which risks should be clarified in writing before production begins?</li>
+  <li>What would you do differently if you could replay the negotiation?</li>
+ </ol>
+ <div class="discussion"><strong>Professional challenge:</strong> Prepare a two-minute account review for Studio North's management. Explain the outcome, how you handled the midpoint crisis, the commercial risks and your next steps.</div>
+ <div class="actions"><button class="primary" onclick="location.reload()">Play again with a new set of choices</button><button class="secondary" onclick="window.print()">Print results / debrief</button></div>
+</section>
+<footer>Meridian House Hotels and Studio North are fictional organisations. All names and situations are invented for training.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+function show(id){["welcome","opening","reply","game","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function shuffle(array){ // Fisher–Yates: unbiased in-place shuffle
+ const a=array.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+const reading=[
+ {q:"How many properties does Meridian House Hotels operate?",a:["18","28","38","More than 100"],correct:2,why:"The email states that the group has 38 properties."},
+ {q:"Which product categories are specifically mentioned?",a:["Only bedroom furniture","Decorative articles, guest accessories and children's equipment","Food, uniforms and cleaning products","Only digital signage"],correct:1,why:"The enquiry covers decorative articles, guest accessories and children's equipment, with further examples."},
+ {q:"What does the group mean by products at different price points?",a:["Products must all be premium","Products must be available at different price levels","Prices will be decided after delivery","The supplier should offer discounts on everything"],correct:1,why:"The group has five hotel categories, so it needs products that fit different budgets and positioning."},
+ {q:"What does the client ask for in the first reply?",a:["A complete price list and signed contract","A short company introduction, relevant experience and product categories","Free samples for all 38 hotels","A full design proposal for every property"],correct:1,why:"The first step is a short introduction and an indication of relevant capabilities."}
+];
+const vocab=[
+ {q:"A product's 'price point' is:",a:["The price level at which it is positioned","The date it must be delivered","The number of products in stock"],correct:0,why:"Price point means the price level or range at which a product is offered."},
+ {q:"'Durable' means:",a:["Easy to personalise","Able to last and resist damage","Made from expensive materials"],correct:1,why:"Durable products withstand regular use, which matters in hotels."},
+ {q:"A 'bespoke' product is:",a:["Designed or made for a particular client","Always mass-produced","A product that is out of stock"],correct:0,why:"Bespoke means made or adapted to specific requirements."},
+ {q:"'Brand identity' refers to:",a:["The supplier's delivery address","The visual and verbal elements that make a brand recognisable","The hotel's annual sales figures"],correct:1,why:"Brand identity includes elements such as logo, colours, typography and tone of voice."}
+];
+function renderQuiz(id,data,name){$(id).innerHTML=data.map((q,i)=>`<div class="question"><p>${i+1}. ${q.q}</p><div class="answers">${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="${name}${i}" value="${j}"><span>${a}</span></label>`).join("")}</div></div>`).join("");}
+function startGame(){renderQuiz("comprehension",reading,"r");renderQuiz("vocabulary",vocab,"v");show("opening");}
+function showHint(){alert("Useful terms: price point = price level; durable = hard-wearing; bespoke = specially designed or made; brand identity = the recognisable visual and verbal character of a brand.");}
+let openingScore=0,score=0,route="",stage=0,decisionCount=0,currentChoices=[],locked=false;
+function checkOpening(){
+ let missing=false,correct=0,total=reading.length+vocab.length;
+ [...reading.map((q,i)=>({q,name:"r"+i})),...vocab.map((q,i)=>({q,name:"v"+i}))].forEach(x=>{
+  const chosen=document.querySelector(`input[name="${x.name}"]:checked`);
+  if(!chosen)missing=true;else if(Number(chosen.value)===x.q.correct)correct++;
+ });
+ if(missing){$("openingFeedback").innerHTML='<div class="feedback warn">Please answer all eight questions before continuing. You can discuss the questions as a group.</div>';return;}
+ openingScore=correct;
+ $("openingFeedback").innerHTML=`<div class="feedback ${correct>=6?"good":"warn"}"><strong>You scored ${correct}/${total}.</strong> ${correct>=6?"Good understanding of the client's brief.":"Review the explanations and identify the information that matters commercially."} Your knowledge-check score does not affect the supplier relationship score.</div><div class="actions"><button class="primary" onclick="showReply()">Choose your email response</button></div>`;
+ $("checkReading").disabled=true;
+}
+function showReply(){
+ const opts=[
+ {id:"refuse",title:"Decline the opportunity",sub:"A polite refusal, explaining that the company cannot support a group of this size or range.",points:0,route:"",email:"Dear Ms Ward,<br><br>Thank you for contacting us. We appreciate your interest, but our current production capacity and product range are not suitable for the needs of a hotel group of your size. We therefore have to decline the opportunity. We wish you every success in finding a suitable partner.<br><br>Kind regards,<br>Studio North",feedback:"This is a professional and honest refusal. It protects your reputation by avoiding promises you cannot keep, but it ends the opportunity. If capacity is the only concern, you could have asked whether a smaller product category or phased project was possible.",tone:"Professional refusal"},
+ {id:"strategic",title:"Respond with a tailored, commercially focused proposal",sub:"Show that you understand the five hotel categories, ask relevant questions and suggest a discovery meeting.",points:10,route:"strategic",email:"Dear Ms Ward,<br><br>Thank you for considering Studio North. Your portfolio is particularly interesting because it combines standardised requirements with the opportunity for each property to retain its own character. We design and source decorative products, branded guest items and family-focused accessories, and can adapt specifications to different budgets and levels of finish.<br><br>To prepare relevant proposals, could we learn more about your priority properties, expected volumes, target price ranges and delivery schedule? We would be pleased to arrange a short discovery meeting and bring a selection of suitable examples. We can also discuss material choices, packaging and brand guidelines.<br><br>Kind regards,<br>Alex Morgan<br>Business Development Manager",feedback:"Strong response. It connects the supplier's offer to the client's multi-tier portfolio, asks questions that qualify the opportunity and proposes a useful next step. It avoids sending an unfocused catalogue before understanding the brief.",tone:"Strategic and client-focused"},
+ {id:"basic",title:"Send a polite but fairly general reply",sub:"Express interest, attach a general catalogue and ask whether the client would like more information.",points:6,route:"basic",email:"Dear Ms Ward,<br><br>Thank you for your email. We are interested in working with Meridian House Hotels. Studio North supplies a wide range of decorative articles, accessories and promotional products to businesses in the hospitality sector.<br><br>Please find our general catalogue attached. We would be happy to provide further information or discuss your requirements. We look forward to hearing from you.<br><br>Best regards,<br>Sales Team",feedback:"A courteous and acceptable reply, but it is generic. It does not demonstrate that you have understood the different hotel categories, nor does it ask questions about volumes, budgets, deadlines or brand requirements. The catalogue may contain many irrelevant products.",tone:"Basic and reactive"},
+ {id:"overpromise",title:"Make an enthusiastic offer and promise a complete solution immediately",sub:"Claim you can supply everything, offer very competitive prices and promise a fast turnaround without checking details.",points:3,route:"risky",email:"Dear Ms Ward,<br><br>Thank you for your enquiry. We can supply everything you need for all 38 hotels, including all children's equipment and bespoke decorative products. We are certain we can beat your current prices and deliver the complete order within four weeks. Our designers can create any style you require, and we can start immediately. Please send us your order and we will take care of everything.<br><br>Regards,<br>Sales Team",feedback:"Enthusiasm is useful, but this reply makes unsupported claims about price, capacity, design capability and delivery. It does not qualify the brief or identify safety, technical or production constraints. Overpromising can damage trust and create contractual exposure.",tone:"Overconfident and risky"}
+ ];
+ currentChoices=shuffle(opts);$("initialChoices").innerHTML=currentChoices.map((o,i)=>`<button class="choice" onclick="chooseInitial('${o.id}')"><span class="letter">${String.fromCharCode(65+i)}</span><span class="choice-text">${o.title}</span><span class="sub">${o.sub}</span></button>`).join("");
+ show("reply");
+}
+function chooseInitial(id){
+ const o=currentChoices.find(x=>x.id===id);if(!o)return;
+ $("initialChoices").innerHTML=`<div class="email"><div class="meta"><strong>Your selected email · ${o.tone}</strong></div>${o.email}</div>`;
+ $("initialFeedback").innerHTML=`<div class="feedback ${id==="refuse"?"warn":id==="strategic"?"good":"warn"}"><strong>${o.points} points.</strong> ${o.feedback}</div>`;
+ if(id==="refuse"){$("initialFeedback").innerHTML+='<p><strong>Game over:</strong> You have declined the opportunity. The client will approach other suppliers.</p><button class="primary" onclick="location.reload()">Try again</button>';return;}
+ score=o.points;route=o.route;stage=0;decisionCount=0;
+ $("initialFeedback").innerHTML+='<div class="actions"><button class="primary" onclick="beginRoute()">Continue to the first meeting</button></div>';
+}
+const paths={
+strategic:[
+{role:"Sales · Account development",title:"1. The discovery meeting",context:"Elena invites you to a meeting with the procurement manager and two hotel representatives. They explain that the first phase will cover six properties: two budget hotels, one business hotel, two resorts and one premium city hotel. They want a supplier who can manage both standard products and local variations.",detail:"The procurement manager asks for indicative pricing, but the team has not yet agreed quantities, exact product specifications or a delivery calendar.",discussion:"What information should you collect before preparing a quotation? Which questions should the sales person ask, and what should the designer listen for?",options:[
+["Send a single estimated price for the whole group.","You are responsive, but without quantities, specifications and delivery locations the estimate may be misleading. A range with clear assumptions would be safer.",4],
+["Ask structured questions about volumes, target costs, hotel positioning, lead times, installation and brand guidelines; agree a written brief.","This is the strongest approach. It turns a broad enquiry into a qualified brief and gives design and sales a shared reference.",10],
+["Focus on the premium hotel because it offers the highest unit price.","This may identify a valuable showcase project, but it ignores the wider opportunity and the client's need for a consistent supplier across categories.",5],
+["Tell the client you can work out the details after they place an order.","This avoids effort now but creates uncertainty and makes the supplier appear unprofessional. It also increases the risk of costly misunderstandings.",1]
+]},
+{role:"Graphic design · Brand application",title:"2. One brand, five hotel identities",context:"Elena sends the brand guidelines. The group logo and core colours must remain consistent, but each hotel category has a slightly different visual personality. Atelier City wants locally inspired artwork; CityLite wants simple, repeatable graphics.",detail:"The designer is asked to propose a family of welcome signs and bedroom information cards. The sales manager wants to show concepts quickly, but the brief does not define print sizes, substrates or where the items will be displayed.",discussion:"How can the design feel coherent across the chain without making every hotel look identical? What technical questions should be resolved before artwork is approved?",options:[
+["Use the same template, colours and imagery in every property to save time.","This protects consistency and reduces design time, but it may ignore the distinct positioning of the hotels. It is a reasonable starting system, not a complete solution.",6],
+["Create a flexible design system: fixed brand elements plus controlled variations in imagery, layout and finish for each category.","This balances brand consistency with local character. It also makes future adaptations easier to manage.",10],
+["Give each hotel complete freedom to change the logo, colours and typography.","This may please individual managers but weakens group identity and creates approval and production problems.",1],
+["Prepare attractive mock-ups without checking dimensions, print methods or display conditions.","The visuals may impress at first, but designs that cannot be produced or read clearly in situ waste time and undermine confidence.",3]
+]},
+{role:"Sales · Costing and negotiation",title:"3. The quotation and value discussion",context:"The client has now supplied approximate quantities. Procurement says your proposed welcome packs are 12% above its current unit cost. However, your proposal uses more durable materials, has lower packaging volume and includes artwork adaptation.",detail:"The buyer asks you to reduce the price by 15% across the board. You have not yet checked whether the specification can be simplified or whether larger consolidated orders could reduce costs.",discussion:"How would you defend value without appearing inflexible? Which costs could be adjusted without damaging quality or the guest experience?",options:[
+["Accept the 15% reduction immediately to secure the contract.","This may win the order, but it could remove your margin and make the specification financially unworkable. You have not explored alternatives.",2],
+["Explain the cost drivers and offer options: adjust materials or finishes, consolidate volumes, or phase delivery, with the impact of each option made clear.","A strong commercial response. It protects value while giving procurement meaningful choices and demonstrating an understanding of total cost.",10],
+["Tell procurement that your prices are fixed and end the discussion.","This protects margin but misses the chance to understand the buyer's budget and negotiate scope, volumes or service levels.",4],
+["Reduce the price but quietly substitute cheaper materials later.","This is unethical and creates a serious risk of rejection, complaints and contractual disputes. Any specification change must be agreed in writing.",0]
+]},
+{role:"Graphic design · Samples and approval",title:"4. The prototype review",context:"The client reviews your samples. The resort team likes the children's activity pack but asks for brighter colours and a simpler age-based layout. The premium hotel wants a more tactile finish. The budget team says the current packaging is too expensive.",detail:"The sales team is under pressure to confirm the order. The designer has made one visual prototype but has not yet tested the packaging, small-part safety information or artwork legibility at final size.",discussion:"What must be approved before mass production? How should you record feedback and control different versions of the artwork?",options:[
+["Approve the samples as they are and start production to protect the deadline.","This keeps the schedule moving but ignores specific feedback and unresolved technical checks. It risks rework and rejected stock.",1],
+["Issue revised category-specific proofs, record comments in an approval log, and test materials, dimensions, safety information and print quality before sign-off.","This is a disciplined approval process. It creates a traceable record and reduces the chance of expensive production errors.",10],
+["Make every requested change immediately without checking the cost or asking for final approval.","Responsiveness is positive, but uncontrolled revisions can increase costs and result in disagreement about which version was approved.",5],
+["Ask the client to choose one design for all hotels, even though the requirements differ.","This simplifies production, but may compromise the brief. A shared design framework with controlled adaptations would be more appropriate.",6]
+]},
+{role:"Sales · Service level agreements",title:"5. Locking in the pilot supply terms",context:"Samples are approved and Meridian House Hotels is ready to issue the Phase 1 purchase order for the six pilot hotels. Procurement wants rapid replenishment if items are damaged or lost during peak guest turnover.",detail:"Your standard production lead time for bespoke items is five weeks, and holding dedicated finished stock ties up warehouse space and working capital.",discussion:"How do you structure a supply agreement that supports responsive hotel operations without taking on unpriced inventory risk?",options:[
+["Agree to hold unlimited buffer stock for all six hotels at no extra charge.","This pleases procurement in the short term, but creates unrecovered storage costs and obsolescence risk if designs change.",3],
+["Propose a structured call-off agreement: pre-printed base stock with a shared forecast, defined reorder triggers and agreed buffer levels.","This balances operational responsiveness with commercial discipline and shared inventory responsibility.",10],
+["Insist that every reorder must follow the standard five-week lead time with no exceptions.","This protects your warehouse, but may leave hotels without essential guest items after accidental damage.",4],
+["Sign the order now and negotiate stock-holding and replenishment fees later.","Leaving commercial terms open after commitment weakens your position and invites future disputes.",1]
+]},
+{isEmergency:true,role:"🚨 Emergency · Supply chain crisis",title:"6. EMERGENCY: Factory fire halts primary material supply",context:"Halfway through Phase 1 production—just three weeks before the flagship Meridian Collection and Sunhaven Resorts summer relaunch—your specialist timber and eco-board supplier suffers a major warehouse fire. Deliveries are suspended for at least eight weeks.",detail:"URGENT CALL FROM ELENA WARD: 'Our VIP press preview and family summer campaign are locked in for three weeks' time. If the lobby displays, room accessories and activity packs are not on site, the launch fails. What is your plan?'",discussion:"In a sudden supply-chain emergency, what should you communicate in the first two hours? How do you balance speed, transparency and quality assurance?",options:[
+["Delay telling Elena for a week while you search quietly for another supplier, hoping she will not notice.","Hiding a critical schedule threat destroys trust. When the delay emerges later, the client will have lost valuable contingency time.",0],
+["Notify Elena immediately with a verified recovery plan: qualify an alternate certified substrate supplier, present physical material swatches within 24 hours and propose split priority shipping.","This is exemplary crisis management: transparent, solution-focused and backed by concrete technical options rather than empty reassurance.",10],
+["Substitute a cheaper standard MDF board immediately without informing the client so you hit the delivery date.","Unapproved material substitution breaches specification, damages premium brand perception and risks total rejection upon inspection.",1],
+["Tell Elena the delay is force majeure and advise her to postpone the hotel group's summer campaign.","While force majeure may apply legally, immediately shifting the problem onto the client without exploring recovery options damages a strategic partnership.",4]
+]},
+{role:"Graphic design · Rapid crisis re-engineering",title:"7. Adapting artwork for emergency backup materials",context:"Elena approves your recovery plan using an alternate FSC-certified birch ply and textured recycled board. However, the new substrates absorb ink differently and have slightly tighter CNC cutting tolerances than the original materials.",detail:"You have 48 hours to adapt pre-press files for 85 SKUs across The Meridian Collection and Sunhaven Resorts without losing luxury finish or colour vibrancy.",discussion:"When switching substrates under tight emergency deadlines, which pre-press checks cannot be skipped?",options:[
+["Send the original print files directly to the new press to save 24 hours.","Different substrates absorb ink differently; unadjusted files risk muddy colours, bleeding fine typography or miscut edges.",1],
+["Adjust ink density profiles and dieline tolerances, run rapid wet proofs on the actual stock and obtain a signed emergency deviation sign-off.","This protects visual quality and creates a clear approval record even under intense time pressure.",10],
+["Redesign all 85 items from scratch to match the new wood grain.","A full redesign is unnecessary and will miss the 48-hour production window. Targeted pre-press adaptation is the right tool.",3],
+["Approve the print run over video call without checking physical colour swatches.","Screen colours cannot accurately show ink absorption or tactile finish on textured stock; physical wet proofs are essential.",5]
+]},
+{role:"Sales · Multi-site logistics",title:"8. Coordinating six simultaneous deliveries",context:"Thanks to your rapid recovery, Phase 1 goods are ready to ship to six hotels across four countries. Two hotel general managers email asking drivers to unload pallets at side entrances with limited access, and customs requires detailed material declarations.",detail:"Your transport quote assumed standard weekday loading-bay delivery to a single receiving point per property.",discussion:"How do you prevent last-mile delivery failures and unexpected customs holds across multiple international sites?",options:[
+["Leave drivers to sort out access on arrival and send generic commercial invoices.","Unverified site access and vague customs codes frequently cause refused deliveries, demurrage fees and border delays.",1],
+["Confirm site-specific delivery instructions, pallet dimensions, customs commodity codes and named receiving contacts 72 hours ahead, documenting any extra handling fees.","Thorough pre-shipment coordination prevents costly last-mile surprises and keeps accountability clear.",10],
+["Ship everything to Meridian House Hotels' head office and ask them to distribute it internally.","Changing the delivery destination unilaterally breaches agreed terms and shifts logistics work onto the client.",3],
+["Delay all shipments until every hotel confirms identical loading-bay conditions.","Holding up ready properties penalises compliant sites; manage exceptions individually while keeping compliant deliveries on schedule.",5]
+]},
+{role:"Graphic design · Inclusive guest experience",title:"9. Accessibility and multilingual wayfinding",context:"Phase 1 launches on time and receives strong guest feedback. Elena now commissions group-wide bedroom directories, wayfinding signage and family activity packs, but notes that older guests in business hotels struggled with low-contrast gold-on-cream text in dim corridors.",detail:"The new range must work across 38 properties in 11 languages while maintaining each hotel tier's distinct aesthetic.",discussion:"How can graphic design satisfy both luxury brand aesthetics and practical legibility for all guests?",options:[
+["Keep the low-contrast palette because high-contrast type looks too clinical for upscale hotels.","Aesthetics cannot come at the expense of basic usability and safety; poor legibility generates guest complaints.",1],
+["Establish contrast-tested typography rules, universal iconography and modular multilingual grids tailored to lighting conditions in each hotel tier.","This harmonises brand elegance with accessibility and makes 11-language adaptation clean and consistent.",10],
+["Print all 11 languages together on every sign so one version fits every country.","Crowding 11 languages onto one card ruins visual hierarchy and makes text tiny and unreadable.",2],
+["Increase the font size slightly on the existing layout without testing corridor lighting.","Enlarging low-contrast colours does not fix poor luminance contrast; systematic contrast testing is required.",5]
+]},
+{role:"Sales · ESG & sustainability audit",title:"10. Corporate sustainability compliance review",context:"Before awarding a 3-year group framework, Meridian House Hotels' Head of Sustainability audits top suppliers. They ask for verifiable chain-of-custody certificates and a concrete plan to eliminate single-use plastic wrapping on guest items.",detail:"Two of your secondary accessory factories have informal recycling policies but lack formal third-party audit documentation.",discussion:"How should a commercial team respond to an ESG audit when part of the supply chain has documentation gaps?",options:[
+["State that all factories meet the highest sustainability standards and hope the audit is desk-based.","Misrepresenting audit readiness creates severe reputational and contractual risk if verification is requested.",0],
+["Provide verified FSC/recycled certificates where held, disclose documentation gaps transparently with a corrective timeline, and present costed plastic-free packaging options.","Honesty backed by an actionable compliance roadmap builds long-term corporate trust.",10],
+["Tell the sustainability team that eco-certified materials will increase prices by 25% across the board.","Presenting sustainability purely as a steep blanket surcharge without tiered options makes it easy for procurement to reject.",4],
+["Offer to plant trees to offset the plastic packaging instead of changing materials.","Offsetting does not meet corporate requirements to reduce actual single-use packaging waste.",3]
+]},
+{role:"Graphic design · Structural packaging innovation",title:"11. Designing zero-plastic protective packaging",context:"To meet the sustainability brief, the design team must replace polystyrene and polybags for fragile ceramic accessories and multi-piece children's kits without increasing transit breakage or housekeeping storage space.",detail:"Housekeeping managers also ask for packaging that opens quickly and clearly indicates item contents without unwrapping.",discussion:"What makes structural packaging design commercially successful in a hotel operations environment?",options:[
+["Use thin unbleached paper bags for everything to minimise material cost.","Fragile ceramics will break in transit, creating higher replacement costs and waste than proper structural protection.",2],
+["Engineer die-cut corrugated inserts, soy-ink belly bands and flat-pack cartons validated through drop tests and housekeeping usability checks.","Combining structural protection, brand storytelling and operational practicality delivers true value-engineered design.",10],
+["Design rigid luxury presentation boxes for every hotel tier, including budget CityLite rooms.","Over-specifying packaging for budget tiers inflates cost and storage volume unnecessarily.",4],
+["Leave packaging design to the transport company after production finishes.","Treating packaging as an afterthought misses brand impact and risks poor fit with product dimensions.",3]
+]},
+{role:"Sales & Design · Executive account review",title:"12. Securing the 38-property group framework",context:"At the annual executive review, Elena Ward and the Chief Operating Officer invite Studio North to become Preferred Group Supplier across all 38 hotels for three years. Procurement requests a 5% annual volume rebate and quarterly design workshops.",detail:"This contract would triple your annual account revenue, provided margins and design resources are protected.",discussion:"How do you structure a multi-year preferred supplier agreement so both client and supplier win?",options:[
+["Accept the 5% rebate unconditionally and offer unlimited free design workshops.","Unconditional rebates and uncapped free design hours erode profitability as account volume grows.",3],
+["Tie the 5% rebate to achieved annual volume tiers, include two quarterly design workshops in the framework fee with additional projects scoped separately, and set joint KPI reviews.","This rewards growth fairly, values Studio North's creative expertise and establishes disciplined long-term governance.",10],
+["Refuse any rebate and demand fixed prices for three years regardless of volume.","Ignoring volume economics risks losing the preferred status to a more commercially agile competitor.",4],
+["Sign a brief one-page letter of intent and work out pricing and IP ownership each quarter.","A multi-year 38-hotel partnership requires clear contractual terms on pricing tiers, service levels and intellectual property.",2]
+]}
+],
+basic:[
+{role:"Sales · Understanding the account",title:"1. The catalogue gets a response",context:"Elena replies that the catalogue is useful but asks which products you would recommend for the five hotel categories. She says the group has no time to review hundreds of items and wants a short, relevant shortlist.",detail:"Your sales team has not yet asked about the client's priority locations, annual quantities or budget ranges. The catalogue includes products that are not suitable for hotels with heavy daily use.",discussion:"How can you turn a general catalogue into a useful sales tool? What should be included in a focused shortlist?",options:[
+["Send the entire catalogue again and ask Elena to choose what she likes.","This transfers the work to the client and does not demonstrate product knowledge. It is unlikely to move the discussion forward.",1],
+["Prepare a short, categorised selection with indicative price bands, product benefits and questions about priorities and volumes.","This adds value and begins to qualify the opportunity without pretending that the brief is complete.",10],
+["Recommend only the cheapest products because the group includes budget hotels.","This overlooks the premium and resort properties. The client needs a range that reflects different guest expectations.",4],
+["Suggest a meeting, but arrive without researching the chain or selecting relevant examples.","A meeting is useful, but preparation is essential. Otherwise the supplier risks wasting the client's time.",5]
+]},
+{role:"Graphic design · Adapting existing artwork",title:"2. A request for branded products",context:"The client asks for a branded children's activity sheet and a welcome card. Your designer finds an existing template that could be adapted quickly. The logo supplied by the client is a low-resolution image copied from a website.",detail:"The client wants a proof by Friday. There is no confirmed print size, paper specification or information about whether the activity sheet will be used by children of different ages.",discussion:"What is the difference between a quick adaptation and a professional artwork process? What should the designer request from the client?",options:[
+["Use the low-resolution logo and enlarge it to fit the layout.","The logo may appear pixelated or blurred in print. Ask for vector artwork or a suitable high-resolution file.",2],
+["Request the correct logo files and brand guide, confirm format and dimensions, then prepare a proof with clear notes on assumptions.","This is a sound workflow. It protects print quality and makes the approval process clear.",10],
+["Redraw the logo from the website so that it looks sharper.","Recreating a client's logo without approval can introduce inaccuracies and brand or intellectual-property issues. Obtain authorised artwork.",3],
+["Send a proof using the existing template and leave all technical details until after approval.","A visual proof can start discussion, but essential production details should be confirmed before final sign-off.",6]
+]},
+{role:"Sales · Managing expectations",title:"3. The delivery schedule",context:"The buyer says the first products are needed in eight weeks for a hotel refurbishment. Your supplier estimates six weeks for production after artwork approval. Transport and delivery to several locations may take another one to two weeks.",detail:"The buyer asks you to confirm that everything will arrive within eight weeks. Your company has not checked production capacity or the exact delivery addresses.",discussion:"How should you communicate a delivery estimate? What is the difference between a target date and a confirmed commitment?",options:[
+["Confirm the eight-week deadline because the buyer needs reassurance.","This creates a commitment without evidence. If the schedule slips, the client may lose confidence and claim costs.",1],
+["Explain the current estimate, check capacity and transport, then propose a confirmed schedule with milestones and any dependencies.","This is transparent and commercially responsible. It allows both parties to manage risks before committing.",10],
+["Say delivery is impossible and recommend another supplier.","This may be premature. Check whether phased delivery, alternative products or prioritised locations could meet the client's main needs.",4],
+["Promise delivery in six weeks because that is the production estimate.","This ignores artwork approval, transport and multi-site delivery. The total lead time is longer than production alone.",3]
+]},
+{role:"Graphic design · Feedback and revisions",title:"4. The client wants changes",context:"The client likes the welcome card but requests several changes: a different headline, a new image, a QR code and translations into three languages. The designer has already completed two rounds of revisions.",detail:"Your original quotation included one artwork concept and two revision rounds. The sales person has not explained what happens when the scope changes.",discussion:"How can you respond positively while controlling scope, time and cost? How should revisions be documented?",options:[
+["Make all the changes free of charge to keep the client happy.","This may seem helpful, but repeated unpriced work reduces profitability and creates an expectation that extra work is always free.",3],
+["Clarify the new requirements, explain that they go beyond the agreed revision rounds, and provide a cost and timing for approval.","This is professional and fair. It protects the relationship by making the impact transparent before work continues.",10],
+["Refuse to make any more changes because the client has used its two rounds.","The contract may support this position, but a rigid response could damage the relationship. Explain the scope and offer a priced solution.",5],
+["Make the changes but do not update the quotation or approval record.","This creates uncertainty about the final scope and may lead to disputes over fees, versions and delivery dates.",1]
+]},
+{role:"Sales · Expanding account visibility",title:"5. Moving beyond catalogue orders",context:"Your first delivery of welcome cards and activity sheets goes smoothly. However, you learn that Meridian House Hotels is still ordering lobby accessories, signage and children's play items from three competing vendors.",detail:"Because you entered via a general catalogue, procurement still views Studio North as a basic print-and-promo supplier rather than a full-service design partner.",discussion:"How can a supplier reposition itself from a transactional vendor to a broader solutions partner?",options:[
+["Offer a 10% across-the-board discount on all catalogue items to win more volume.","Price cuts alone reinforce a commodity perception and compress your margins.",3],
+["Request a category review meeting with Elena, bringing tailored sample concepts for two under-served hotel tiers and showing total-cost benefits.","Proactively demonstrating design and category capability helps shift the client's perception.",10],
+["Email three more general catalogues covering your other departments.","Sending more bulk PDFs rarely changes how busy buyers classify a supplier.",2],
+["Wait until the current contract ends before mentioning other product lines.","Waiting passively allows competitors to entrench themselves across the remaining categories.",4]
+]},
+{isEmergency:true,role:"🚨 Emergency · Product safety & recall threat",title:"6. EMERGENCY: Chemical odour & ink rub-off at Sunhaven Resorts",context:"Halfway through the rollout—48 hours before a peak holiday weekend—a resort housekeeping manager reports a strong solvent odour and ink transfer on 3,000 newly delivered children's activity packs and wooden crayon boxes.",detail:"URGENT ESCALATION FROM ELENA WARD: 'Families are checking in tomorrow morning and the resort manager wants these pulled immediately. If children get ink on their hands or clothes, we face complaints and a safety investigation. How are you handling this?'",discussion:"When a potential safety or quality defect hits live guest operations, what are the immediate non-negotiable steps?",options:[
+["Suggest that resort staff open the boxes overnight to air them out before handing them to children.","Never ask a client to 'air out' suspect children's products; unverified solvent odour and ink transfer require immediate quarantine.",0],
+["Instruct the resort to quarantine the batch immediately, notify Elena with a full containment plan, trace the production lot and dispatch certified safe replacement stock by express courier.","Immediate containment, honest escalation and rapid replacement protect guest safety and demonstrate accountability.",10],
+["Blame the external print subcontractor and tell Elena to claim compensation from them directly.","Studio North is the contracting supplier; deflecting blame onto subcontractors destroys client confidence.",1],
+["Deny there is a problem until the hotel sends laboratory test results at its own expense.","Slow, defensive responses escalate a manageable quality incident into a permanent contract termination.",1]
+]},
+{role:"Graphic design · Technical specification & safety",title:"7. Rebuilding print safety and production specs",context:"Your urgent trace reveals the job was routed to an overflow printer using standard commercial ink instead of EN71-3 toy-safe, low-migration vegetable inks. You must urgently prepare compliant replacement artwork and batch tracking.",detail:"The replacement run goes on press tonight to reach the resorts before Saturday morning check-in.",discussion:"What technical details must the graphic designer embed into production artwork and spec sheets for children's products?",options:[
+["Resend the exact same print file and ask the printer verbally to use better ink.","Verbal instructions are easily lost on a night shift; technical specs must be written into the artwork and job ticket.",2],
+["Update the technical spec sheet with mandatory EN71-3 ink standards, substrate codes, batch traceability marks and required safety/age symbols, and verify a press proof.","Formalising safety and material specifications in the production package prevents repeat failures.",10],
+["Remove the coloured illustrations so the cards use black ink only.","Stripping out the design ruins the guest experience when compliant safe inks are readily available.",4],
+["Add a small sticker saying 'Tested' without updating the underlying ink or material specification.","Applying unverified claims violates product compliance rules and exposes both companies to legal risk.",0]
+]},
+{role:"Sales · Post-crisis trust recovery",title:"8. Passing the procurement quality audit",context:"Your rapid courier replacement reached Sunhaven Resorts before Saturday check-in, preventing guest complaints. However, procurement freezes new purchase orders until Studio North proves its supplier controls have been fixed.",detail:"Elena supports giving you a second chance, but the procurement manager wants written evidence before lifting the hold.",discussion:"How do you turn a quality failure into renewed commercial confidence?",options:[
+["Send a short apology email promising it will never happen again.","Goodwill alone does not satisfy corporate procurement risk controls.",3],
+["Deliver a formal Corrective and Preventive Action (CAPA) report documenting root cause, approved-vendor vetting rules, mandatory pre-shipment inspections and clear SLAs.","A structured CAPA report proves operational maturity and gives procurement objective grounds to lift the freeze.",10],
+["Threaten to charge storage fees if procurement does not release new orders within seven days.","An aggressive ultimatum after your own quality lapse will end the relationship immediately.",0],
+["Offer free promotional pens to the procurement team as a goodwill gesture.","Token gifts do not address governance concerns and may breach corporate anti-bribery policies.",1]
+]},
+{role:"Graphic design · Scalable digital-print templates",title:"9. Rolling out dynamic QR guest guides",context:"With the procurement freeze lifted, Studio North is commissioned to produce bedside tent cards and lobby stands featuring QR codes linking to digital concierge menus and kids' club schedules across 20 hotels.",detail:"Each property needs a unique URL, local emergency numbers and wipe-clean durability for daily housekeeping sanitisation.",discussion:"How do you design and manage multi-property print runs where every hotel has unique variable data?",options:[
+["Generate 20 static QR codes manually and paste them onto layouts without testing.","Manual handling of 20 URLs without systematic verification frequently causes broken or misdirected links.",2],
+["Build a locked master template with a verified variable-data spreadsheet, scan-test every proofed QR code and specify matte anti-glare lamination.","Combining structured variable-data workflows with scan verification and durable finishes ensures zero-defect execution.",10],
+["Use one generic group QR code so guests have to search for their own hotel online.","Forcing guests to navigate a general directory creates friction and undermines the bespoke hotel feel.",5],
+["Print the cards on uncoated lightweight card to keep unit prices as low as possible.","Uncoated card absorbs cleaning sprays and warps quickly, leading to early replacement.",3]
+]},
+{role:"Sales · Managing seasonal demand spikes",title:"10. Solving peak-season rush orders",context:"CityLite and Meridian Business order steadily all year, but Sunhaven Resorts places huge last-minute orders before school holidays, forcing costly express freight that erodes your profit margin.",detail:"Procurement expects standard unit pricing even on 10-day rush requests.",discussion:"How can sales reshape ordering habits so urgent spikes do not destroy profitability?",options:[
+["Keep absorbing express freight fees quietly so procurement never complains.","Hidden margin erosion makes the account unsustainable as order volume grows.",2],
+["Present a seasonal demand analysis proposing pre-booked holiday call-off schedules alongside a transparent express-rush surcharge for unforecasted orders.","Data-backed forecasting incentives reward planning while protecting margins on genuine emergencies.",10],
+["Refuse all orders with less than six weeks' notice regardless of circumstances.","Rigid refusals frustrate resort managers who occasionally face genuine occupancy surges.",4],
+["Raise all standard unit prices by 18% to cover occasional rush deliveries.","Penalising steady year-round hotels for one division's rush habits makes your pricing uncompetitive.",3]
+]},
+{role:"Graphic design · Elevating creative positioning",title:"11. Pitching bespoke concepts for Atelier City",context:"Impressed by your operational turnaround, Elena invites Studio North to pitch for Atelier City boutique hotels, which want locally inspired room art, custom welcome notes and tactile finishes.",detail:"This is your chance to prove Studio North is a genuine design studio, not just a catalogue supplier.",discussion:"How should the design team approach a boutique brief that balances local storytelling with multi-hotel scalability?",options:[
+["Offer the same standard catalogue items with a different colour border.","Superficial tweaks will not meet the expectations of an upper-end boutique hotel brand.",2],
+["Present a curated creative framework: signature local artist/motif panels paired with consistent brand framing, tactile uncoated stocks and clear IP licensing terms.","This delivers authentic local character while keeping production repeatable and legally clean.",10],
+["Create completely unique furniture and structural items for every single bedroom.","Over-customising every room makes production costs and replacement logistics unmanageable.",3],
+["Copy trending boutique hotel designs found on social media without adaptation.","Derivative work weakens Atelier City's differentiation and risks copyright disputes.",1]
+]},
+{role:"Sales & Design · Upgrading supplier status",title:"12. The annual preferred-partner review",context:"One year on, Studio North has grown from a basic catalogue vendor into a reliable supplier across four of Meridian House Hotels' five brands. Elena invites you to pitch for Preferred Supplier status.",detail:"You will present to both Marketing and Procurement, who weigh creative quality against reliability and total cost.",discussion:"What evidence and commitments make the strongest case for upgrading a supplier's tier?",options:[
+["Focus solely on your lowest-priced catalogue items to appeal to procurement.","Competing on price alone traps you in a low-margin transactional tier.",3],
+["Present a balanced business case: post-CAPA on-time/zero-defect KPIs, consolidated print savings, a multi-tier design roadmap and clear SLAs for group expansion.","Combining hard operational metrics with creative value addresses both Marketing's and Procurement's priorities.",10],
+["Ask Elena to award preferred status based on personal rapport without a formal tender.","Corporate governance requires documented performance and commercial terms, not informal favours.",2],
+["Promise 24-hour delivery on all bespoke products across all 38 hotels.","Making unrealistic operational promises risks repeating early mistakes.",1]
+]}
+],
+risky:[
+{role:"Sales · Recovering credibility",title:"1. The capacity problem",context:"After your enthusiastic reply, Elena asks for a detailed plan for all 38 hotels. Your operations manager tells you that the company can only handle a phased launch and has never supplied children's play equipment at this scale.",detail:"The buyer expects the promise in your first email to be honoured. You need to correct the position without losing all credibility.",discussion:"How can you correct an unrealistic promise honestly? What should you disclose, and what alternative could still be attractive to the client?",options:[
+["Repeat the original promise and hope production can find a way.","This avoids an uncomfortable conversation now but increases the risk of missed deadlines, poor quality and contractual claims.",0],
+["Acknowledge that the initial estimate was premature, explain verified capacity and propose a phased pilot with clear limits and milestones.","This is the best recovery strategy. It accepts responsibility and replaces an unrealistic promise with a deliverable plan.",10],
+["Blame the operations manager for giving you incorrect information.","This looks unprofessional and damages internal trust. The supplier is responsible for coordinating its own commitments.",1],
+["Withdraw from the whole opportunity without offering an alternative.","This avoids further overcommitment, but a pilot or narrower product scope may still be feasible. Explain the limitations and explore options first.",4]
+]},
+{role:"Graphic design · Safety and specification",title:"2. A children's product concern",context:"The resort manager asks for a colourful activity pack and small decorative items for family rooms. A designer proposes small detachable pieces and a novelty item that has not been assessed for children's use.",detail:"The sales team has already described the range as suitable for children. No age grading, safety documentation, warnings or applicable compliance checks have been confirmed.",discussion:"What must happen before you describe a product as suitable for children? Who should verify compliance, and what should marketing avoid claiming?",options:[
+["Proceed because the products are decorative and not technically toys.","The intended use and foreseeable access by children matter. Decorative status does not remove the need to assess relevant safety risks and legal requirements.",0],
+["Pause the proposal, identify intended ages and use, obtain supplier documentation and arrange appropriate compliance checks before making claims.","This is essential risk management. Sales and design must not make unsupported safety claims.",10],
+["Add a warning label to the packaging and continue without further checks.","A warning may be necessary but does not replace product assessment, testing or legal compliance.",2],
+["Remove the children's products from the proposal but keep the other product categories moving.","This is a cautious temporary measure. It could be a sensible option if the team cannot verify safety within the required timeframe.",7]
+]},
+{role:"Sales · A disputed quotation",title:"3. Price, scope and the purchase order",context:"Procurement sends a purchase order based on your early email. It lists all 38 hotels, a four-week delivery period and a price that assumes a much simpler product specification than the client discussed at the meeting.",detail:"Your quotation did not clearly state quantities, exclusions, delivery terms or the need for approved artwork. The buyer says the purchase order reflects your written commitment.",discussion:"What should a quotation and order confirmation contain? How should you resolve a mismatch between an enquiry, a quotation and a purchase order?",options:[
+["Accept the purchase order and try to renegotiate after production starts.","This is commercially dangerous. Once work begins, your negotiating position is weaker and the parties may disagree about contractual obligations.",0],
+["Stop and reconcile the documents with procurement: confirm specifications, quantities, price, delivery terms, exclusions and approval milestones in a signed order confirmation.","This is the correct control point. It prevents ambiguity and creates a clear contractual record before work starts.",10],
+["Tell the buyer the purchase order is invalid and refuse to discuss it.","The documents may conflict, but an aggressive response does not resolve the issue. Set out the differences and propose a written correction.",4],
+["Start producing the items that seem easiest while the details are discussed.","Starting without an agreed scope can create wasted stock and disputes about what was ordered. Do not treat silence as approval.",1]
+]},
+{role:"Graphic design · Production error",title:"4. The wrong artwork reaches production",context:"A hotel receives a batch of welcome cards with an outdated logo and an incorrect QR code. The client says the cards cannot be used. Your designer discovers that two versions were sent by email and the production team used the earlier file.",detail:"The client asks who will pay for reprinting and urgent replacement. Your file naming system does not show which artwork was approved, and there is no signed final proof.",discussion:"How should you investigate and respond? What version-control and approval procedures would prevent this happening again?",options:[
+["Say the client should have checked the artwork more carefully.","Without a clear approved proof, responsibility may be shared or disputed. Blaming the client before investigating is inappropriate.",1],
+["Acknowledge the problem, preserve the records, identify the production cause, agree a corrective plan and review the cost allocation against the approved documents.","This is responsible. It focuses on evidence, correction and prevention rather than blame.",10],
+["Reprint everything immediately and accept all costs without checking the cause or contract.","Fast action may protect the relationship, but you should still establish the facts and agree the scope of corrective work.",6],
+["Change the file names and delete the old versions so there is no confusion.","Deleting records destroys evidence and does not fix the process. Maintain a controlled version history and clear approval records.",0]
+]},
+{role:"Sales · Probation governance",title:"5. Surviving the 60-day probation checkpoint",context:"Because of early overpromises and artwork mix-ups, Elena places Studio North on a strict 60-day probationary pilot for three flagship properties, warning that one more slip will end the account.",detail:"Sales and design have previously worked in silos, sending unverified promises and unlogged file revisions.",discussion:"What internal governance routine is needed when a key client puts your company on probation?",options:[
+["Make bold new promises to impress Elena and show confidence.","After an overpromising problem, grand claims only increase scepticism.",1],
+["Institute a joint Sales–Design pre-flight checklist, single master schedule and weekly client status updates with verified milestones.","Visible discipline, internal alignment and predictable communication rebuild credibility step by step.",10],
+["Avoid contacting Elena until all products are finished so you do not bother her.","Silence makes a nervous client assume things are going wrong again.",2],
+["Ask the junior designer to manage all client emails directly so sales is not blamed.","Shifting responsibility downward avoids leadership accountability.",1]
+]},
+{isEmergency:true,role:"🚨 Emergency · Customs hold & port strike",title:"6. EMERGENCY: Customs seizure & transport strike 72 hours before launch",context:"Halfway through the probationary pilot—just 72 hours before a flagship hotel's grand reopening—your shipment of custom lobby displays and welcome trays is held at customs over missing timber-origin certificates, just as a 5-day port haulage strike begins.",detail:"URGENT MESSAGE FROM ELENA WARD: 'The container is stuck at port and our opening gala is in 72 hours. You are already on probation. If the lobby and VIP suites are empty on opening night, Studio North is finished with Meridian House Hotels.'",discussion:"When a stranded shipment threatens a non-negotiable launch deadline on a probationary account, how do you execute an emergency bridge solution?",options:[
+["Wait out the five-day port strike and explain to Elena that strikes are beyond your control.","Waiting guarantees missing the gala opening and losing the client permanently.",0],
+["Submit the missing origin documents immediately to release the main container, while commissioning an urgent local rapid-fabrication bridge run for essential opening-day hero items and briefing Elena with exact delivery times.","Solving the root customs block while building a 72-hour local bridge plan protects the client's launch and proves crisis resilience.",10],
+["Send unbranded generic retail trays from a local department store without telling Elena.","Unauthorised retail substitutes violate brand standards and look desperate.",2],
+["Blame the freight forwarder in a heated email copied to the client.","Public finger-pointing looks unprofessional; the client cares about solutions, not internal vendor disputes.",1]
+]},
+{role:"Graphic design · Rapid local fabrication pivot",title:"7. Re-engineering files for overnight local production",context:"Your local fabrication partner can laser-cut and UV-print the emergency opening-day signage and welcome plaques overnight, but only in two standard acrylic/wood thicknesses and CMYK+White ink (no metallic foil stamping).",detail:"You have six hours to convert luxury foil-stamped print files into production-ready local CNC/UV files without compromising brand prestige.",discussion:"How does a skilled designer preserve luxury brand perception when forced to switch production methods overnight?",options:[
+["Send the foil-stamping files unchanged and let the local operator guess how to print them.","Incompatible spot-foil layers often print as solid black blocks or fail to output altogether.",0],
+["Convert foil layers into calibrated metallic-tone CMYK + raised spot-gloss varnish, adjust vector kerf tolerances for the local cutter and inspect the first physical piece on site.","Smart technical translation preserves visual elegance and guarantees physical accuracy under extreme time pressure.",10],
+["Strip out all brand graphics and deliver plain blank plaques to save time.","Blank items fail the visual brief for a flagship hotel reopening.",2],
+["Use low-resolution preview JPEGs from your email folder because the master vector files take longer to export.","Rushing low-res files ruins crisp typography on flagship signage.",1]
+]},
+{role:"Sales · Post-crisis cost settlement",title:"8. Settling the emergency bridge-run costs",context:"The local bridge run arrived four hours before the gala, and the hotel general manager praised the finish. However, the emergency local fabrication and air courier added €4,800 in extra costs.",detail:"Procurement asks for a final invoice reconciliation: part of the delay was caused by your missing timber paperwork, and part by the sudden port strike.",discussion:"How should you allocate extraordinary recovery costs fairly when both supplier error and external disruption played a role?",options:[
+["Bill the entire €4,800 surcharge to Meridian House Hotels without explanation.","Charging the client for costs triggered by your own missing paperwork will destroy hard-won goodwill.",1],
+["Absorb the local bridge costs caused by your missing paperwork, present a transparent breakdown and negotiate a fair split on documented strike-related courier surcharges.","Accountability for your own error paired with transparent commercial negotiation builds lasting respect.",10],
+["Absorb all €4,800 silently and inflate prices on the next invoice without telling procurement.","Hidden cross-subsidies undermine pricing transparency and breach procurement trust.",2],
+["Refuse to release the main port container until procurement signs off the full €4,800 bill.","Holding client stock hostage destroys any chance of recovering the relationship.",0]
+]},
+{role:"Graphic design · Version control & DAM",title:"9. Eliminating artwork version errors at scale",context:"Impressed by your gala rescue, Elena lifts probation and expands Studio North to 15 properties. With dozens of localized room cards, languages and safety icons in circulation, a designer nearly exports an unapproved draft.",detail:"The studio still relies on email attachments and inconsistent file names like 'WelcomeCard_FINAL2_new.pdf'.",discussion:"What studio workflow changes permanently eliminate wrong-version print errors?",options:[
+["Remind designers to be more careful when attaching files to emails.","Human memory is not a reliable quality-control system when SKU volume scales up.",2],
+["Implement a locked folder structure, strict version naming (Brand_Tier_SKU_Lang_vX_APPROVED), mandatory pre-press checklists and written client sign-off before press release.","Systematic file governance and two-step sign-off prevent costly reprint errors.",10],
+["Ask the printer to check whether the design looks right before printing.","Printers check technical bleed and ink limits, not whether the client approved the headline or QR code.",3],
+["Stop offering localized versions so every hotel uses one single master file.","Removing localisation sacrifices the tailored value proposition that won the expansion.",4]
+]},
+{role:"Sales · Scope & change control",title:"10. Stopping unbilled bespoke requests",context:"Hotel managers increasingly contact your sales reps directly to ask for 'quick custom tweaks'—engraved room numbers, seasonal ribbon colours and custom menu sleeves—assuming they are included.",detail:"Design hours are overrunning by 30%, eroding the profit you worked hard to rebuild.",discussion:"How do you preserve a helpful, agile reputation while protecting design and tooling margins?",options:[
+["Tell hotel managers that all custom requests are strictly forbidden.","A blanket 'no' makes Studio North appear rigid and pushes managers back toward local competitors.",3],
+["Introduce a transparent customisation menu with clear unit surcharges, minimum order quantities and a one-click digital change order before design starts.","Clear pricing and lightweight sign-off keep you responsive while ensuring every customisation is profitable.",10],
+["Keep doing the tweaks free of charge until the end of the year, then send a surprise invoice.","Surprise retrospective charges cause immediate disputes and damage trust.",1],
+["Tell designers to rush custom requests in half the normal time without telling the client.","Cutting design quality corners risks bringing back the production errors you just eliminated.",2]
+]},
+{role:"Graphic design · Value-engineering durability",title:"11. Solving high wear-and-tear in busy properties",context:"Six months into the rollout, housekeeping teams at CityLite and Sunhaven Resorts report that coated paperboard tray liners and kids' table mats scuff within weeks, creating frequent reorder costs and waste.",detail:"Elena asks if Studio North can improve durability without blowing the budget tier's strict unit-cost cap.",discussion:"How can industrial and graphic design work together to reduce total cost of ownership?",options:[
+["Suggest the hotels simply buy twice as many paperboard mats each quarter.","Increasing disposable consumption contradicts the client's cost and sustainability goals.",2],
+["Propose value-engineered alternatives: wipe-clean textured polypropylene mats or reusable frames with low-cost replaceable printed inserts, backed by durability and lifecycle cost data.","Smart material engineering lowers long-term replacement cost and waste while keeping visual quality sharp.",10],
+["Switch to expensive solid brass trays and ask procurement to double the budget.","Ignoring budget-tier cost limits shows poor commercial awareness.",3],
+["Print a warning asking guests to be more careful with the paperboard mats.","Guest-facing warnings cannot compensate for an unsuitable material specification.",1]
+]},
+{role:"Sales & Design · Completing the turnaround",title:"12. Pitching for the 38-hotel group-wide tender",context:"One year after your rocky start, Elena Ward invites Studio North to tender for the group's full 38-property supply partnership across all five hotel brands. Two low-cost competitors are bidding aggressively.",detail:"Elena notes that while Studio North had a chaotic beginning, your crisis response and operational turnaround stood out.",discussion:"How do you position a turnaround story into a winning commercial proposal against cheaper competitors?",options:[
+["Slash your prices below cost to beat the low-cost competitors at any price.","Underpricing repeats your Day 1 mistake and threatens delivery quality.",2],
+["Present a disciplined, value-led bid: transparent tiered pricing, documented QA and compliance protocols, phased production milestones and co-created concepts for all five hotel tiers.","Pairing realistic commercial discipline with proven crisis resilience and tailored design turns your turnaround into a competitive advantage.",10],
+["Spend half the presentation apologising for the early mistakes.","Acknowledge lessons learned briefly through your upgraded QA metrics, then focus forward on client value.",4],
+["Promise four-week delivery across all 38 properties to show how much faster you are now.","Never end a successful turnaround by making another unverified delivery promise.",0]
+]}
+]
+};
+function beginRoute(){show("game");renderStage();}
+function renderStage(){
+ locked=false;const list=paths[route],s=list[stage];
+ $("routeLabel").textContent="Route: "+({strategic:"Strategic partnership",basic:"Standard supplier",risky:"Recovery challenge"}[route]);
+ $("stageLabel").textContent=`Decision ${stage+1} of 12`;
+ $("score").textContent=score;
+ $("progress").style.width=((stage+1)/12*100)+"%";
+ $("progress").classList.toggle("emergency-bar",!!s.isEmergency);
+ $("progressText").textContent=`${stage+1} of 12 decisions on this route`;
+ $("emergencyBanner").classList.toggle("hidden",!s.isEmergency);
+ $("roleTag").textContent=s.role;
+ $("roleTag").classList.toggle("emergency-tag",!!s.isEmergency);
+ $("scenarioTitle").textContent=s.title;$("scenarioContext").textContent=s.context;
+ $("scenarioDetail").textContent=s.detail;
+ $("scenarioDetail").classList.toggle("emergency",!!s.isEmergency);
+ $("scenarioDiscussion").innerHTML="<strong>Discuss:</strong> "+s.discussion;
+ currentChoices=shuffle(s.options.map((o,i)=>({id:i,text:o[0],feedback:o[1],points:o[2]})));
+ $("scenarioChoices").innerHTML=currentChoices.map((o,i)=>`<button class="choice" onclick="chooseScenario(${o.id})"><span class="letter">${String.fromCharCode(65+i)}</span><span class="choice-text">${o.text}</span></button>`).join("");
+ $("scenarioFeedback").innerHTML="";$("nextScenario").classList.add("hidden");
+}
+function chooseScenario(id){
+ if(locked)return;locked=true;const s=paths[route][stage];const chosen=s.options[id];score+=chosen[2];decisionCount++;
+ const tone=chosen[2]>=9?"good":chosen[2]>=5?"warn":"bad";
+ $("scenarioChoices").querySelectorAll("button").forEach(b=>b.disabled=true);
+ $("scenarioChoices").querySelectorAll("button").forEach(b=>{if(b.textContent.includes(chosen[0]))b.classList.add("selected");});
+ $("score").textContent=score;
+ $("scenarioFeedback").innerHTML=`<div class="feedback ${tone}"><strong>${chosen[2]} / 10 points</strong><p>${chosen[1]}</p><p class="small"><strong>Commercial consequence:</strong> ${chosen[2]>=9?"This decision is likely to strengthen confidence and improve the chance of a successful outcome.":chosen[2]>=5?"This is defensible, but there are missed opportunities or risks to manage.":"This decision creates avoidable commercial, operational or reputational risk."}</p></div>`;
+ $("nextScenario").textContent=stage===11?"See final outcome":"Continue to next development";$("nextScenario").classList.remove("hidden");
+}
+function nextStep(){if(stage<11){stage++;renderStage();window.scrollTo({top:0,behavior:"smooth"});}else finish();}
+function finish(){
+ show("ending");$("finalScore").textContent=score;$("finalPath").textContent=({strategic:"Strategic",basic:"Standard",risky:"Recovery"}[route]);$("finalDecisions").textContent=decisionCount+"/12";
+ let title,body;
+ // Score includes initial response: maximum 130 (10 + 12*10). Outcome thresholds account for route difficulty.
+ if(score>=108){title="Excellent work – a profitable long-term partnership";body="Meridian House Hotels is impressed by your commercial understanding, composure during the midpoint emergency and attention to detail. Studio North is invited to become a preferred group supplier across all 38 properties, with strong potential for repeat business and profitable growth.";}
+ else if(score>=84){title="Very good – selected as a regular supplier";body="The client is satisfied with how you managed the account and navigated operational pressures. There are a few areas to refine, but Studio North is added to the group's regular supplier list with a steady flow of opportunities.";}
+ else if(score>=58){title="Acceptable – occasional work only";body="The project is completed, but uneven communication or cost and specification compromises mean Meridian House Hotels is not yet ready to award preferred group status. You have secured some business, though the relationship remains transactional.";}
+ else{title="Poor – a commercial dispute";body="Unclear commitments, weak control of specifications or missteps during the midpoint emergency have led to serious friction. The parties disagree over quality, delivery, costs or liability, leaving Studio North with financial and reputational damage.";}
+ $("endingTitle").textContent=title;$("endingText").textContent=body;
+}
+</script>
+</body>
+</html>
