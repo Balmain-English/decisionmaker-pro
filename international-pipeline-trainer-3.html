@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Trainer: B2 English Game</title>
+    <style>
+        :root {
+            --bg-warehouse: #0b1220;
+            --card-bg: #ffffff;
+            --accent: #0369a1;
+            --accent-hover: #035388;
+            --warning-amber: #d97706;
+            --success-green: #16a34a;
+            --info-blue: #0ea5a4;
+            --text-dark: #0f172a;
+            --border-color: #cbd5e1;
+            --error-red: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-warehouse);
+            background-image: radial-gradient(#122030 1.5px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 780px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border: 3px solid var(--accent);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h1 { color: var(--accent); font-size: 1.5rem; }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--text-dark);
+        }
+
+        .scenario-box { margin-bottom: 20px; }
+        .scenario-text { font-size: 1.1rem; line-height: 1.6; margin-bottom: 15px; }
+
+        .feedback-banner {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            display: none;
+            border-left: 5px solid;
+        }
+        .feedback-banner.success { background-color: #f0fdf4; color: var(--success-green); border-color: var(--success-green); }
+        .feedback-banner.info-blue { background-color: #f0f9ff; color: var(--info-blue); border-color: var(--info-blue); }
+        .feedback-banner.warning { background-color: #fffbeb; color: var(--warning-amber); border-color: var(--warning-amber); }
+        .feedback-banner.error { background-color: #fef2f2; color: var(--error-red); border-color: var(--error-red); }
+
+        .vocab-box {
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .discussion-box {
+            background: #fefce8;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-style: italic;
+            color: #854d0e;
+            border-left: 4px solid #ca8a04;
+            font-size: 0.95rem;
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+        .btn-option {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+        .btn-option:hover { border-color: var(--accent); background-color: #f8fafc; transform: translateY(-2px); }
+        .btn-option:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-action {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn-action:hover { background-color: var(--accent-hover); transform: scale(1.02); }
+
+        .hidden { display: none !important; }
+        .final-score { font-size: 2rem; color: var(--accent); font-weight: bold; margin: 15px 0; }
+        .badge { display: inline-block; padding: 4px 10px; background: var(--accent); color: white; border-radius: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+
+        .landing-card { text-align: center; padding: 10px 0; }
+        .landing-card h2 { color: var(--accent); font-size: 1.8rem; margin-bottom: 15px; }
+        .landing-card p { font-size: 1.05rem; line-height: 1.6; margin-bottom: 15px; text-align: left; }
+
+        .emergency-title {
+            color: var(--error-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 500px) { .game-container { padding: 18px; } h1 { font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <header id="game-header" class="hidden">
+        <h1>Global Energy Academy (Equipment Reliability)</h1>
+        <div class="status-bar">
+            <span>Progress: <span id="step-display">1/12</span></span>
+            <span>Score: <span id="score-display">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-body">
+        <!-- LANDING PAGE -->
+        <div id="landing-screen" class="landing-card">
+            <h2>Welcome to the Global Energy Academy!</h2>
+            <p>You are an international training engineer specialising in rotating and static equipment and its maintenance for the oil, gas, chemical and petrochemical industries. You train young engineers from around the world, including Saudi Arabia and South Korea, and you regularly travel to client sites abroad. Your goal is to transfer sound engineering knowledge, particularly on <strong>pressure recovery</strong> and <strong>flow-induced vibration</strong>, while keeping every trainee and every plant safe.</p>
+            <p><strong>Game Rules:</strong></p>
+            <ul style="text-align: left; margin: 0 0 15px 25px; line-height: 1.6;">
+                <li>12 Standard Scenarios (+3 Excellent, +2 Good, +1 Average, -1 Poor with try again).</li>
+                <li>2 Critical Emergency Hazards (+2 Points each). Choosing the wrong option triggers a buzzer and leads to an immediate <strong>Game Over</strong>.</li>
+                <li>Maximum Possible Score: <strong>40 Points</strong>.</li>
+            </ul>
+            <p style="text-align: center; font-weight: bold; color: var(--accent);">Pack your laptop and your vibration analyser, check your flight details, and start your mission!</p>
+            <button class="btn-action" onclick="startGame()">Start Mission</button>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div id="gameplay-screen" class="hidden">
+            <span class="badge" id="location-badge">Location: Training Centre</span>
+            <div class="scenario-box">
+                <div class="scenario-text" id="scenario-text">Loading situation...</div>
+            </div>
+
+            <div class="vocab-box" id="vocab-box"></div>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div id="feedback" class="feedback-banner"></div>
+            <div id="discussion" class="discussion-box" style="display:none"></div>
+
+            <button id="next-btn" class="btn-action hidden" onclick="nextStep()">Continue Mission</button>
+            <button id="retry-btn" class="btn-action hidden" onclick="retryStep()">Try Again</button>
+        </div>
+
+        <!-- FINAL RESULTS SCREEN -->
+        <div id="final-screen" class="landing-card hidden">
+            <h2 id="final-header">Mission Completed!</h2>
+            <div class="final-score" id="final-score-display">0 / 40 Points</div>
+            <div id="debrief-text" style="text-align: left; line-height: 1.6; margin-bottom: 20px;"></div>
+            <button class="btn-action" onclick="resetToLanding()">Play Again</button>
+        </div>
+    </main>
+</div>
+
+<script>
+const GAME_DATA = [
+  // --- SCENARIO 1 ---
+  {
+    type: "standard",
+    location: "Training Centre, Dhahran (Sunday 08:30 AM)",
+    text: "You open a new module for fourteen young engineers from Saudi Arabia, South Korea and Nigeria. Today's topic is pressure recovery in control valves. How do you introduce it?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Vena contracta</em> = the narrowest part of the flow just downstream of a restriction, where velocity is highest and static pressure is lowest.<br>• <em>Pressure recovery</em> = the partial rise in static pressure downstream of the vena contracta as the flow slows down again.",
+    options: [
+      { pts: 3, t: "Sketch the pressure profile through a valve, mark the vena contracta, and show how much pressure is recovered downstream.", fb: "Excellent! A visual profile builds a clear mental model and works across different levels of English.", disc: "Why does a simple diagram help when trainees have different levels of technical English?" },
+      { pts: 2, t: "Start with the formula for the pressure recovery factor, then show a diagram if time allows.", fb: "Acceptable, but presenting equations before the physical picture can lose less experienced trainees.", disc: "In what order would you present theory, formulas and examples to a mixed-level group?" },
+      { pts: 1, t: "Give them a 40-page standard to read overnight and discuss it tomorrow.", fb: "Too passive. Without guidance, trainees may misunderstand key concepts and lose motivation.", disc: "How can you guide trainees through a long technical document more effectively?" },
+      { pts: -1, t: "Tell the group that pressure recovery is too advanced for junior engineers and skip it.", fb: "Poor choice! The concept is essential for valve selection, and underestimating trainees limits their development.", disc: "How do you make a complex topic accessible without oversimplifying it?" }
+    ]
+  },
+
+  // --- SCENARIO 2 ---
+  {
+    type: "standard",
+    location: "Training Centre, Dhahran (Sunday 11:00 AM)",
+    text: "A trainee asks: 'Why does a ball valve start to cavitate at a lower pressure drop than a globe valve?' How do you answer?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Cavitation</em> = the formation and violent collapse of vapour bubbles when local pressure falls below the vapour pressure and then recovers.<br>• <em>Liquid pressure recovery factor (FL)</em> = a number describing how much pressure a valve recovers; a lower FL means higher pressure recovery.",
+    options: [
+      { pts: 3, t: "Explain that a high-recovery valve lets the pressure at the vena contracta fall much lower than the downstream pressure, so it reaches vapour pressure sooner and the bubbles collapse as pressure recovers.", fb: "Excellent! You linked recovery, vapour pressure and bubble collapse in one clear explanation.", disc: "How would you check that the trainee has really understood this explanation?" },
+      { pts: 2, t: "Say that high-recovery valves are more prone to cavitation and ask the trainee to compare FL values in the catalogue.", fb: "Good, practical advice, but the trainee still lacks the physical reason behind the numbers.", disc: "When is it better to give an explanation and when is it better to let trainees discover it?" },
+      { pts: 1, t: "Tell the trainee to look it up in the manufacturer's catalogue because the reason is not important.", fb: "Unhelpful. Understanding the mechanism helps engineers select and troubleshoot valves independently.", disc: "Why should engineers understand the 'why' and not only the data sheet?" },
+      { pts: -1, t: "Answer that cavitation is caused only by air entering the pipeline through the valve stem.", fb: "Incorrect! Cavitation involves vapour bubbles, not air. Teaching wrong theory spreads errors across plants.", disc: "What should a trainer do when they realise they have given a wrong explanation?" }
+    ]
+  },
+
+  // --- SCENARIO 3 ---
+  {
+    type: "standard",
+    location: "Classroom B (Monday 10:00 AM)",
+    text: "Your Korean trainees understand the engineering but struggle with fast spoken English and terms such as 'choked flow' and 'flashing'. How do you adapt your teaching?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Choked flow</em> = the maximum flow rate through a restriction; lowering the downstream pressure further does not increase flow.<br>• <em>Flashing</em> = liquid turning into vapour and staying vapour because the downstream pressure remains below the vapour pressure.",
+    options: [
+      { pts: 3, t: "Build a visual glossary with sketches, use shorter sentences, check understanding with concept-checking questions, and add pair work.", fb: "Excellent! Combining visuals, clear language and interaction supports both comprehension and confidence.", disc: "What is a good concept-checking question for the term 'choked flow'?" },
+      { pts: 2, t: "Speak more slowly and repeat key terms several times during the lesson.", fb: "Helpful, but repetition alone does not confirm that trainees have actually understood.", disc: "How can you check understanding without embarrassing the trainees?" },
+      { pts: 1, t: "Let the strongest English speakers answer every question and move on quickly.", fb: "Risky. A few confident voices can hide serious misunderstandings in the rest of the group.", disc: "How do you make sure quieter trainees take part in discussion?" },
+      { pts: -1, t: "Replace technical terms with informal slang so that everyone feels relaxed.", fb: "Poor choice! Trainees need precise technical vocabulary for reports, standards and site communication.", disc: "Why is precise terminology essential in engineering communication?" }
+    ]
+  },
+
+  // --- SCENARIO 4 ---
+  {
+    type: "standard",
+    location: "Classroom B (Monday 02:00 PM)",
+    text: "During a case study, a pump recirculation line downstream of an orifice shakes violently. A trainee suggests simply adding more pipe clamps. How do you guide the discussion?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Natural frequency</em> = the frequency at which a structure vibrates freely after being disturbed.<br>• <em>Resonance</em> = a large increase in vibration amplitude when the excitation frequency matches the natural frequency.",
+    options: [
+      { pts: 3, t: "Ask the group to measure the vibration frequency, compare it with the natural frequency of the pipe span, and check for resonance before changing the supports.", fb: "Outstanding! Diagnosing the cause first prevents expensive and ineffective modifications.", disc: "Why can adding supports without analysis sometimes make vibration worse?" },
+      { pts: 2, t: "Agree that clamps may help, but ask the trainees to check span lengths and support stiffness first.", fb: "Good guidance. You steer them towards analysis, although the excitation source is still not identified.", disc: "How do you identify the source of excitation in a piping system?" },
+      { pts: 1, t: "Say that some vibration near an orifice is normal and move on to the next case.", fb: "Dismissive. Normal-looking vibration can still cause fatigue failure over time.", disc: "How do you tell acceptable vibration from harmful vibration?" },
+      { pts: -1, t: "Approve the idea and tell them to tighten the clamps as hard as possible without any measurement.", fb: "Poor choice! Rigid restraints without analysis can concentrate stress on welds and cause cracks.", disc: "What risks are created by over-restraining a pipeline?" }
+    ]
+  },
+
+  // --- EMERGENCY 1 ---
+  {
+    type: "emergency",
+    location: "Gas Processing Plant, Site Visit — CRITICAL LEAK",
+    text: "CRITICAL RISK: During a site walkdown with your trainees, a small-bore connection downstream of a pressure-reducing valve begins to shake violently with a piercing, high-pitched noise. A crack opens at the weld and gas starts to leak!",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Acoustic-induced vibration (AIV)</em> = high-frequency pipe vibration caused by intense noise from high-pressure-drop gas flow.<br>• <em>Isolation</em> = shutting off and separating equipment from its energy or product source.",
+    options: [
+      { pts: 2, isGood: true, t: "RAISE THE ALARM: Move the group upwind and away from the leak, report to the control room immediately, and request isolation according to the site emergency procedure.", fb: "Critical success! The leak was isolated safely, nobody was hurt, and the failure became a powerful lesson on AIV.", disc: "What is the correct emergency reporting sequence on the sites you visit?" },
+      { pts: 0, isGood: false, t: "STAY AND INSPECT: Take the group closer to photograph the cracked weld so that everyone can learn from a real failure.", fb: "CRITICAL FAILURE: A flammable gas cloud formed around the group and the site was evacuated in panic. Several trainees were injured. GAME OVER.", disc: "" }
+    ]
+  },
+
+  // --- SCENARIO 5 ---
+  {
+    type: "standard",
+    location: "Refinery Gate, Ulsan, South Korea (Wednesday 07:45 AM)",
+    text: "You arrive at a client refinery for a three-day vibration workshop. The client asks you to begin straight away, but your site safety induction is not yet complete. What do you do?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Site induction</em> = a mandatory safety briefing for people entering a facility.<br>• <em>Toolbox talk</em> = a short safety meeting before a job starts.",
+    options: [
+      { pts: 3, t: "Politely insist on completing the induction, attend the toolbox talk, and then start the workshop slightly later.", fb: "Excellent! Respecting site rules protects everyone and builds trust with the client.", disc: "How do you explain a safety requirement to a client who is in a hurry?" },
+      { pts: 2, t: "Start with the classroom session and ask for the induction during the first break.", fb: "Acceptable if you stay in the classroom area, but safety requirements should come first.", disc: "Which areas of a plant can visitors enter before induction, if any?" },
+      { pts: 1, t: "Walk around with a trainee who tells you the hazards so you can save time.", fb: "Risky. An informal briefing does not replace the official site rules and emergency information.", disc: "Why is informal safety information not enough?" },
+      { pts: -1, t: "Skip the induction because you have attended similar sites in other countries many times.", fb: "Poor choice! Every site has its own hazards, alarms and emergency routes.", disc: "What can differ between sites even in the same industry?" }
+    ]
+  },
+
+  // --- SCENARIO 6 ---
+  {
+    type: "standard",
+    location: "Classroom (Wednesday 10:30 AM)",
+    text: "A trainee asks why a venturi flowmeter causes a much lower permanent pressure loss than an orifice plate. How do you explain it?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Permanent pressure loss</em> = the part of the pressure drop that is not recovered downstream of a flow element.<br>• <em>Diffuser</em> = a gradually widening section that slows the flow and converts velocity back into pressure.",
+    options: [
+      { pts: 3, t: "Explain that the gradual diffuser cone converts velocity back into pressure efficiently, while a sharp-edged orifice creates turbulent eddies that dissipate the energy.", fb: "Excellent! You connected geometry, turbulence and recovery clearly.", disc: "Which type of flow element would you recommend where pumping cost is a priority?" },
+      { pts: 2, t: "Confirm that venturis lose less pressure but only mention that the shape is smoother.", fb: "Correct conclusion, but the mechanism behind pressure recovery is missing.", disc: "How could you extend this answer to include the role of velocity?" },
+      { pts: 1, t: "Say that both devices lose similar pressure and the difference is mainly the price.", fb: "Incorrect. The difference in permanent pressure loss is significant and affects operating cost.", disc: "How can you correct a statement you made too quickly?" },
+      { pts: -1, t: "State that no pressure recovery happens in any flow meter, so all losses are the same.", fb: "Poor choice! This is wrong and would lead trainees to poor meter selection.", disc: "How do you verify technical facts before teaching them?" }
+    ]
+  },
+
+  // --- SCENARIO 7 ---
+  {
+    type: "standard",
+    location: "Plant Compressor Area (Wednesday 02:30 PM)",
+    text: "Your accelerometer shows a strong peak at 38 Hz on a pipe span. The trainees' calculation gives a natural frequency of 40 Hz for that span. What do you conclude?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Frequency spectrum</em> = a graph showing vibration amplitude at each frequency.<br>• <em>Damping</em> = the ability of a system to dissipate vibration energy.",
+    options: [
+      { pts: 3, t: "Identify likely resonance, propose changing support stiffness or span length to shift the natural frequency, and re-test to confirm the result.", fb: "Excellent! You diagnosed, corrected and verified in a complete engineering cycle.", disc: "How much separation between frequencies is usually considered safe?" },
+      { pts: 2, t: "Suggest reducing the flow rate temporarily and continue monitoring the vibration.", fb: "A reasonable short-term action, but it does not solve the resonance problem permanently.", disc: "What are the operational costs of reducing flow as a vibration fix?" },
+      { pts: 1, t: "Record the data in the report without drawing any conclusion about the cause.", fb: "Passive. Data without interpretation does not help the client reduce the risk.", disc: "What should a good vibration report contain beyond measurements?" },
+      { pts: -1, t: "Dismiss the 38 Hz peak as sensor noise without checking the sensor or repeating the test.", fb: "Poor choice! Ignoring a peak so close to the natural frequency risks fatigue failure.", disc: "How do you check whether a measurement is reliable?" }
+    ]
+  },
+
+  // --- SCENARIO 8 ---
+  {
+    type: "standard",
+    location: "Control Room Office (Thursday 09:30 AM)",
+    text: "A site engineer says: 'Overall vibration is below the acceptance limit, so the small-bore connections are fine.' How do you respond?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Fatigue</em> = progressive cracking caused by repeated cyclic stress, even when the stress is below the yield strength.<br>• <em>Likelihood of failure (LOF)</em> = a screening score used to rank the risk of flow-induced vibration failure.",
+    options: [
+      { pts: 3, t: "Explain that overall velocity can hide high-frequency stress at small-bore connections, and recommend an LOF screening followed by detailed assessment where needed.", fb: "Excellent! You challenged the assumption respectfully and gave a clear technical path forward.", disc: "How do you disagree with a client politely but firmly?" },
+      { pts: 2, t: "Suggest installing temporary strain gauges on the most vulnerable connections to collect more data.", fb: "Good, data-driven idea, although a screening method would help prioritise first.", disc: "Which locations would you choose for strain gauges and why?" },
+      { pts: 1, t: "Accept the statement but ask the engineer to re-measure next year.", fb: "Risky. Fatigue cracks can appear in months, so waiting a year may be too late.", disc: "How often should vibration be reviewed on critical lines?" },
+      { pts: -1, t: "Agree completely, because an acceptance limit means that the piping is safe.", fb: "Poor choice! Limits on overall levels do not guarantee protection against fatigue.", disc: "Why do small-bore connections often fail first?" }
+    ]
+  },
+
+  // --- SCENARIO 9 ---
+  {
+    type: "standard",
+    location: "Abu Dhabi Airport (Friday 06:30 AM)",
+    text: "Your luggage, including the vibration measurement kit, is lost on a flight to Abu Dhabi. A workshop for twenty engineers starts at 09:00. What do you do?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Contingency</em> = a prepared alternative plan for unexpected problems.<br>• <em>Calibration</em> = checking an instrument's accuracy against a known standard.",
+    options: [
+      { pts: 3, t: "Inform the host immediately, borrow calibrated instruments locally, and adapt the agenda using recorded data sets and simulations for the first session.", fb: "Excellent! Clear communication and a flexible plan kept the workshop on track.", disc: "What backup materials do you always carry in your hand luggage?" },
+      { pts: 2, t: "Run the workshop with slides only and apologise for the missing practical demonstration.", fb: "Acceptable, but trainees lose hands-on learning, which is the heart of this topic.", disc: "How can you recreate a practical experience without equipment?" },
+      { pts: 1, t: "Wait at the airport for two days until the airline delivers the luggage.", fb: "Unprofessional. The client and trainees are waiting and no alternative has been offered.", disc: "How should you communicate a delay to a client?" },
+      { pts: -1, t: "Cancel the first day without informing the client and try to find the luggage.", fb: "Poor choice! Failing to inform the client damages trust and wastes twenty engineers' time.", disc: "What is the minimum information a client needs when plans change?" }
+    ]
+  },
+
+  // --- SCENARIO 10 ---
+  {
+    type: "standard",
+    location: "Process Unit (Friday 01:30 PM)",
+    text: "A thermowell in a high-velocity line has cracked at its base. A trainee asks whether vortex shedding could be the cause. What is your approach?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Vortex shedding</em> = the alternating release of eddies behind a bluff body in a flow, which creates a periodic force.<br>• <em>Wake frequency calculation</em> = an analysis comparing the shedding frequency with the thermowell's natural frequency.",
+    options: [
+      { pts: 3, t: "Perform a wake frequency calculation with the trainees, compare shedding and natural frequencies, and redesign the thermowell if needed (shorter, thicker or tapered).", fb: "Excellent! A systematic calculation turns a failure into a learning opportunity.", disc: "Which design changes raise the natural frequency of a thermowell?" },
+      { pts: 2, t: "Ask the instrument vendor for a wake frequency calculation and review the results with the group.", fb: "Good, but it is better if trainees can perform and understand the calculation themselves.", disc: "How can you verify a calculation made by a vendor?" },
+      { pts: 1, t: "Install an identical thermowell and inspect it monthly for cracks.", fb: "Risky. Repeating the same design may lead to the same failure.", disc: "Why is repeating a design that failed dangerous?" },
+      { pts: -1, t: "Tell the trainees that thermowells are too small to vibrate and look for another cause.", fb: "Poor choice! Thermowell failure from vortex shedding is well documented.", disc: "How do you stay open-minded when investigating a failure?" }
+    ]
+  },
+
+  // --- EMERGENCY 2 ---
+  {
+    type: "emergency",
+    location: "Training Test Rig — CRITICAL PRESSURISED LEAK",
+    text: "CRITICAL DANGER: During a live cavitation demonstration on the 40-bar water test rig, the control valve begins to vibrate violently and a flange joint starts to spray a jet of hot water!",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Emergency stop (E-stop)</em> = a control that immediately shuts down equipment.<br>• <em>Depressurise</em> = to safely release pressure from a system.",
+    options: [
+      { pts: 2, isGood: true, t: "EMERGENCY STOP: Press the E-stop, move everyone away from the water jet, and let the authorised technician isolate and depressurise the rig.", fb: "Proper emergency management! The rig was made safe and nobody was injured.", disc: "Where is the emergency stop on the equipment you use for demonstrations?" },
+      { pts: 0, isGood: false, t: "OPEN THE VALVE FURTHER: Reduce the cavitation noise by opening the control valve more while standing next to the leaking flange.", fb: "CRITICAL FAILURE: The pressurised jet worsened and caused severe scalding injuries. GAME OVER.", disc: "" }
+    ]
+  },
+
+  // --- SCENARIO 11 ---
+  {
+    type: "standard",
+    location: "Classroom (Monday 09:00 AM)",
+    text: "A senior Saudi trainee presents a calculation in which the pressure recovery factor is misapplied to a choked flow condition. The whole group is watching. How do you give feedback?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Constructive feedback</em> = comments that identify problems and suggest improvements respectfully.<br>• <em>Assumption</em> = something accepted as true without proof.",
+    options: [
+      { pts: 3, t: "Thank the trainee, ask them to walk the group through the assumptions, and guide them to find where FL was misapplied under choked conditions.", fb: "Excellent! The trainee keeps their dignity and learns the error through guided discovery.", disc: "How do cultural differences influence the way you give feedback?" },
+      { pts: 2, t: "Correct the calculation yourself on the board, explaining the mistake clearly and politely.", fb: "Clear and respectful, though the trainee misses the chance to find the error independently.", disc: "When is direct correction more appropriate than guided questions?" },
+      { pts: 1, t: "Say nothing in front of the group to avoid embarrassment, and hope it will be fixed later.", fb: "Risky. The group may remember the incorrect method as correct.", disc: "How can you correct a mistake discreetly but still make sure the group learns?" },
+      { pts: -1, t: "Point out loudly that the calculation is completely wrong and ask a more experienced trainee to redo it.", fb: "Poor choice! Public criticism damages trust and discourages participation.", disc: "What are the consequences of publicly criticising a trainee?" }
+    ]
+  },
+
+  // --- SCENARIO 12 ---
+  {
+    type: "standard",
+    location: "Client Meeting Room (Monday 04:30 PM)",
+    text: "At the end of the course, the client asks how your training will improve vibration reliability on site in the long term. What do you propose?",
+    vocab: "<strong>Vocabulary:</strong><br>• <em>Knowledge transfer</em> = sharing expertise so that others can apply it independently.<br>• <em>Condition monitoring</em> = regularly measuring equipment condition to detect problems early.",
+    options: [
+      { pts: 3, t: "Agree an action plan with the client: a monitoring routine, small-bore screening, refresher sessions and a named contact for technical questions.", fb: "Masterful! A structured follow-up turns a course into lasting improvement.", disc: "How do you measure whether a training course has improved site reliability?" },
+      { pts: 2, t: "Send the slides, the calculation sheets and certificates to all trainees after the course.", fb: "Useful, but without a follow-up plan, the knowledge may fade quickly.", disc: "What is the difference between providing material and ensuring knowledge transfer?" },
+      { pts: 1, t: "Say goodbye and tell the trainees they can email you if they have questions.", fb: "Weak approach. Informal contact rarely produces systematic improvement.", disc: "Why do informal offers of support rarely work?" },
+      { pts: -1, t: "Declare that the training is complete and skip the final evaluation to save time.", fb: "Poor choice! Without evaluation, you cannot show results or improve future courses.", disc: "Why is training evaluation important for both trainer and client?" }
+    ]
+  }
+];
+
+let currentIndex = 0;
+let totalScore = 0;
+
+const landingScreenEl = document.getElementById('landing-screen');
+const gameplayScreenEl = document.getElementById('gameplay-screen');
+const finalScreenEl = document.getElementById('final-screen');
+const gameHeaderEl = document.getElementById('game-header');
+
+const stepDisplayEl = document.getElementById('step-display');
+const scoreDisplayEl = document.getElementById('score-display');
+const locationBadgeEl = document.getElementById('location-badge');
+const scenarioTextEl = document.getElementById('scenario-text');
+const vocabBoxEl = document.getElementById('vocab-box');
+const optionsContainerEl = document.getElementById('options-container');
+const feedbackEl = document.getElementById('feedback');
+const discussionEl = document.getElementById('discussion');
+const nextBtnEl = document.getElementById('next-btn');
+const retryBtnEl = document.getElementById('retry-btn');
+
+function playBuzzer() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(130, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(70, ctx.currentTime + 0.6);
+
+        gain.gain.setValueAtTime(0.4, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+    } catch (e) {
+        console.log("Audio play prevented or not supported:", e);
+    }
+}
+
+function shuffleArray(array) {
+    let arr = JSON.parse(JSON.stringify(array));
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function startGame() {
+    landingScreenEl.classList.add('hidden');
+    finalScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    gameplayScreenEl.classList.remove('hidden');
+
+    currentIndex = 0;
+    totalScore = 0;
+    renderStep();
+}
+
+function resetToLanding() {
+    gameplayScreenEl.classList.add('hidden');
+    finalScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.add('hidden');
+    landingScreenEl.classList.remove('hidden');
+}
+
+function renderStep() {
+    const data = GAME_DATA[currentIndex];
+
+    if (data.type === 'standard') {
+        let standardCount = 0;
+        for (let i = 0; i <= currentIndex; i++) {
+            if (GAME_DATA[i].type === 'standard') {
+                standardCount++;
+            }
+        }
+        stepDisplayEl.textContent = `${standardCount}/12`;
+    } else {
+        stepDisplayEl.textContent = `CRITICAL HAZARD`;
+    }
+
+    scoreDisplayEl.textContent = totalScore;
+    locationBadgeEl.textContent = data.location;
+    scenarioTextEl.innerHTML = data.text;
+    vocabBoxEl.innerHTML = data.vocab;
+
+    optionsContainerEl.innerHTML = '';
+    feedbackEl.style.display = 'none';
+    discussionEl.style.display = 'none';
+    nextBtnEl.classList.add('hidden');
+    retryBtnEl.classList.add('hidden');
+
+    const randomizedOptions = shuffleArray(data.options);
+
+    randomizedOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option';
+        if (data.type === 'emergency') {
+            btn.style.borderColor = 'var(--error-red)';
+        }
+        btn.innerHTML = opt.t;
+        btn.onclick = () => {
+            if (data.type === 'standard') {
+                handleStandardChoice(opt);
+            } else {
+                handleEmergencyChoice(opt);
+            }
+        };
+        optionsContainerEl.appendChild(btn);
+    });
+}
+
+function handleStandardChoice(opt) {
+    document.querySelectorAll('.btn-option').forEach(btn => btn.disabled = true);
+
+    totalScore += opt.pts;
+    scoreDisplayEl.textContent = totalScore;
+
+    feedbackEl.style.display = 'block';
+
+    if (opt.pts === 3) {
+        feedbackEl.className = 'feedback-banner success';
+        feedbackEl.innerHTML = `<strong>EXCELLENT CHOICE (+3 Points)</strong><br>${opt.fb}`;
+    } else if (opt.pts === 2) {
+        feedbackEl.className = 'feedback-banner info-blue';
+        feedbackEl.innerHTML = `<strong>GOOD CHOICE (+2 Points)</strong><br>${opt.fb}`;
+    } else if (opt.pts === 1) {
+        feedbackEl.className = 'feedback-banner warning';
+        feedbackEl.innerHTML = `<strong>AVERAGE CHOICE (+1 Point)</strong><br>${opt.fb}`;
+    } else {
+        feedbackEl.className = 'feedback-banner error';
+        feedbackEl.innerHTML = `<strong>POOR CHOICE (-1 Point)</strong><br>${opt.fb}`;
+    }
+
+    discussionEl.style.display = 'block';
+    discussionEl.innerHTML = `<strong>Discussion Question:</strong> ${opt.disc}`;
+
+    if (opt.pts === -1) {
+        retryBtnEl.classList.remove('hidden');
+    } else {
+        nextBtnEl.classList.remove('hidden');
+    }
+}
+
+function handleEmergencyChoice(opt) {
+    document.querySelectorAll('.btn-option').forEach(btn => btn.disabled = true);
+
+    if (opt.isGood) {
+        totalScore += opt.pts;
+        scoreDisplayEl.textContent = totalScore;
+
+        feedbackEl.style.display = 'block';
+        feedbackEl.className = 'feedback-banner success';
+        feedbackEl.innerHTML = `<strong>CRITICAL SUCCESS (+2 Points)</strong><br>${opt.fb}`;
+
+        discussionEl.style.display = 'block';
+        discussionEl.innerHTML = `<strong>Discussion Question:</strong> ${opt.disc}`;
+
+        nextBtnEl.classList.remove('hidden');
+    } else {
+        playBuzzer();
+        showGameOver(opt.fb);
+    }
+}
+
+function retryStep() {
+    renderStep();
+}
+
+function nextStep() {
+    currentIndex++;
+    if (currentIndex >= GAME_DATA.length) {
+        showFinalResults();
+    } else {
+        renderStep();
+    }
+}
+
+function showGameOver(reason) {
+    gameplayScreenEl.classList.add('hidden');
+    finalScreenEl.classList.remove('hidden');
+
+    document.getElementById('final-header').innerHTML = "<span class='emergency-title'>CRITICAL SAFETY FAILURE</span>";
+    document.getElementById('final-score-display').textContent = `FINAL SCORE: ${totalScore} Points`;
+    document.getElementById('debrief-text').innerHTML = `
+        <p style="color: var(--error-red); font-weight: bold; margin-bottom: 12px;">${reason}</p>
+        <p>A wrong decision in a critical situation put people and equipment at risk. Review emergency response procedures and the warning signs of flow-induced vibration, then try the mission again!</p>
+    `;
+}
+
+function showFinalResults() {
+    gameplayScreenEl.classList.add('hidden');
+    finalScreenEl.classList.remove('hidden');
+
+    document.getElementById('final-header').textContent = "Mission Completed!";
+    document.getElementById('final-score-display').textContent = `Final Score: ${totalScore} / 40 Points`;
+
+    let bandTitle = "";
+    let bandDescription = "";
+
+    if (totalScore >= 35) {
+        bandTitle = "Band 1: Expert International Trainer (35–40 pts)";
+        bandDescription = "Outstanding work! You explained pressure recovery and flow-induced vibration with clarity, adapted to every culture in the room, handled emergencies safely, and left clients with a lasting reliability plan. Global headquarters recommends you as lead trainer for the next international programme!";
+    } else if (totalScore >= 25) {
+        bandTitle = "Band 2: Senior Training Engineer (25–34 pts)";
+        bandDescription = "Very good job! Your technical explanations were sound and your trainees learned effectively. A few missed opportunities in diagnosis, communication or follow-up remain, but safety and course quality stayed high.";
+    } else if (totalScore >= 15) {
+        bandTitle = "Band 3: Junior Training Engineer (15–24 pts)";
+        bandDescription = "You completed the mission, but some explanations were incomplete and some site decisions were risky. Review the mechanisms of pressure recovery, cavitation and resonance, and try again!";
+    } else {
+        bandTitle = "Band 4: Training Bottleneck (Under 15 pts)";
+        bandDescription = "A challenging mission! Weak technical explanations, poor feedback and unsafe choices reduced the value of the training. Revise the key vocabulary, prioritise safety, and try again!";
+    }
+
+    document.getElementById('debrief-text').innerHTML = `
+        <p style="font-size: 1.1rem; font-weight: bold; color: var(--accent); margin-bottom: 10px;">${bandTitle}</p>
+        <p>${bandDescription}</p>
+    `;
+}
+</script>
+</body>
+</html>
