@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Specialist: B1 English Work Week Challenge (Medical Textiles)</title>
+    <style>
+        :root {
+            --bg-med: #0f292e;
+            --card-bg: #ffffff;
+            --med-teal: #0d9488;
+            --med-teal-hover: #0f766e;
+            --warning-amber: #d97706;
+            --success-green: #16a34a;
+            --info-blue: #2563eb;
+            --text-dark: #0f172a;
+            --border-color: #cbd5e1;
+            --error-red: #dc2626;
+            --discuss-purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-med);
+            background-image: radial-gradient(#1e4e57 1.5px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 840px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border: 3px solid var(--med-teal);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h1 {
+            color: var(--med-teal);
+            font-size: 1.55rem;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--text-dark);
+        }
+
+        .scenario-box {
+            margin-bottom: 20px;
+        }
+
+        .scenario-text {
+            font-size: 1.08rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .speaking-prompt {
+            background-color: #f3e8ff;
+            border: 2px dashed var(--discuss-purple);
+            color: #581c87;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+
+        .feedback-panel {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.55;
+            display: none;
+            border-left: 6px solid;
+        }
+
+        .feedback-panel.success {
+            background-color: #f0fdf4;
+            color: #14532d;
+            border-color: var(--success-green);
+        }
+
+        .feedback-panel.info-blue {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            border-color: var(--info-blue);
+        }
+
+        .feedback-panel.warning {
+            background-color: #fffbeb;
+            color: #78350f;
+            border-color: var(--warning-amber);
+        }
+
+        .feedback-panel.error {
+            background-color: #fef2f2;
+            color: #7f1d1d;
+            border-color: var(--error-red);
+        }
+
+        .discussion-box {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.45;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            border-color: var(--med-teal);
+            background-color: #f0fdfa;
+            transform: translateY(-2px);
+        }
+
+        .btn-option:disabled {
+            cursor: not-allowed;
+        }
+
+        .btn-action {
+            background-color: var(--med-teal);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-size: 1.08rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            display: inline-block;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--med-teal-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-next {
+            background-color: #1e293b;
+            margin-top: 15px;
+        }
+
+        .btn-next:hover {
+            background-color: #0f172a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-score {
+            font-size: 2.2rem;
+            color: var(--med-teal);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--med-teal);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .badge.emergency {
+            background: var(--error-red);
+        }
+
+        .landing-card {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .landing-card h2 {
+            color: var(--med-teal);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .landing-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        @media (max-width: 500px) {
+            .game-container {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <header id="game-header" class="hidden">
+        <h1>CRM Specialist: Medical Textiles Week</h1>
+        <div class="status-bar">
+            <span>Decision: <span id="decision-count">1</span> / 12</span>
+            <span>Score: <span id="score-display">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-body">
+        <!-- LANDING PAGE -->
+        <div id="landing-screen" class="landing-card">
+            <h2>Welcome to MedTex Apparel!</h2>
+            <p>You work as a <strong>CRM Specialist</strong> at <strong>MedTex Apparel</strong>, an international company that designs and manufactures technical clothing certified as <strong>Class I and Class II medical devices</strong>—such as graduated compression stockings, post-surgery support garments, and orthopaedic bandages.</p>
+            
+            <p>Over this <strong>12-decision work week</strong> (including <strong>2 critical emergencies</strong>), you will manage pharmacy accounts, hospital buyers, orthopaedists, field sales reps, and strict medical data compliance inside your CRM system.</p>
+
+            <p><strong>How to play (B1 English Practice):</strong> Read each situation carefully, speak your chosen answer out loud before clicking, review the feedback, and answer the <strong>discussion question</strong> after every turn before moving to the next situation.</p>
+
+            <p style="text-align: center; font-weight: bold; color: var(--med-teal);">Log into your CRM dashboard and start Monday morning!</p>
+
+            <button class="btn-action" onclick="startGame()">Start Work Week</button>
+        </div>
+
+        <!-- GAMEPLAY & FINAL SCREEN -->
+        <div id="gameplay-screen" class="hidden">
+            <div class="scenario-box" id="scenario-box">
+                <span class="badge" id="location-badge">Monday Morning</span>
+                <div class="scenario-text" id="scenario-text">Loading scenario...</div>
+                <div class="speaking-prompt" id="speaking-prompt">🗣️ <strong>Speaking Task:</strong> Read your chosen answer out loud before clicking!</div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Option buttons injected dynamically -->
+            </div>
+
+            <div id="feedback-panel" class="feedback-panel">
+                <div id="feedback-text"></div>
+                <div id="discussion-text" class="discussion-box"></div>
+                <button id="next-btn" class="btn-action btn-next hidden" onclick="proceedNext()">Continue to Next Situation &rarr;</button>
+            </div>
+
+            <button id="restart-btn" class="btn-action hidden" onclick="resetToLanding()">Play Again</button>
+        </div>
+    </main>
+</div>
+
+<script>
+const gameData = {
+    // 1. MONDAY MORNING: WEEKLY CRM SYNC
+    sit_1: {
+        location: "Decision 1/12: Monday - 09:00 AM (Weekly Sales & CRM Sync)",
+        text: "You are leading the Monday morning CRM call with regional sales reps who sell compression stockings and elastic bandages to pharmacies and clinics. Several reps have not updated their hospital leads from last week. How do you start the meeting?",
+        prompt: "🗣️ Speak out loud: Greet the team politely and explain why updating the CRM pipeline matters.",
+        discussion: "💬 Discussion Question: Why do sales reps sometimes avoid updating a CRM system, and what makes a CRM easier for them to use?",
+        options: [
+            { 
+                text: "'Morning everyone! Thanks for joining. Let’s quickly update last week’s clinic visits so production knows how many compression garments to forecast.'", 
+                score: 3, 
+                next: "sit_2",
+                feedback: "Great tone! You kept it friendly, clear, and connected CRM updates directly to production planning."
+            },
+            { 
+                text: "'Hello team. Before we look at this week’s pharmacy promotions, please spend five minutes logging your open hospital quotes in the system.'", 
+                score: 2, 
+                next: "sit_2",
+                feedback: "Polite and practical, though explaining how the data helps manufacturing makes the request even more convincing."
+            },
+            { 
+                text: "'Hi all. Sorry to bother you on Monday morning, I know CRM admin is boring, so just enter whatever notes you remember when you have free time.'", 
+                score: 1, 
+                next: "sit_2",
+                feedback: "Too apologetic! If you call CRM updates 'boring' or optional, the team will keep ignoring the system."
+            },
+            { 
+                text: "'Nobody filled in their CRM pipeline again. If your pharmacy call reports are not uploaded by noon, I am locking your discount permissions.'", 
+                score: -1, 
+                next: "sit_2",
+                feedback: "Too aggressive! Threatening sales reps creates resistance instead of cooperation. Try a more collaborative approach."
+            }
+        ]
+    },
+
+    // 2. MONDAY AFTERNOON: PRODUCT CLASSIFICATION IN CRM
+    sit_2: {
+        location: "Decision 2/12: Monday - 02:30 PM (Catalogue & Regulatory Fields)",
+        text: "The marketing team wants to launch a new sports recovery sock alongside your medical-grade Class II venous compression stockings. In the CRM product catalogue, how should you set up the new item?",
+        prompt: "🗣️ Speak out loud: Explain how to separate general sportswear from certified medical devices in the CRM.",
+        discussion: "💬 Discussion Question: What happens if a customer buys a non-medical sports sock thinking it is a certified medical compression stocking?",
+        options: [
+            { 
+                text: "'Let’s tag it under Lifestyle Apparel without a medical device UDI code, so reps don’t accidentally offer it for prescription orders.'", 
+                score: 3, 
+                next: "sit_3",
+                feedback: "Spot on! Separating lifestyle clothing from regulated medical devices prevents dangerous ordering mistakes."
+            },
+            { 
+                text: "'I will create a separate price list for wellness items and add a pop-up warning when someone selects a prescription pharmacy account.'", 
+                score: 2, 
+                next: "sit_3",
+                feedback: "Good safeguard, though removing the medical device UDI classification field is the cleanest primary rule."
+            },
+            { 
+                text: "'We can put both socks in the same medical compression folder to save setup time, and just mention the difference in the brochure.'", 
+                score: 1, 
+                next: "sit_3",
+                feedback: "Risky! Mixing certified medical devices with standard clothing in the CRM causes compliance and billing errors."
+            },
+            { 
+                text: "'Copy the Class II medical certificate onto the sports sock page so pharmacies can sell it under health insurance reimbursement.'", 
+                score: -1, 
+                next: "sit_3",
+                feedback: "Illegal compliance breach! Using a medical device certificate for non-medical clothing violates healthcare regulations."
+            }
+        ]
+    },
+
+    // 3. TUESDAY MORNING: DUPLICATE HOSPITAL ACCOUNTS
+    sit_3: {
+        location: "Decision 3/12: Tuesday - 10:00 AM (Database Hygiene)",
+        text: "While checking orders for post-surgery compression vests, you notice three duplicate CRM profiles for 'St. Jude Orthopaedic Clinic'—one created by Sales, one by Customer Service, and one by Billing. What do you do?",
+        prompt: "🗣️ Speak out loud: Explain how you will clean up the duplicate clinic records safely.",
+        discussion: "💬 Discussion Question: How can duplicate customer records cause problems when delivering medical bandages or custom-fitted garments?",
+        options: [
+            { 
+                text: "'I’ll merge the three profiles into one master record using their official clinic tax ID, while keeping all past order and sizing history.'", 
+                score: 3, 
+                next: "sit_4",
+                feedback: "Exact best practice! Merging around a unique ID preserves historical orders and custom patient measurements."
+            },
+            { 
+                text: "'Let’s ask the sales rep and billing clerk which account they prefer, then archive the other two profiles by Friday.'", 
+                score: 2, 
+                next: "sit_4",
+                feedback: "Reasonable step, but merging the history into a single verified master account prevents lost order notes."
+            },
+            { 
+                text: "'Delete the two older clinic accounts immediately so only the newest profile remains active in our CRM database.'", 
+                score: 1, 
+                next: "sit_4",
+                feedback: "Careful! Deleting old records without merging destroys past batch numbers needed for medical traceability."
+            },
+            { 
+                text: "'Leave all three profiles active because different departments naturally need their own separate contact cards for the same hospital.'", 
+                score: -1, 
+                next: "sit_4",
+                feedback: "Poor data management! Separate profiles mean Sales cannot see unpaid invoices or previous product complaints."
+            }
+        ]
+    },
+
+    // 4. TUESDAY AFTERNOON: SIZING & MEASUREMENT WORKFLOW
+    sit_4: {
+        location: "Decision 4/12: Tuesday - 03:15 PM (Custom Garment Orders)",
+        text: "Custom-made lymphoedema compression sleeves often get delayed because clinics email ankle, calf, and wrist measurements on scanned paper forms instead of filling in the CRM portal. How do you solve this?",
+        prompt: "🗣️ Speak out loud: Propose a practical CRM improvement to reduce sizing errors.",
+        discussion: "💬 Discussion Question: When introducing a new digital form to busy nurses or pharmacists, how do you encourage them to use it?",
+        options: [
+            { 
+                text: "'Let’s add mandatory measurement fields with automatic min/max size checks in the portal, plus a quick visual guide for clinic staff.'", 
+                score: 3, 
+                next: "sit_5",
+                feedback: "Smart solution! Validation rules catch impossible numbers immediately before the order reaches the knitting machines."
+            },
+            { 
+                text: "'We can build an online measurement tab in the CRM and send a short email asking pharmacies to stop sending scanned PDFs next month.'", 
+                score: 2, 
+                next: "sit_5",
+                feedback: "Good start, though adding automatic range validation and a visual guide makes it much easier for clinics to adopt."
+            },
+            { 
+                text: "'Tell customer service agents to keep typing the scanned paper numbers manually, as older clinics will never change their habits.'", 
+                score: 1, 
+                next: "sit_5",
+                feedback: "Too passive! Manual re-typing wastes hours and creates human transcription errors on medical garments."
+            },
+            { 
+                text: "'Reject and cancel every custom sleeve order that arrives by email without calling the hospital back.'", 
+                score: -1, 
+                next: "sit_5",
+                feedback: "Harmful to patients and clients! Abruptly cancelling medical orders without support damages hospital relationships."
+            }
+        ]
+    },
+
+    // 5. WEDNESDAY MORNING: EMERGENCY 1 - LOT RECALL / TRACEABILITY
+    sit_5: {
+        isEmergency: true,
+        location: "Decision 5/12: Wednesday - 08:45 AM (EMERGENCY: Medical Device Traceability)",
+        text: "URGENT QUALITY ALERT: Quality Assurance found a weaving defect in Batch #B-904 of sterile post-operative compression bandages—the pressure drops after two hours. As a medical device manufacturer, you must trace every box immediately. What is your first move?",
+        prompt: "🗣️ Speak out loud: State your immediate CRM action to trace and contact affected medical buyers.",
+        discussion: "💬 Discussion Question: Why is batch traceability in a CRM system even more critical for medical clothing than for regular fashion?",
+        options: [
+            { 
+                text: "Run an instant CRM batch query for Lot #B-904, export all hospital and pharmacy buyers, and trigger an urgent recall alert with QA.", 
+                score: 3, 
+                next: "sit_6", 
+                survive: true,
+                feedback: "Fast, accurate crisis response! Using CRM batch tracking identifies every affected clinic within minutes."
+            },
+            { 
+                text: "Filter all bandage orders from the last two weeks in the CRM and call the top ten largest hospital distributors first.", 
+                score: 2, 
+                next: "sit_6", 
+                survive: true,
+                feedback: "Good urgency, though filtering by exact Lot #B-904 ensures smaller pharmacies are not missed."
+            },
+            { 
+                text: "Ask the sales team during Friday’s regular meeting to mention the bandage issue when they next visit their local clinics.", 
+                score: 1, 
+                next: "sit_6", 
+                survive: true,
+                feedback: "Much too slow! A defective medical device requires immediate traceable notification, not casual Friday reminders."
+            },
+            { 
+                text: "Hide Batch #B-904 from the CRM search logs so clinics cannot claim refunds or report the defect to health authorities.", 
+                score: 0, 
+                survive: false, 
+                failReason: "CRITICAL REGULATORY FAILURE: Hiding a medical device defect violates European and international medical device laws and puts patient recovery at risk!"
+            }
+        ]
+    },
+
+    // 6. WEDNESDAY AFTERNOON: PHARMACY LOYALTY & REORDER AUTOMATION
+    sit_6: {
+        location: "Decision 6/12: Wednesday - 02:00 PM (Customer Retention & Automation)",
+        text: "Patients usually need to replace medical compression stockings every six months because the elastic fibres lose tension. Marketing asks how the CRM can help independent pharmacies increase repeat sales ethically.",
+        prompt: "🗣️ Speak out loud: Suggest a helpful CRM reminder workflow for pharmacies and patients.",
+        discussion: "💬 Discussion Question: Where is the line between helpful healthcare reminders and annoying marketing spam?",
+        options: [
+            { 
+                text: "'We can set an automated 5-month reminder for pharmacies to contact opted-in patients for a fresh sizing check and replacement pair.'", 
+                score: 3, 
+                next: "sit_7",
+                feedback: "Excellent! It respects consent, supports proper medical therapy, and drives steady repeat orders for pharmacies."
+            },
+            { 
+                text: "'Let’s send an automatic email to all pharmacy buyers every six months offering a 10% discount on bulk stocking reorders.'", 
+                score: 2, 
+                next: "sit_7",
+                feedback: "Solid B2B idea, though linking the timing to individual patient replacement cycles adds extra clinical value."
+            },
+            { 
+                text: "'Upload every patient’s personal phone number from pharmacy prescriptions into our CRM and send weekly SMS adverts.'", 
+                score: 1, 
+                next: "sit_7",
+                feedback: "Privacy risk! Using prescription data for unapproved weekly SMS marketing violates GDPR and health data rules."
+            },
+            { 
+                text: "'Tell reps to promise pharmacies that our stockings never lose elasticity, even after two years of daily washing.'", 
+                score: -1, 
+                next: "sit_7",
+                feedback: "False medical claim! Overpromising durability leads to ineffective treatment and formal product complaints."
+            }
+        ]
+    },
+
+    // 7. THURSDAY MORNING: FIELD REP MOBILE CRM COMPLAINT
+    sit_7: {
+        location: "Decision 7/12: Thursday - 10:30 AM (User Adoption & Training)",
+        text: "A senior orthopaedic sales rep complains: 'I visit eight clinics a day! Typing long visit summaries on my phone between appointments takes too long.' How do you respond?",
+        prompt: "🗣️ Speak out loud: Acknowledge the rep's problem and offer a practical mobile CRM solution.",
+        discussion: "💬 Discussion Question: How do you balance collecting useful customer data with respecting employees' time?",
+        options: [
+            { 
+                text: "'Fair point! Let’s enable voice-to-text notes and quick check-boxes for samples left, so logging a clinic visit takes under a minute.'", 
+                score: 3, 
+                next: "sit_8",
+                feedback: "Great empathy and problem-solving! Reducing clicks makes field reps far more likely to log accurate data."
+            },
+            { 
+                text: "'I understand you are busy. Could you just enter the clinic name during the day and complete the detailed notes every Friday afternoon?'", 
+                score: 2, 
+                next: "sit_8",
+                feedback: "Reasonable compromise, though simplifying the mobile form solves the root problem permanently."
+            },
+            { 
+                text: "'Company policy requires full written paragraphs after every single visit, so you will just have to type faster in your car.'", 
+                score: 1, 
+                next: "sit_8",
+                feedback: "Rigid and unhelpful! Ignoring usability complaints usually leads to fake or rushed CRM entries."
+            },
+            { 
+                text: "'Stop logging your clinic visits completely; as long as you hit your monthly bandage sales target, nobody cares what is in the CRM.'", 
+                score: -1, 
+                next: "sit_8",
+                feedback: "Dangerous advice! Without visit records, the company loses all contact history if that rep leaves or goes on holiday."
+            }
+        ]
+    },
+
+    // 8. THURSDAY AFTERNOON: ERP-CRM STOCK SYNC ISSUE
+    sit_8: {
+        location: "Decision 8/12: Thursday - 03:45 PM (Cross-Department Alignment)",
+        text: "Customer Service reports an issue: the CRM shows 400 beige Class II knee-high compression stockings in stock, so reps promised next-day delivery to a hospital—but the warehouse ERP shows zero. How do you handle this?",
+        prompt: "🗣️ Speak out loud: Explain how you will fix the sync error and manage the hospital order.",
+        discussion: "💬 Discussion Question: Why do Sales, Warehouse, and IT teams sometimes misunderstand each other during software glitches?",
+        options: [
+            { 
+                text: "'I’ll ask IT to check the ERP stock sync immediately, and help Customer Service offer the hospital express delivery on black stockings or a split shipment.'", 
+                score: 3, 
+                next: "sit_9",
+                feedback: "Clear, calm coordination! You addressed both the technical sync bug and the immediate hospital need."
+            },
+            { 
+                text: "'Let’s temporarily hide live stock numbers in the CRM until IT repairs the overnight connection with the warehouse database.'", 
+                score: 2, 
+                next: "sit_9",
+                feedback: "Safe prevention against more false promises, though helping resolve the hospital’s urgent order is also essential."
+            },
+            { 
+                text: "'Tell Customer Service it is the warehouse team’s fault for miscounting boxes, so Sales is not responsible for the late delivery.'", 
+                score: 1, 
+                next: "sit_9",
+                feedback: "Blame-shifting does not help the hospital! Customers view MedTex Apparel as one single company."
+            },
+            { 
+                text: "'Manually edit the CRM stock number back to 400 so the hospital order looks confirmed in the system for now.'", 
+                score: -1, 
+                next: "sit_9",
+                feedback: "Terrible idea! Faking inventory numbers in the CRM creates even bigger delivery failures tomorrow."
+            }
+        ]
+    },
+
+    // 9. FRIDAY MORNING: EMERGENCY 2 - SENSITIVE PATIENT HEALTH DATA (GDPR)
+    sit_9: {
+        isEmergency: true,
+        location: "Decision 9/12: Friday - 09:15 AM (EMERGENCY: Patient Data Privacy Breach)",
+        text: "SECURITY INCIDENT: A well-meaning support agent uploaded an unencrypted Excel file containing 150 patients' names, home addresses, and post-surgery diagnoses (e.g., deep vein thrombosis, mastectomy) into a public shared CRM folder visible to external distributors! What do you do right now?",
+        prompt: "🗣️ Speak out loud: State your immediate steps to protect sensitive medical data.",
+        discussion: "💬 Discussion Question: What special rules apply to medical and health data compared to standard business contact details?",
+        options: [
+            { 
+                text: "Remove the file permissions immediately, permanently purge it from the shared folder, check access logs, and alert our Data Protection Officer.", 
+                score: 3, 
+                next: "sit_10", 
+                survive: true,
+                feedback: "Textbook privacy containment! Health diagnoses are special-category GDPR data requiring immediate lockdown and DPO reporting."
+            },
+            { 
+                text: "Delete the spreadsheet from the public folder right away and send a private message warning the support agent not to upload patient files.", 
+                score: 2, 
+                next: "sit_10", 
+                survive: true,
+                feedback: "Good fast removal, though checking download logs and notifying the Data Protection Officer is legally required."
+            },
+            { 
+                text: "Rename the file to 'Internal_Admin_2026' so external distributors probably won’t notice or click on it.", 
+                score: 1, 
+                next: "sit_10", 
+                survive: true,
+                feedback: "Not secure at all! Renaming a file in a shared folder still leaves sensitive medical data exposed."
+            },
+            { 
+                text: "Leave the file there because our distributors are trusted partners who also sell medical compression products.", 
+                score: 0, 
+                survive: false, 
+                failReason: "CRITICAL PRIVACY VIOLATION: Exposing identifiable patient medical diagnoses to unauthorized third parties violates GDPR health data laws and risks heavy fines!"
+            }
+        ]
+    },
+
+    // 10. FRIDAY MIDDAY: DISTRIBUTOR CONTRACT & PRICING TIERS
+    sit_10: {
+        location: "Decision 10/12: Friday - 11:30 AM (Commercial Rules in CRM)",
+        text: "A major European orthopaedic distributor asks for an extra 8% volume discount on hernia belts and knee braces, claiming they ordered 2,000 units last quarter. In the CRM, you see they actually ordered only 1,100 units. How do you advise the Key Account Manager?",
+        prompt: "🗣️ Speak out loud: Use CRM data politely to support fair contract negotiations.",
+        discussion: "💬 Discussion Question: How does having accurate CRM data change the way you negotiate with a large client?",
+        options: [
+            { 
+                text: "'Share the verified CRM order summary politely—thank them for the 1,100 units, and offer the 8% tier as soon as they reach 2,000.'", 
+                score: 3, 
+                next: "sit_11",
+                feedback: "Diplomatic and data-driven! You protected profit margins while motivating the distributor to order more."
+            },
+            { 
+                text: "'Send the distributor a screenshot of their CRM invoice history so they can see their exact quarterly total before we discuss prices.'", 
+                score: 2, 
+                next: "sit_11",
+                feedback: "Factual and clear, though framing the 2,000-unit mark as an achievable incentive makes the reply warmer."
+            },
+            { 
+                text: "'Approve the 8% discount anyway in the CRM so we don’t risk annoying a big international buyer before the weekend.'", 
+                score: 1, 
+                next: "sit_11",
+                feedback: "Giving away unverified discounts weakens pricing rules and reduces company margins unnecessarily."
+            },
+            { 
+                text: "'Reply accusing the distributor of lying about their numbers to cheat our pricing system.'", 
+                score: -1, 
+                next: "sit_11",
+                feedback: "Far too confrontational! Always present verified CRM numbers calmly without accusing partners of dishonesty."
+            }
+        ]
+    },
+
+    // 11. FRIDAY AFTERNOON: EXECUTIVE DASHBOARD PRESENTATION
+    sit_11: {
+        location: "Decision 11/12: Friday - 03:00 PM (Management Review)",
+        text: "You are presenting the monthly CRM dashboard to the Commercial Director and Regulatory Manager. Which summary gives them the clearest picture of business performance?",
+        prompt: "🗣️ Speak out loud: Deliver a clear, structured summary of your CRM metrics.",
+        discussion: "💬 Discussion Question: Which two numbers or metrics would you want to see first if you were the manager of a medical clothing company?",
+        options: [
+            { 
+                text: "'Hospital reorders rose 12%, batch traceability is at 100%, and our new custom-sizing form cut order errors by a third.'", 
+                score: 3, 
+                next: "sit_12",
+                feedback: "Crisp executive summary! You linked CRM improvements directly to sales growth, compliance, and fewer returns."
+            },
+            { 
+                text: "'We cleaned 140 duplicate clinic records this week and trained six sales reps on using the mobile CRM app.'", 
+                score: 2, 
+                next: "sit_12",
+                feedback: "Good operational update, though directors love hearing how those tasks impact sales and error rates."
+            },
+            { 
+                text: "'We had a very stressful week with a bandage recall and a spreadsheet leak, but I spent hours fixing database tables.'", 
+                score: 1, 
+                next: "sit_12",
+                feedback: "Too focused on stress rather than results. Highlight how fast your CRM controls resolved those incidents."
+            },
+            { 
+                text: "'Here is a raw spreadsheet with 4,000 CRM rows—you can filter the columns yourselves if you want to check bandage sales.'", 
+                score: -1, 
+                next: "sit_12",
+                feedback: "Never dump raw data on executives! A CRM specialist turns raw records into clear insights."
+            }
+        ]
+    },
+
+    // 12. FRIDAY END OF DAY: CROSS-TEAM HANDOVER & WRAP-UP
+    sit_12: {
+        location: "Decision 12/12: Friday - 04:45 PM (End-of-Week Handover)",
+        text: "Before logging off for the weekend, you send a short wrap-up note to Sales, Customer Service, and QA about next week’s CRM updates (the new custom-sizing fields and privacy rules). How do you close the week?",
+        prompt: "🗣️ Speak out loud: Write or say a supportive, clear Friday wrap-up message.",
+        discussion: "💬 Discussion Question: Looking back at all 12 decisions, which part of a CRM Specialist's job sounds most interesting—or most challenging—to you?",
+        options: [
+            { 
+                text: "'Thanks everyone for your fast teamwork this week! Quick summary of Monday’s new sizing fields is pinned above—have a great weekend!'", 
+                score: 3, 
+                next: "finish",
+                feedback: "Warm, organized, and motivating! A clear summary plus appreciation sets a positive tone for Monday."
+            },
+            { 
+                text: "'All CRM tickets from this week are now closed. Please read the updated GDPR guide before logging any patient notes next week.'", 
+                score: 2, 
+                next: "finish",
+                feedback: "Clear and professional reminder, though adding a quick thank-you makes Friday messages feel much more human."
+            },
+            { 
+                text: "'Don’t forget that everyone still has messy CRM tasks waiting on Monday, so enjoy your weekend while you can.'", 
+                score: 1, 
+                next: "finish",
+                feedback: "A bit gloomy! Ending on a constructive note keeps team morale much higher."
+            },
+            { 
+                text: "'Close your laptop without updating the team or documenting the new sizing fields you changed today.'", 
+                score: -1, 
+                next: "finish",
+                feedback: "Poor handover! Unannounced CRM changes confuse Customer Service and Sales first thing Monday morning."
+            }
+        ]
+    }
+};
+
+let currentScore = 0;
+let decisionCount = 1;
+let currentNodeKey = "sit_1";
+let pendingNextKey = null;
+
+const landingScreenEl = document.getElementById('landing-screen');
+const gameplayScreenEl = document.getElementById('gameplay-screen');
+const gameHeaderEl = document.getElementById('game-header');
+
+const scenarioTextEl = document.getElementById('scenario-text');
+const speakingPromptEl = document.getElementById('speaking-prompt');
+const optionsContainerEl = document.getElementById('options-container');
+const scoreDisplayEl = document.getElementById('score-display');
+const decisionCountEl = document.getElementById('decision-count');
+const locationBadgeEl = document.getElementById('location-badge');
+const feedbackPanelEl = document.getElementById('feedback-panel');
+const feedbackTextEl = document.getElementById('feedback-text');
+const discussionTextEl = document.getElementById('discussion-text');
+const nextBtnEl = document.getElementById('next-btn');
+const restartBtnEl = document.getElementById('restart-btn');
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function startGame() {
+    landingScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.remove('hidden');
+    gameplayScreenEl.classList.remove('hidden');
+    
+    currentScore = 0;
+    decisionCount = 1;
+    currentNodeKey = "sit_1";
+    pendingNextKey = null;
+    
+    scoreDisplayEl.textContent = currentScore;
+    decisionCountEl.textContent = decisionCount;
+    
+    feedbackPanelEl.style.display = 'none';
+    speakingPromptEl.classList.remove('hidden');
+    restartBtnEl.classList.add('hidden');
+    
+    renderNode(currentNodeKey);
+}
+
+function resetToLanding() {
+    gameplayScreenEl.classList.add('hidden');
+    gameHeaderEl.classList.add('hidden');
+    landingScreenEl.classList.remove('hidden');
+}
+
+function renderNode(nodeKey) {
+    if (nodeKey === "finish") {
+        renderFinalResults();
+        return;
+    }
+
+    const node = gameData[nodeKey];
+    if (!node) return;
+
+    locationBadgeEl.textContent = node.location;
+    if (node.isEmergency) {
+        locationBadgeEl.classList.add('emergency');
+    } else {
+        locationBadgeEl.classList.remove('emergency');
+    }
+
+    scenarioTextEl.textContent = node.text;
+    speakingPromptEl.innerHTML = node.prompt || "🗣️ <strong>Speaking Task:</strong> Read your chosen option out loud before clicking!";
+    speakingPromptEl.classList.remove('hidden');
+    
+    feedbackPanelEl.style.display = 'none';
+    nextBtnEl.classList.add('hidden');
+    optionsContainerEl.innerHTML = '';
+
+    const shuffledOptions = shuffleArray(node.options);
+
+    shuffledOptions.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-option';
+        btn.textContent = option.text;
+        btn.onclick = (e) => handleChoice(option, node, e.target);
+        optionsContainerEl.appendChild(btn);
+    });
+}
+
+function disableAllOptions() {
+    const buttons = optionsContainerEl.querySelectorAll('.btn-option');
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = '0.65';
+    });
+}
+
+function handleChoice(option, currentNode, targetBtn) {
+    feedbackPanelEl.style.display = 'block';
+    feedbackTextEl.innerHTML = "<strong>Feedback:</strong> " + (option.feedback || option.failReason);
+    discussionTextEl.innerHTML = "<strong>" + currentNode.discussion + "</strong>";
+
+    // Negative penalty (-1): stay on current turn so learner can discuss & pick a safer option
+    if (option.score === -1) {
+        currentScore -= 1;
+        scoreDisplayEl.textContent = currentScore;
+        feedbackPanelEl.className = 'feedback-panel error';
+        nextBtnEl.classList.add('hidden');
+        if (targetBtn) {
+            targetBtn.disabled = true;
+            targetBtn.style.opacity = '0.45';
+            targetBtn.style.borderColor = '#dc2626';
+        }
+        return;
+    }
+
+    disableAllOptions();
+    if (targetBtn) {
+        targetBtn.style.opacity = '1';
+        targetBtn.style.borderColor = '#0d9488';
+        targetBtn.style.backgroundColor = '#f0fdfa';
+        targetBtn.style.fontWeight = '600';
+    }
+
+    // Emergency failure check
+    if (currentNode.isEmergency && !option.survive) {
+        locationBadgeEl.textContent = "CRITICAL COMPLIANCE / SAFETY FAILURE";
+        locationBadgeEl.classList.add('emergency');
+        feedbackPanelEl.className = 'feedback-panel error';
+        feedbackTextEl.innerHTML = "<strong>Outcome:</strong> " + option.failReason;
+        speakingPromptEl.classList.add('hidden');
+        nextBtnEl.classList.add('hidden');
+        restartBtnEl.classList.remove('hidden');
+        return;
+    }
+
+    currentScore += option.score;
+    scoreDisplayEl.textContent = currentScore;
+
+    if (option.score === 3) {
+        feedbackPanelEl.className = 'feedback-panel success';
+    } else if (option.score === 2) {
+        feedbackPanelEl.className = 'feedback-panel info-blue';
+    } else {
+        feedbackPanelEl.className = 'feedback-panel warning';
+    }
+
+    pendingNextKey = option.next;
+    nextBtnEl.textContent = (pendingNextKey === "finish") ? "See Final Week Results →" : "Continue to Next Decision →";
+    nextBtnEl.classList.remove('hidden');
+}
+
+function proceedNext() {
+    if (!pendingNextKey) return;
+    if (pendingNextKey !== "finish") {
+        decisionCount++;
+        decisionCountEl.textContent = decisionCount;
+    }
+    currentNodeKey = pendingNextKey;
+    pendingNextKey = null;
+    renderNode(currentNodeKey);
+}
+
+function renderFinalResults() {
+    optionsContainerEl.innerHTML = '';
+    speakingPromptEl.classList.add('hidden');
+    feedbackPanelEl.style.display = 'none';
+    locationBadgeEl.classList.remove('emergency');
+    locationBadgeEl.textContent = "Week Completed: Friday Evening";
+    
+    let bandTitle = "";
+    let bandDescription = "";
+
+    if (currentScore >= 30) {
+        bandTitle = "Band 1: Senior Medical CRM Specialist (30–36 Points)";
+        bandDescription = "Outstanding work! You balanced commercial diplomacy, clean CRM data, medical device batch traceability, and patient privacy rules in clear, confident B1+ English.";
+    } else if (currentScore >= 22) {
+        bandTitle = "Band 2: Reliable CRM Coordinator (22–29 Points)";
+        bandDescription = "Well done! You handled pharmacy accounts, sales reps, and urgent incidents steadily. Reviewing regulatory tagging and diplomatic negotiation phrases will take you to the top level.";
+    } else if (currentScore >= 14) {
+        bandTitle = "Band 3: Junior CRM Administrator (14–21 Points)";
+        bandDescription = "You made it through the week, though some data quality, stock sync, or compliance steps caused friction. Replay the week and discuss each scenario to sharpen your strategy.";
+    } else {
+        bandTitle = "Band 4: CRM Trainee — Needs Coaching (Under 14 Points)";
+        bandDescription = "Medical textiles require strict accuracy and calm communication. Read the feedback carefully, practise speaking the answers aloud, and try the week again!";
+    }
+
+    scenarioTextEl.innerHTML = `
+        <h2>MedTex Apparel Work Week Completed!</h2>
+        <div class="final-score">Final Score: ${currentScore} / 36 pts</div>
+        <p style="margin-bottom: 12px;"><strong>${bandTitle}</strong></p>
+        <p style="line-height: 1.6; font-size: 1.05rem; margin-bottom: 14px;">${bandDescription}</p>
+        <div class="speaking-prompt">💬 <strong>Final Reflection Question:</strong> Which English phrase or CRM habit from this game could you use in your real job next week?</div>
+    `;
+
+    restartBtnEl.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
