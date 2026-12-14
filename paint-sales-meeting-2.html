@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeroCoat Europe: International Sales Meeting Simulation (A2/B1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F6F8FA',
+            mist: '#EBF0F5',
+            slatebrand: '#1E293B',
+            slatelight: '#334155',
+            ambercoat: '#D97706',
+            amberlight: '#FEF3C7',
+            tealcoat: '#0F766E',
+            teallight: '#CCFBF1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F6F8FA;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EBF0F5; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ambercoat/20 selection:text-slatebrand">
+
+  <!-- Top Navigation & Live Status Bar -->
+  <header class="sticky top-0 z-40 bg-slatebrand text-white shadow-md border-b border-ambercoat/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-ambercoat/20 border border-ambercoat flex items-center justify-center text-amber-300 font-heading font-extrabold text-base">
+          VC
+        </div>
+        <div>
+          <h1 class="font-heading text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+            VeroCoat Europe &bull; Paints, Varnishes &amp; Lacquers
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-300">
+            A2/B1 Business English Simulation: Chairing International Meetings
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="hud-path" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-medium text-slate-200">
+          Phase 1: Pre-Meeting Review
+        </span>
+        <span id="hud-stage" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-medium text-slate-200">
+          Stage: Warm-Up
+        </span>
+        <span id="hud-score" class="px-2.5 py-1 rounded-full bg-ambercoat/25 border border-ambercoat/60 font-semibold text-amber-200">
+          Score: 0 / 135 pts
+        </span>
+        <span id="hud-seed" title="Active Fisher-Yates Shuffle Seed" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 font-mono text-[11px] text-slate-300">
+          Run: #----
+        </span>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button id="btn-guide" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Meeting Phrasebook &amp; Vocab</span>
+        </button>
+        <button id="btn-reshuffle" type="button" class="px-3 py-1.5 rounded-lg bg-ambercoat hover:bg-amber-600 text-white text-xs font-semibold transition shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>New Run (Shuffle)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Visual Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-900">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-ambercoat to-amber-400 transition-all duration-500" style="width: 6%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic content renders here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-mist/70 py-4 px-4 text-center text-xs text-slate-500">
+    VeroCoat Europe &bull; A2/B1 Business English Training: International Meeting Organization &amp; Coatings Sales
+  </footer>
+
+  <!-- Meeting Phrasebook & Glossary Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slatebrand/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slatebrand text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-heading text-xl font-bold">A2/B1 Meeting Phrasebook &amp; Coatings Glossary</h2>
+          <p class="text-xs text-slate-300">Useful English phrases for chairing meetings, handling strong accents, and paint/varnish sales</p>
+        </div>
+        <button id="btn-close-guide" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
+        <!-- Phrasebook Section -->
+        <section class="bg-canvas rounded-xl p-4 border border-slate-200 space-y-3">
+          <h3 class="font-bold text-slatebrand text-base">1. Essential Meeting Organization Phrases (A2/B1)</h3>
+          <div id="phrasebook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+        </section>
+
+        <!-- Accent Tips -->
+        <section class="bg-amberlight/60 rounded-xl p-4 border border-ambercoat/30">
+          <h3 class="font-bold text-slatebrand text-base mb-1">2. Tips for Strong English &amp; Irish Accents</h3>
+          <ul class="list-disc pl-5 text-xs space-y-1 text-slate-700">
+            <li><strong>Ask politely to slow down:</strong> <em>"Sorry Liam, the line is a bit unclear. Could you say that again a little more slowly?"</em></li>
+            <li><strong>Confirm key numbers in the chat:</strong> Always type prices, dates, and product codes in the meeting chat so everyone reads the exact figures.</li>
+            <li><strong>Paraphrase to check understanding:</strong> <em>"So, just to be sure I understand, the new wood varnish needs 4 hours to dry. Is that right?"</em></li>
+          </ul>
+        </section>
+
+        <!-- Coatings & Meeting Lexicon -->
+        <section>
+          <h3 class="font-bold text-slatebrand text-base mb-3">3. Meeting &amp; Paint/Varnish Vocabulary</h3>
+          <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slatebrand/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="font-heading text-lg font-bold text-slatebrand">Start a New Simulation Run?</h3>
+      <p class="text-sm text-slate-600">
+        This will reset your score to 0 and shuffle all pre-meeting choices, scenario options, and meeting contexts so you can practice again.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
+          Cancel
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-lg bg-slatebrand hover:bg-slatelight text-white text-sm font-semibold">
+          Shuffle &amp; Restart
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * VEROCOAT EUROPE: A2/B1 INTERNATIONAL MEETING SIMULATION
+ * Paint, Varnish & Lacquer Manufacturer — Pre-Meeting, Meeting & Follow-Up
+ * ============================================================================
+ */
+
+// 1. UNBIASED FISHER-YATES SHUFFLE ALGORITHM
+function fisherYatesShuffle(inputArray) {
+  const arr = [...inputArray];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// 2. EUROPEAN MEETING PARTICIPANTS (INCLUDING STRONG ENGLISH & IRISH ACCENTS)
+const MEETING_ATTENDEES = [
+  {
+    name: "Liam O'Connor",
+    role: "Regional Sales Rep",
+    location: "Cork, Ireland",
+    profile: "Strong Cork accent, speaks very fast, uses Irish phrases ('grand', 'wee bit').",
+    badgeCls: "bg-emerald-50 text-emerald-900 border-emerald-300"
+  },
+  {
+    name: "Darren Fletcher",
+    role: "Technical & Lab Lead",
+    location: "Leeds, Northern England",
+    profile: "Strong Yorkshire accent, very direct, drops 'h' sounds, focuses on drying times.",
+    badgeCls: "bg-sky-50 text-sky-900 border-sky-300"
+  },
+  {
+    name: "Claire Moreau",
+    role: "Logistics & Shipping",
+    location: "Lyon, France",
+    profile: "Speaks clear B1 English, worried about customs delays and pallet delivery times.",
+    badgeCls: "bg-indigo-50 text-indigo-900 border-indigo-300"
+  },
+  {
+    name: "Lukas Weber",
+    role: "Key Account Manager",
+    location: "Munich, Germany",
+    profile: "Very organized, wants exact prices, VOC certificates, and strict deadlines.",
+    badgeCls: "bg-amber-50 text-amber-900 border-amber-300"
+  },
+  {
+    name: "Sofia Rossi",
+    role: "Furniture Client Rep",
+    location: "Milan, Italy",
+    profile: "Expressive, often interrupts with urgent sample requests for Italian furniture makers.",
+    badgeCls: "bg-rose-50 text-rose-900 border-rose-300"
+  }
+];
+
+// 3. PHRASEBOOK & GLOSSARY DATA
+const MEETING_PHRASEBOOK = [
+  {
+    category: "1. Opening & Starting",
+    phrases: [
+      "Thank you all for joining on time today.",
+      "Let's look at today's agenda. We have three main points.",
+      "Our goal today is to agree on prices and delivery dates."
+    ]
+  },
+  {
+    category: "2. Handling Accents & Clarifying",
+    phrases: [
+      "Sorry, could you repeat that a bit more slowly, please?",
+      "Just to check I understand, do you mean 5-liter tins?",
+      "Could you write that product code in the chat, please?"
+    ]
+  },
+  {
+    category: "3. Managing Time & Interruptions",
+    phrases: [
+      "That's a good point, Sofia, let's discuss it under item 3.",
+      "We only have 10 minutes left, so let's move to the next point.",
+      "Let's let Darren finish his point first, then hear from Liam."
+    ]
+  },
+  {
+    category: "4. Summarizing & Action Points",
+    phrases: [
+      "So, to summarize what we agreed today...",
+      "Lukas, can you send the updated price list by Friday?",
+      "I will email the meeting minutes to everyone this afternoon."
+    ]
+  }
+];
+
+const GLOSSARY_TERMS = [
+  { term: "Agenda", def: "A list of topics and times planned for a meeting, sent before the meeting starts." },
+  { term: "Minutes", def: "Written notes of what was discussed and decided during a meeting." },
+  { term: "Action Points", def: "Specific tasks agreed in a meeting, showing WHO will do WHAT and BY WHEN." },
+  { term: "Chair (a meeting)", def: "To lead and organize a meeting, control the time, and make sure everyone can speak." },
+  { term: "Clarify", def: "To ask a question or explain something again so there is no confusion." },
+  { term: "Varnish & Lacquer", def: "Clear or colored protective coatings applied to wood or metal for shine (gloss) or a flat (matte) look." },
+  { term: "VOC (Volatile Organic Compounds)", def: "Chemicals in paint that evaporate into the air; European laws require low-VOC coatings." },
+  { term: "Drying / Curing Time", def: "How many hours a paint or lacquer needs to become dry to touch and ready for packing." },
+  { term: "Lead Time", def: "The total time between receiving a customer's order and delivering the paint tins." },
+  { term: "Sample Tin", def: "A small test container (e.g., 500 ml) sent to a customer to test color and finish before a big order." }
+];
+
+// 4. PRE-MEETING EMAIL (158 WORDS — CLEAR A2/B1 LEVEL)
+const INITIAL_EMAIL = {
+  from: "Martin Lindqvist <m.lindqvist@verocoat-europe.com>",
+  role: "European Sales Director, VeroCoat Finishes",
+  to: "You (International Sales Coordinator)",
+  subject: "Chairing Friday's European Sales & Technical Sync (10:00 CET)",
+  date: "Wednesday, 11:15 AM",
+  body: `Hi,
+
+Can you please organize and chair our online European team meeting this Friday at 10:00 CET?
+
+We need to align our sales reps and technical staff on our new water-based wood lacquer and anti-rust metal paint range. Five colleagues will join: Claire (France), Lukas (Germany), Sofia (Italy), Liam (Ireland), and Darren (England).
+
+Please remember that Liam and Darren both have quite strong regional accents and speak quickly, while Sofia and Claire sometimes find technical English difficult. Also, we had some problems last month with unclear delivery lead times and missing sample tins.
+
+Please prepare the pre-meeting documents, keep the meeting on schedule, make sure everyone understands the key decisions, and send clear action points afterward.
+
+Let me know once you have sent the invitation and prepared the meeting.
+
+Thanks,
+
+Martin Lindqvist
+European Sales Director
+VeroCoat Europe`
+};
+
+// 5. PHASE 1: PRE-MAIN TASK EXERCISES (A2/B1)
+const COMPREHENSION_QUESTIONS = [
+  {
+    id: "comp1",
+    question: "What is the main topic of Friday's online European meeting?",
+    options: [
+      "Hiring new factory workers in France and Germany.",
+      "Aligning sales and technical staff on a new water-based wood lacquer and anti-rust metal paint range.",
+      "Closing down the offices in England and Ireland."
+    ],
+    correctIndex: 1,
+    explanation: "Martin asks you to align sales reps and technical staff on the new water-based wood lacquer and anti-rust metal paint range."
+  },
+  {
+    id: "comp2",
+    question: "What communication challenge does Martin mention in his email?",
+    options: [
+      "Nobody has a working computer or internet connection.",
+      "Liam and Darren have strong regional accents and speak quickly, while Sofia and Claire sometimes find technical English hard.",
+      "The meeting must be held completely in German and Italian."
+    ],
+    correctIndex: 1,
+    explanation: "As chair, you will need to check understanding, ask speakers to slow down politely, and write key facts clearly."
+  },
+  {
+    id: "comp3",
+    question: "What operational problems happened last month?",
+    options: [
+      "Unclear delivery lead times and missing sample tins.",
+      "The factory ran out of blue paint.",
+      "Customers paid too much money."
+    ],
+    correctIndex: 0,
+    explanation: "Last month there were problems with unclear delivery lead times and missing sample tins, so your meeting must agree on clear rules for both."
+  }
+];
+
+const VOCAB_MATCH_ITEMS = [
+  { id: "v1", term: "Agenda", correctDef: "The planned list of meeting topics and times sent before the call." },
+  { id: "v2", term: "Action Points", correctDef: "Tasks decided in the meeting with a clear person and deadline." },
+  { id: "v3", term: "Lead Time", correctDef: "How many days or weeks it takes from order to delivery." },
+  { id: "v4", term: "Sample Tin", correctDef: "A small test pot of varnish or paint sent to a client before a large order." },
+  { id: "v5", term: "Clarify", correctDef: "To ask for a clearer explanation when someone speaks fast or uses a strong accent." },
+  { id: "v6", term: "Minutes", correctDef: "The written summary of discussions and decisions sent after the meeting." }
+];
+
+const PHRASE_FUNCTION_ITEMS = [
+  {
+    id: "pf1",
+    phrase: "\"Sorry Liam, could you say that again a little more slowly, please?\"",
+    options: ["Asking for clarification politely", "Closing the meeting", "Changing the topic"],
+    correctIndex: 0
+  },
+  {
+    id: "pf2",
+    phrase: "\"We only have 5 minutes left for this item, so let's move on to prices.\"",
+    options: ["Welcoming participants", "Managing time on the agenda", "Apologizing for a mistake"],
+    correctIndex: 1
+  },
+  {
+    id: "pf3",
+    phrase: "\"So, to summarize: Darren will send the drying-time sheet by Tuesday.\"",
+    options: ["Interrupting a colleague", "Confirming an action point", "Starting small talk"],
+    correctIndex: 1
+  },
+  {
+    id: "pf4",
+    phrase: "\"Thank you all for joining. Let's look at the three items on today's agenda.\"",
+    options: ["Opening the meeting", "Asking for the minutes", "Disagreeing politely"],
+    correctIndex: 0
+  }
+];
+
+// 6. PHASE 2: FOUR PRE-MEETING PREPARATION OPTIONS (SHUFFLED VIA FISHER-YATES)
+const PRE_MEETING_OPTIONS = [
+  {
+    id: "prep_path1",
+    pathKey: "path1",
+    points: 15,
+    tag: "Structured & Accent-Friendly Preparation",
+    subject: "Invitation & Agenda: European Lacquer & Paint Sync — Friday 10:00 CET (09:00 UK/Ireland)",
+    body: `Hello everyone,
+
+You are invited to our European Sales & Technical Sync on Friday at 10:00 CET (09:00 GMT/IST for Liam and Darren).
+
+Agenda (60 minutes):
+1. Welcome & quick status update (10 mins)
+2. New water-based wood lacquer: drying times & VOC rules — Darren (15 mins)
+3. Sample tins & delivery lead times — Claire & Sofia (15 mins)
+4. Pricing & minimum orders — Lukas & Liam (15 mins)
+5. Summary of action points (5 mins)
+
+I have attached a 1-page PDF with product codes, prices, and technical numbers so we can all follow easily on screen. Please reply if you want to add any urgent point.
+
+Best regards,
+Sales Coordinator`,
+    feedbackTitle: "Excellent Pre-Meeting Organization (+15 pts) — Smooth Chairing Track",
+    orgNote: "Great job! You included both CET and UK/Ireland time zones, gave clear time limits for each agenda item, and asked for input before the meeting.",
+    commNote: "Attaching a 1-page visual PDF with product codes and numbers is the smartest way to prevent misunderstandings with fast English/Irish accents."
+  },
+  {
+    id: "prep_path2",
+    pathKey: "path2",
+    points: 8,
+    tag: "Basic Last-Minute Agenda",
+    subject: "Meeting Link: Friday European Call at 10:00",
+    body: `Hi team,
+
+Here is the video link for Friday's meeting at 10:00.
+
+We will talk about:
+- New wood lacquer and metal paint
+- Sample tins and delivery problems
+- Prices and customer feedback
+
+Please be on time so we can finish in one hour.
+
+Best,
+Sales Coordinator`,
+    feedbackTitle: "Basic Preparation (+8 pts) — Improvised Chairing Track",
+    orgNote: "You sent a short topic list, which helps a little, but there are no time limits per topic, no assigned speakers, and no mention of CET vs. UK/Ireland time.",
+    commNote: "Without written product numbers or slides sent in advance, you will have to work much harder during the call to clarify fast accents."
+  },
+  {
+    id: "prep_path3",
+    pathKey: "path3",
+    points: 3,
+    tag: "No Agenda & Wrong Time Zone Note",
+    subject: "Quick call today!",
+    body: `Hi all,
+
+Please join this video link in 15 minutes for our European paint meeting. We don't have a formal agenda—we will just chat about whatever problems you have right now with the new varnish and samples.
+
+See you soon!`,
+    feedbackTitle: "Poor Pre-Meeting Setup (+3 pts) — Chaotic Recovery Track",
+    orgNote: "Sending a link 15 minutes before starting with no agenda and no time-zone check means people will join late and unprepared.",
+    commNote: "An unstructured chat with five European countries and strong regional accents almost always leads to confusion and arguments."
+  },
+  {
+    id: "prep_refusal",
+    pathKey: "refusal",
+    points: 0,
+    tag: "Postpone / Decline Chairing",
+    subject: "Re: Friday's European Meeting — Suggest Postponing",
+    body: `Hi Martin,
+
+Sorry, Friday is very busy for me and I am worried about managing a big call with strong English and Irish accents plus technical lacquer questions.
+
+Can we cancel Friday's meeting and just ask everyone to send their updates by email instead?
+
+Thanks,
+Sales Coordinator`,
+    feedbackTitle: "Meeting Cancelled — Simulation Ended",
+    orgNote: "Cancelling the meeting avoids stress today, but email chains across 6 European offices rarely solve urgent sample and lead-time problems.",
+    commNote: "In real B2B sales, using simple chairing phrases and screen notes lets an A2/B1 speaker run an international call successfully."
+  }
+];
+
+// 7. REPLAY CONTEXT MODIFIERS
+const REPLAY_MODIFIERS = [
+  {
+    code: "MOD-FURNITURE",
+    title: "Milan Furniture Fair Deadline",
+    note: "Sofia's Italian furniture clients need fast-drying matte wood lacquer samples within 10 days for an upcoming trade fair."
+  },
+  {
+    code: "MOD-LOW-VOC",
+    title: "New EU Low-VOC Rule",
+    note: "German and French distributors are asking strict questions about low-VOC eco-labels on our new interior varnish."
+  },
+  {
+    code: "MOD-METAL-COAT",
+    title: "UK & Irish Warehouse Rust Issue",
+    note: "Liam (Ireland) and Darren (England) are investigating why two batches of anti-rust metal primer dried slowly in damp weather."
+  },
+  {
+    code: "MOD-PRICE-CHANGE",
+    title: "Resin Raw Material Price Rise",
+    note: "Resin costs went up 6% this month, so Lukas (Germany) wants clear rules on minimum order quantities (MOQs) before quoting clients."
+  }
+];
+
+// 8. 36 CHRONOLOGICAL SCENARIO NODES (12 STAGES x 3 PATHS) — A2/B1 LEVEL
+function createStage(stageNum, timeline, title, situation, chairFocus, languageFocus, discussionPrompt, choices) {
+  return { stageNum, timeline, title, situation, chairFocus, languageFocus, discussionPrompt, choices };
+}
+
+const PATH_SCENARIOS = {
+  // =========================================================================
+  // PATH 1: SMOOTH & INCLUSIVE CHAIRING TRACK (Strong Pre-Meeting Setup)
+  // =========================================================================
+  path1: [
+    createStage(
+      1, "Friday 09:45 CET • Pre-Meeting Tech & Time Check",
+      "15 Minutes Before Start: Audio & Screen-Share Check",
+      "It is 09:45 CET (15 minutes before the meeting). You open the video room early. Darren Fletcher from Leeds (England) joins early to test his microphone, which has a slight echo, and asks if you received his technical drying-time chart.",
+      "Check audio quality, screen-sharing, and confirm you have Darren's technical slide ready.",
+      "Use warm, polite pre-meeting small talk and clear technical check phrases.",
+      "Why is logging in 10–15 minutes early especially helpful before an international meeting?",
+      [
+        {
+          points: 10,
+          label: "Greet Darren warmly, ask him to use headphones to stop the echo, and test sharing his drying-time table on screen before the others arrive.",
+          chairEval: "Proactive pre-meeting check prevents audio delays and ensures technical numbers are visible to everyone.",
+          langEval: "Natural, polite A2/B1 phrasing: 'Hi Darren, thanks for joining early. Could you try using headphones so there's no echo?'",
+          phrases: ["Thanks for joining early", "Could you try...", "Let's test the screen share"],
+          consequence: "Darren's audio became crystal clear and his drying-time slide was ready on screen."
+        },
+        {
+          points: 7,
+          label: "Say hello briefly, mute Darren's microphone yourself without explaining why, and read your notes quietly until 10:00.",
+          chairEval: "Stops the echo, though muting a colleague without telling them feels abrupt.",
+          langEval: "Misses a polite explanation.",
+          phrases: ["Good morning", "One moment please"],
+          consequence: "Darren was confused why he was muted until the meeting started."
+        },
+        {
+          points: 4,
+          label: "Tell Darren you will test his slides later during the meeting so you can finish drinking your coffee first.",
+          chairEval: "Wastes valuable meeting time later when five people are waiting.",
+          langEval: "Too casual for a chair.",
+          phrases: ["We can check that later"],
+          consequence: "Screen sharing failed for 4 minutes once the meeting began."
+        },
+        {
+          points: 1,
+          label: "Ignore the microphone echo and say nothing until 10:05.",
+          chairEval: "Leaves a distracting audio problem for the whole team.",
+          langEval: "Avoids communication.",
+          phrases: ["Let's just start"],
+          consequence: "Nobody could hear Darren clearly during the first agenda item."
+        }
+      ]
+    ),
+    createStage(
+      2, "Friday 09:55 CET • Pre-Meeting Urgent Message",
+      "5 Minutes Before Start: Urgent Message from Cork, Ireland",
+      "At 09:55 CET, Liam O'Connor in Cork (Ireland) sends a quick chat message: 'Hey! Just so you know, a big Irish furniture client is furious because 20 sample tins of satin oak varnish arrived late. Can I bring this up right at the start?'",
+      "Acknowledge Liam's urgent issue while protecting your planned 60-minute agenda structure.",
+      "Use polite negotiation phrases to place his topic in the right agenda slot.",
+      "How do you handle a colleague who wants to jump straight into an angry complaint before you even open the meeting?",
+      [
+        {
+          points: 10,
+          label: "Reply immediately: 'Thanks for the heads-up, Liam! Let's do a 2-minute welcome first, and then we will cover your urgent sample issue right at the start of Item 3 (Samples & Lead Times).'",
+          chairEval: "Smart chairing: validates Liam's urgency while keeping the opening structured and calm.",
+          langEval: "Clear, supportive B1 phrasing ('Thanks for the heads-up', 'right at the start of Item 3').",
+          phrases: ["Thanks for the heads-up", "Let's cover that under Item 3"],
+          consequence: "Liam agreed and felt heard, keeping the meeting opening smooth."
+        },
+        {
+          points: 7,
+          label: "Say 'Yes, sure, talk about it right at 10:00 before we look at the agenda.'",
+          chairEval: "Helps Liam, though starting an international call with an angry complaint can derail the whole schedule.",
+          langEval: "Polite, but gives up agenda control early.",
+          phrases: ["Sure, go ahead first"],
+          consequence: "The complaint took 18 minutes right at the start, pushing other topics behind."
+        },
+        {
+          points: 4,
+          label: "Tell Liam: 'No, we cannot talk about Ireland today because it wasn't on Wednesday's email.'",
+          chairEval: "Too rigid—an angry key client is a real business priority.",
+          langEval: "Sounds unhelpful to a regional rep.",
+          phrases: ["That is not on the agenda"],
+          consequence: "Liam stayed quiet and frustrated for the rest of the meeting."
+        },
+        {
+          points: 1,
+          label: "Don't reply to Liam's message at all before starting the call.",
+          chairEval: "Liam will probably interrupt the welcome anyway.",
+          langEval: "Poor pre-meeting coordination.",
+          phrases: ["No reply"],
+          consequence: "Liam interrupted your welcome speech to complain about the missing tins."
+        }
+      ]
+    ),
+    createStage(
+      3, "Friday 10:00 CET • Opening the Meeting",
+      "Welcoming Everyone & Setting Ground Rules",
+      "All five colleagues are now online: Claire (France), Lukas (Germany), Sofia (Italy), Liam (Ireland), and Darren (England). Everyone says hello at once. It is time to officially open the meeting.",
+      "Welcome the group, state the meeting goal and end time (11:00 CET), and remind everyone to speak clearly.",
+      "Use standard opening phrases and set a friendly rule about speaking pace and using the chat.",
+      "What 3 things should a good chairperson always say in the first 2 minutes of an international meeting?",
+      [
+        {
+          points: 10,
+          label: "'Good morning everyone, thank you for joining on time. Our goal today is to align on our new lacquer range, samples, and prices by 11:00 CET. Since we have different accents today, please speak clearly and type key codes in the chat.'",
+          chairEval: "Textbook meeting opening: welcomes team, states goal + end time, and normalizes clear communication.",
+          langEval: "Polite, inclusive A2/B1 opening that removes embarrassment about asking people to repeat.",
+          phrases: ["Thank you for joining on time", "Our goal today is...", "Please speak clearly"],
+          consequence: "Everyone smiled, nodded, and agreed to use the chat for product codes."
+        },
+        {
+          points: 7,
+          label: "'Hello everyone. Let's look at the agenda I sent on Wednesday. Darren, you are first—please start talking about the wood lacquer.'",
+          chairEval: "Fast and organized, though misses a warm welcome and the helpful reminder about speaking clearly.",
+          langEval: "Direct and functional.",
+          phrases: ["Let's look at the agenda", "Please start"],
+          consequence: "Darren jumped straight into technical details at full Yorkshire speed."
+        },
+        {
+          points: 4,
+          label: "Spend 12 minutes chatting about weekend football and the weather in each country before mentioning the agenda.",
+          chairEval: "Friendly, but 12 minutes of small talk eats 20% of a 60-minute business meeting.",
+          langEval: "Good social English, weak time control.",
+          phrases: ["How was your weekend?"],
+          consequence: "You were already 10 minutes behind schedule before Item 1 even started."
+        },
+        {
+          points: 1,
+          label: "'Okay, let's start. Liam and Darren, please try not to use your thick accents today because nobody understands you.'",
+          chairEval: "Rude and embarrassing—singling out colleagues' accents damages team trust immediately.",
+          langEval: "Impolite and insensitive phrasing.",
+          phrases: ["Nobody understands your accent"],
+          consequence: "Both Liam and Darren looked offended and became defensive."
+        }
+      ]
+    ),
+    createStage(
+      4, "Friday 10:12 CET • Item 2: Technical Specs & Strong Yorkshire Accent",
+      "Clarifying Darren's Fast Yorkshire Explanation on Drying Times",
+      "Darren (from Leeds, Northern England) explains the new water-based wood lacquer in a strong Yorkshire accent: 'Aye, well, t'touch-dry time's nobbut forty-five minutes at twenty degrees, but ya mun wait four hours afore stackin' panels or it'll mark reet bad.' Sofia (Italy) and Claire (France) look completely confused.",
+      "Pause politely, verify the exact numbers (45 minutes touch-dry vs. 4 hours before stacking), and write them in the chat.",
+      "Use polite clarification and paraphrasing phrases without blaming Darren's accent.",
+      "How do you politely check that everyone understood a colleague with a strong regional accent?",
+      [
+        {
+          points: 10,
+          label: "'Thanks, Darren. Just to make sure we all have the exact numbers: touch-dry is 45 minutes at 20°C, and we must wait 4 hours before stacking panels. Have I got that right?' (Type numbers in chat).",
+          chairEval: "Protects technical accuracy for Sofia and Claire while showing respect for Darren's expertise.",
+          langEval: "Classic B1 clarification formula: 'Just to make sure we all have the exact numbers... Have I got that right?'",
+          phrases: ["Just to make sure...", "Have I got that right?"],
+          consequence: "Darren confirmed 'Spot on!' and Sofia thanked you for typing the times in the chat."
+        },
+        {
+          points: 7,
+          label: "Ask Darren: 'Sorry, could you repeat that a little more slowly for Claire and Sofia?'",
+          chairEval: "Polite request to slow down, though repeating in the exact same accent may still need a written summary.",
+          langEval: "Polite B1 request ('Could you repeat that a little more slowly?').",
+          phrases: ["Could you repeat that more slowly?"],
+          consequence: "Darren repeated it slower, and Claire asked him to confirm the 4-hour stacking time."
+        },
+        {
+          points: 4,
+          label: "Pretend you understood everything and move quickly to the next topic so nobody feels embarrassed.",
+          chairEval: "Dangerous: Sofia will give Italian furniture factories the wrong drying time.",
+          langEval: "Avoids clarification when it is really needed.",
+          phrases: ["Okay, great, next point"],
+          consequence: "Sofia later told an Italian client they could stack panels after 45 minutes, risking damaged furniture."
+        },
+        {
+          points: 1,
+          label: "Say: 'Darren, that was completely unclear. Speak proper standard English please.'",
+          chairEval: "Creates conflict between sales and the technical lab.",
+          langEval: "Very rude phrasing.",
+          phrases: ["Speak proper English"],
+          consequence: "Darren gave short, unhelpful answers for the rest of the call."
+        }
+      ]
+    ),
+    createStage(
+      5, "Friday 10:25 CET • Item 3: Strong Cork Accent & Sample Delay",
+      "Handling Liam's Fast Cork Accent on the Sample Tin Problem",
+      "Now you move to Item 3 (Samples & Lead Times). Liam (Cork, Ireland) speaks rapidly: 'Lookit, the lads in Cork are tearing their hair out—we ordered twenty 500ml sample tins of Satin Oak two weeks back and not a sniff of them yet, so the client's ready to walk!'",
+      "Clarify the exact order details (20 tins of 500ml Satin Oak, ordered 2 weeks ago) and bring Claire (Logistics) in to solve it.",
+      "Summarize the problem calmly and invite another speaker to respond.",
+      "How do you translate fast, idiomatic speech ('tearing their hair out', 'ready to walk') into clear action for the logistics team?",
+      [
+        {
+          points: 10,
+          label: "'I understand how urgent that is, Liam. So to recap for Claire: Cork ordered 20 tins of 500ml Satin Oak two weeks ago, they haven't arrived yet, and the client might cancel. Claire, can you check the tracking status?'",
+          chairEval: "Turns an emotional complaint into clear facts and hands the question smoothly to Logistics.",
+          langEval: "Effective summarizing and turn-taking ('So to recap...', 'Claire, can you check...?').",
+          phrases: ["I understand how urgent that is", "So to recap...", "Can you check...?"],
+          consequence: "Claire checked the system immediately and found the parcel held at customs."
+        },
+        {
+          points: 7,
+          label: "Ask Liam: 'Sorry Liam, what does \"ready to walk\" mean? And how many tins did you say?'",
+          chairEval: "Good clarification of idioms and numbers, though remember to bring Claire into the conversation next.",
+          langEval: "Honest A2/B1 question about an unfamiliar idiom.",
+          phrases: ["Sorry, what does ... mean?", "How many tins did you say?"],
+          consequence: "Liam laughed, explained the client might cancel, and repeated '20 tins'."
+        },
+        {
+          points: 4,
+          label: "Tell Liam and Claire to argue it out between themselves while you check your emails.",
+          chairEval: "Abandons your role as chair; two people talking over each other wastes time.",
+          langEval: "No meeting control.",
+          phrases: ["You two sort it out"],
+          consequence: "Liam and Claire talked for 8 minutes without agreeing on a delivery date."
+        },
+        {
+          points: 1,
+          label: "Blame Liam for ordering the sample tins too late and tell him Ireland is not a priority market.",
+          chairEval: "Alienates a key regional sales rep.",
+          langEval: "Confrontational and unprofessional.",
+          phrases: ["That is your own fault"],
+          consequence: "Liam threatened to escalate the complaint to the European Sales Director."
+        }
+      ]
+    ),
+    createStage(
+      6, "Friday 10:34 CET • Managing Interruptions",
+      "Sofia Interrupts While Claire Explains Customs Paperwork",
+      "Claire (France) is explaining why non-EU customs forms for Ireland and the UK now need an extra chemical safety sheet (SDS). Suddenly, Sofia (Italy) interrupts loudly: 'Sorry, but Italy is inside the EU! Why are our Milan deliveries ALSO taking 10 days instead of 5?'",
+      "Control turn-taking politely: let Claire finish her point first, then give Sofia the floor.",
+      "Use polite interruption-management phrases ('Let's let Claire finish first, then we'll come straight to Italy').",
+      "What polite phrases stop one person from interrupting another without sounding angry?",
+      [
+        {
+          points: 10,
+          label: "'Hold on one moment, Sofia—that's an important question. Let's let Claire finish explaining the UK/Ireland customs sheet first, and then we will look at Italian delivery times right away.'",
+          chairEval: "Fair, calm turn-taking: respects Claire while promising Sofia she will be heard next.",
+          langEval: "Polite, firm B1 chairing phrase ('Hold on one moment...', 'Let's let Claire finish first...').",
+          phrases: ["Hold on one moment", "Let's let Claire finish first", "Then we will look at..."],
+          consequence: "Sofia said 'Sorry Claire, please go ahead,' and Claire finished in 60 seconds."
+        },
+        {
+          points: 7,
+          label: "Let Sofia ask her question right away, then remember to go back to Claire two minutes later.",
+          chairEval: "Resolves Sofia's question, though letting interruptions happen can make quieter speakers feel ignored.",
+          langEval: "Flexible, though less structured.",
+          phrases: ["Okay, let's answer Italy quickly"],
+          consequence: "Both points were answered, though the discussion jumped back and forth."
+        },
+        {
+          points: 4,
+          label: "Tell Sofia: 'Be quiet, Sofia, it is not your turn to speak.'",
+          chairEval: "Controls the room, but far too harsh for professional European colleagues.",
+          langEval: "Impolite imperative ('Be quiet').",
+          phrases: ["Be quiet"],
+          consequence: "The mood on the call became cold and uncomfortable."
+        },
+        {
+          points: 1,
+          label: "Say nothing while Claire, Sofia, and Lukas all start talking at the same time.",
+          chairEval: "Complete loss of chairing control.",
+          langEval: "No intervention.",
+          phrases: ["Silence"],
+          consequence: "Three minutes of chaotic overlapping voices solved nothing."
+        }
+      ]
+    ),
+    createStage(
+      7, "Friday 10:40 CET • Time Management Check",
+      "20 Minutes Left: Two Major Topics Still Remain",
+      "You check the clock: it is 10:40 CET, and the meeting ends at 11:00 CET. You still need to cover Item 4 (Pricing & Minimum Order Quantities with Lukas) and Item 5 (Summary of Action Points), while Claire and Sofia are still discussing warehouse pallet sizes.",
+      "Signal the time clearly, wrap up logistics with a follow-up action, and move to Item 4 (Pricing).",
+      "Use polite time-keeping and transition phrases ('Looking at the time, we need to move on to Item 4').",
+      "How do you move a meeting forward when two colleagues want to keep discussing details?",
+      [
+        {
+          points: 10,
+          label: "'Thank you, Claire and Sofia. Looking at the time, we have 20 minutes left and still need to cover pricing. Can you two finalize the pallet details after the call and email us? Let's move on to Item 4: Pricing with Lukas.'",
+          chairEval: "Protects the remaining agenda while ensuring the pallet question still gets finished offline.",
+          langEval: "Polite transition language ('Looking at the time...', 'Can you finalize that after the call?', 'Let's move on to...').",
+          phrases: ["Looking at the time...", "Finalize that after the call", "Let's move on to Item 4"],
+          consequence: "Claire and Sofia agreed, and Lukas started Item 4 right on schedule at 10:41."
+        },
+        {
+          points: 7,
+          label: "'We only have 20 minutes left, so please finish talking about pallets in one minute.'",
+          chairEval: "Sets a clear time warning, though 60 seconds is tight for logistics details.",
+          langEval: "Clear time-check phrase.",
+          phrases: ["We only have 20 minutes left"],
+          consequence: "They wrapped up in two minutes and moved to pricing."
+        },
+        {
+          points: 4,
+          label: "Let them keep talking about pallets until 10:55, leaving only 5 minutes for prices and action points.",
+          chairEval: "Poor time allocation—pricing and action points are critical for sales.",
+          langEval: "Missed transition opportunity.",
+          phrases: ["Take your time"],
+          consequence: "Pricing had to be rushed in the final three minutes."
+        },
+        {
+          points: 1,
+          label: "Announce that the meeting will simply run 30 minutes extra until 11:30 without asking if people are free.",
+          chairEval: "Disrespects colleagues' calendars and other customer calls.",
+          langEval: "Unilateral decision without asking.",
+          phrases: ["We will just stay until 11:30"],
+          consequence: "Lukas and Darren had to leave at 11:00 anyway for other meetings."
+        }
+      ]
+    ),
+    createStage(
+      8, "Friday 10:45 CET • Item 4: Pricing & Disagreement",
+      "Mediating a Disagreement Between Germany (Lukas) and Ireland (Liam)",
+      "Lukas (Munich, Germany) presents the new price list: 'For the new anti-rust metal paint, the minimum order quantity (MOQ) must be 200 liters per color.' Liam (Cork, Ireland) objects quickly: 'Ah, come on Lukas, 200 liters is way too steep for smaller Irish workshops! They'll never buy that much upfront!'",
+      "Bridge the commercial disagreement: keep Lukas's factory efficiency while finding a smaller starter option for Liam and Sofia.",
+      "Use neutral summarizing and problem-solving phrases ('So Lukas needs 200L for production, while Liam needs smaller quantities for new clients. How can we solve both?').",
+      "How does a neutral chair help two sales reps from different markets reach a compromise?",
+      [
+        {
+          points: 10,
+          label: "'Let's look at both needs: Lukas needs a 200-liter MOQ for standard factory runs, while Ireland and Italy need smaller quantities to win new workshops. Could we offer a 50-liter starter pack at a +8% small-batch price?'",
+          chairEval: "Creative commercial compromise that protects factory margin and helps smaller European markets.",
+          langEval: "Balanced, neutral mediation phrasing ('Let's look at both needs...', 'Could we offer...?').",
+          phrases: ["Let's look at both needs", "Could we offer...?", "At a small-batch price"],
+          consequence: "Both Lukas and Liam agreed the 50-liter starter option made commercial sense."
+        },
+        {
+          points: 7,
+          label: "Ask Darren (Technical/Production) if the factory can physically fill 50-liter orders without losing money.",
+          chairEval: "Good fact-checking with production before promising a lower MOQ.",
+          langEval: "Brings in an expert voice constructively.",
+          phrases: ["Darren, what is your view from production?"],
+          consequence: "Darren confirmed small batches are possible with a small filling fee."
+        },
+        {
+          points: 4,
+          label: "Side completely with Lukas and tell Liam he just has to convince Irish customers to buy 200 liters.",
+          chairEval: "Ignores real market differences between large German factories and smaller Irish workshops.",
+          langEval: "One-sided response.",
+          phrases: ["You just have to sell 200 liters"],
+          consequence: "Liam warned that Irish sales targets would drop this quarter."
+        },
+        {
+          points: 1,
+          label: "Tell Lukas to give everyone a 15% discount and zero minimum order quantities right now.",
+          chairEval: "Destroys profit margins without company approval.",
+          langEval: "Reckless commitment.",
+          phrases: ["Give everyone 15% off"],
+          consequence: "Lukas warned that the Sales Director would reject unapproved discounts."
+        }
+      ]
+    ),
+    createStage(
+      9, "Friday 10:52 CET • Checking Understanding Across All Countries",
+      "Making Sure Everyone Understands the Final Price & Sample Rules",
+      "You have reached agreements on drying times, sample tin shipping, and the 50-liter starter MOQ. Before closing, you notice Sofia (Italy) and Claire (France) taking notes rapidly.",
+      "Do a clear visual and verbal check of all decisions on screen so every country leaves with identical facts.",
+      "Use comprehension-checking questions ('Is everything clear so far?', 'Does anyone have any questions before we confirm action points?').",
+      "Why is a shared screen summary so effective at the end of a multilingual meeting?",
+      [
+        {
+          points: 10,
+          label: "Share a simple bullet-point summary on screen showing exact numbers (4h stacking, 50L starter MOQ +8%, 5-day sample shipping) and ask: 'Is everything clear for every office, or does anyone want to check a detail?'",
+          chairEval: "Eliminates hidden misunderstandings across all 6 European offices.",
+          langEval: "Clear, open checking question ('Is everything clear for every office?').",
+          phrases: ["Is everything clear for every office?", "Does anyone want to check a detail?"],
+          consequence: "Sofia asked one quick question about the +8% price, which Lukas confirmed immediately."
+        },
+        {
+          points: 7,
+          label: "Read your notes aloud quickly and ask: 'Okay, everyone understands, yes?'",
+          chairEval: "Covers the points, though closed questions ('everyone understands, yes?') often make B1 speakers say 'yes' even when unsure.",
+          langEval: "Better to ask 'What questions do you have?' instead of 'Everyone understands, yes?'",
+          phrases: ["Everyone understands, yes?"],
+          consequence: "Everyone nodded, though Claire emailed later to double-check one figure."
+        },
+        {
+          points: 4,
+          label: "Skip checking understanding and say: 'You can read everything when I send the email next week.'",
+          chairEval: "Waiting until next week delays urgent orders today.",
+          langEval: "Missed closing check.",
+          phrases: ["Read it next week"],
+          consequence: "Two offices quoted different starter prices on Friday afternoon."
+        },
+        {
+          points: 1,
+          label: "Ask only Lukas and Darren if they agree, ignoring Sofia, Claire, and Liam.",
+          chairEval: "Leaves half the European sales team out of the confirmation.",
+          langEval: "Excludes participants.",
+          phrases: ["Lukas and Darren, are we good?"],
+          consequence: "Sofia felt Italian market needs were ignored."
+        }
+      ]
+    ),
+    createStage(
+      10, "Friday 10:56 CET • Item 5: Assigning Action Points",
+      "Confirming WHO Does WHAT and BY WHEN",
+      "It is 10:56 CET—four minutes before the scheduled end. To prevent last month's mistakes from happening again, every task needs a clear owner and deadline.",
+      "Assign 3 specific action points with names and exact dates before closing.",
+      "Use clear action-point language ('Darren, can you send X by Tuesday?', 'Claire, will you confirm Y by today at 16:00?').",
+      "What makes an action point truly useful rather than vague?",
+      [
+        {
+          points: 10,
+          label: "Confirm three clear action points: (1) Claire sends Cork sample tracking today by 16:00 CET; (2) Darren emails the drying-time PDF by Tuesday; (3) Lukas updates the 50L price sheet by Wednesday.",
+          chairEval: "Every action has a single owner, a clear deliverable, and an exact deadline.",
+          langEval: "Crisp A2/B1 action-point structure: [Name] + [will/can you + verb] + [by + day/time].",
+          phrases: ["Today by 16:00 CET", "By Tuesday", "Can you confirm...?"],
+          consequence: "All three colleagues confirmed their deadlines aloud."
+        },
+        {
+          points: 7,
+          label: "Say: 'Okay, Claire will check samples, Darren will send technical sheets, and Lukas will update prices next week.'",
+          chairEval: "Assigns owners, though 'next week' is slightly vague compared to exact days.",
+          langEval: "Good use of future 'will' for commitments.",
+          phrases: ["Claire will check...", "Next week"],
+          consequence: "Tasks were completed, though Lukas sent the price list on Friday instead of Tuesday."
+        },
+        {
+          points: 4,
+          label: "Say: 'Someone should send the updated price list and check the Cork samples soon.'",
+          chairEval: "When 'someone' is responsible, nobody does it.",
+          langEval: "Too vague ('someone', 'soon').",
+          phrases: ["Someone should...", "Soon"],
+          consequence: "Nobody took responsibility for updating the price list."
+        },
+        {
+          points: 1,
+          label: "End the call abruptly at 10:59 without summarizing any tasks or deadlines.",
+          chairEval: "Leaves the team without clear next steps.",
+          langEval: "Missing closing summary.",
+          phrases: ["Okay, bye everyone"],
+          consequence: "Martin Lindqvist asked why no action points were agreed."
+        }
+      ]
+    ),
+    createStage(
+      11, "Friday 10:59 CET • Closing the Meeting On Time",
+      "Finishing Promptly & Thanking Everyone",
+      "All 5 agenda items are finished, action points are agreed, and the clock shows 10:59 CET. It is time to close the meeting professionally.",
+      "Thank everyone for their cooperation, confirm when you will send the written minutes, and end on time.",
+      "Use warm, professional closing phrases ('Thank you all for a very productive meeting. I will send the minutes this afternoon.').",
+      "Why does finishing a 60-minute meeting right at 11:00 CET build respect across international teams?",
+      [
+        {
+          points: 10,
+          label: "'Thank you all for a very productive meeting and for keeping everything clear today. I will email the written minutes and action points this afternoon. Have a great weekend!'",
+          chairEval: "Finishes right on time at 11:00 CET and sets a clear expectation for the written minutes.",
+          langEval: "Polite, confident B1 closing ('Thank you all for a productive meeting', 'I will email the minutes this afternoon').",
+          phrases: ["Thank you all for a productive meeting", "I will email the minutes this afternoon"],
+          consequence: "Everyone logged off on time in a positive, energized mood."
+        },
+        {
+          points: 7,
+          label: "'Okay, we are finished. Thanks, bye!'",
+          chairEval: "Ends on time, though forgets to mention when the minutes will be sent.",
+          langEval: "A bit brief, though polite.",
+          phrases: ["We are finished, thanks"],
+          consequence: "Good finish, though Lukas emailed asking when notes would arrive."
+        },
+        {
+          points: 4,
+          label: "Start a brand-new topic about next year's winter paint colors at 10:59 CET.",
+          chairEval: "Never open a big new topic in the final 60 seconds.",
+          langEval: "Poor closing discipline.",
+          phrases: ["One more big thing before we go..."],
+          consequence: "The call ran 15 minutes late and people dropped off mid-sentence."
+        },
+        {
+          points: 1,
+          label: "Close the video call window suddenly without saying goodbye.",
+          chairEval: "Disruptive and impolite.",
+          langEval: "No closing language.",
+          phrases: ["Disconnect"],
+          consequence: "Colleagues wondered if your internet had crashed."
+        }
+      ]
+    ),
+    createStage(
+      12, "Friday 14:30 CET • Post-Meeting Follow-Up",
+      "Sending Clear Meeting Minutes & Reporting to Your Director",
+      "Three hours after the meeting, you prepare the written minutes for all five attendees and send a quick update to Martin Lindqvist (European Sales Director).",
+      "Send concise, bullet-pointed minutes highlighting decisions and action points (Owner + Deadline) the same afternoon.",
+      "Use clear past-tense reporting verbs ('We agreed...', 'Darren confirmed...', 'Claire will send...').",
+      "Why should meeting minutes be short, structured, and sent within 24 hours?",
+      [
+        {
+          points: 10,
+          label: "Email a clean 1-page bulleted summary to all attendees within 4 hours—listing Decisions Agreed, the Action Points table (Who / What / Deadline), and CC'ing Martin Lindqvist.",
+          chairEval: "Gold-standard follow-up: locks in accountability while the meeting is still fresh in everyone's memory.",
+          langEval: "Clear A2/B1 written minutes style using bullet points and action verbs.",
+          phrases: ["Decisions Agreed", "Action Points", "Please reply if anything needs correcting"],
+          consequence: "Martin Lindqvist replied: 'Exemplary chairing—clear, structured, and great cross-border teamwork!'"
+        },
+        {
+          points: 7,
+          label: "Send a short email listing the 3 action points on Monday morning.",
+          chairEval: "Useful summary, though sending it on Friday afternoon is even better before people forget details.",
+          langEval: "Clear bullet points.",
+          phrases: ["Here are our action points from Friday"],
+          consequence: "Everyone followed the list, though Claire had already checked Cork tracking on Friday."
+        },
+        {
+          points: 4,
+          label: "Copy-paste the entire automatic 18-page raw video transcript into an email without editing it.",
+          chairEval: "Nobody reads an unedited 18-page transcript full of accent transcription errors.",
+          langEval: "Fails to summarize.",
+          phrases: ["See attached raw transcript"],
+          consequence: "Key deadlines were buried in pages of messy text."
+        },
+        {
+          points: 1,
+          label: "Forget to send any follow-up email at all.",
+          chairEval: "Without written minutes, verbal agreements fade within days.",
+          langEval: "No post-meeting documentation.",
+          phrases: ["No email sent"],
+          consequence: "Two weeks later, colleagues disagreed on what MOQ had been promised."
+        }
+      ]
+    )
+  ],
+
+  // =========================================================================
+  // PATH 2: IMPROVISED CHAIRING TRACK (Basic Last-Minute Invite)
+  // =========================================================================
+  path2: [
+    createStage(
+      1, "Friday 09:50 CET • Pre-Meeting Confusion",
+      "10 Minutes Before Start: Time-Zone Messages from Cork & Leeds",
+      "Because your short calendar invite simply said '10:00' without writing 'CET', Liam (Cork, Ireland) and Darren (Leeds, England) message you at 09:50 CET: 'Are we starting in 10 minutes (09:00 our time) or at 10:00 UK/Irish time?'",
+      "Clarify the time zone immediately (10:00 CET = 09:00 UK/Ireland) so everyone joins together.",
+      "Write clear, unambiguous time-zone confirmations.",
+      "Why is writing '10:00 CET (09:00 GMT/IST)' essential in European meetings involving Britain and Ireland?",
+      [
+        {
+          points: 10,
+          label: "Reply immediately to both: 'Sorry for not writing the time zone! We start in 10 minutes at 10:00 CET (09:00 UK/Ireland time). See you in the room shortly!'",
+          chairEval: "Fast correction saves the meeting start time.",
+          langEval: "Polite apology and crystal-clear time confirmation.",
+          phrases: ["Sorry for not writing the time zone", "10:00 CET (09:00 UK/Ireland time)"],
+          consequence: "Both Liam and Darren joined right on time at 10:00 CET."
+        },
+        {
+          points: 7,
+          label: "Reply '10:00 CET' without writing '09:00 your time', leaving them to convert it.",
+          chairEval: "Accurate, though writing both local times avoids any doubt.",
+          langEval: "Brief reply.",
+          phrases: ["10:00 CET"],
+          consequence: "Darren joined at 10:01 CET; Liam joined 4 minutes late."
+        },
+        {
+          points: 4,
+          label: "Push the whole meeting back by one hour to 11:00 CET at the last minute.",
+          chairEval: "Disrupts Claire, Lukas, and Sofia who were already ready for 10:00 CET.",
+          langEval: "Last-minute schedule change.",
+          phrases: ["Let's move it to 11:00"],
+          consequence: "Lukas could only stay for half the rescheduled call."
+        },
+        {
+          points: 1,
+          label: "Don't check your messages until 10:05 CET.",
+          chairEval: "Leaves two key participants confused about when to join.",
+          langEval: "No pre-meeting check.",
+          phrases: ["No reply"],
+          consequence: "Liam and Darren missed the first 15 minutes of the meeting."
+        }
+      ]
+    ),
+    createStage(
+      2, "Friday 09:58 CET • Pre-Meeting Missing Files",
+      "2 Minutes Before Start: Colleagues Ask for Product Numbers",
+      "Lukas (Munich, Germany) joins 2 minutes early and says: 'Good morning! Did you send a sheet with the new wood lacquer product codes and prices? I only saw three short bullet points in the invite.'",
+      "Share a quick screen document or paste the product codes into the meeting chat so everyone has a visual reference.",
+      "Acknowledge politely and provide a clear visual anchor.",
+      "How can you quickly fix missing pre-reading slides right as a meeting begins?",
+      [
+        {
+          points: 10,
+          label: "'Good morning, Lukas! Good point—I am opening the product code and price sheet on my screen now and pasting the key codes in the chat so everyone can see them.'",
+          chairEval: "Quick recovery: sharing the sheet on screen prevents number mistakes later.",
+          langEval: "Calm, constructive A2/B1 response.",
+          phrases: ["Good point", "I am sharing the sheet on my screen now"],
+          consequence: "Having the codes visible on screen helped everyone follow."
+        },
+        {
+          points: 7,
+          label: "Say: 'I'll email the price sheet after the meeting; for now let's just talk through the numbers.'",
+          chairEval: "Manageable, though spoken numbers are much harder to catch across different accents.",
+          langEval: "Polite, but creates listening risk.",
+          phrases: ["I'll email it after the meeting"],
+          consequence: "Colleagues had to ask you to repeat several numbers during the call."
+        },
+        {
+          points: 4,
+          label: "Tell Lukas he should already know all the product codes by heart.",
+          chairEval: "Defensive and unhelpful for a brand-new product range.",
+          langEval: "Impolite pushback.",
+          phrases: ["You should know them already"],
+          consequence: "Lukas looked irritated before the meeting even opened."
+        },
+        {
+          points: 1,
+          label: "Spend the first 10 minutes of the meeting searching your messy desktop folders in silence.",
+          chairEval: "Unprepared start wastes everyone's time.",
+          langEval: "Awkward silence.",
+          phrases: ["Hold on, I can't find the file..."],
+          consequence: "The team lost focus right at the start."
+        }
+      ]
+    ),
+    createStage(
+      3, "Friday 10:02 CET • Opening Without Timed Agenda",
+      "Structuring the Discussion at the Start of the Call",
+      "Everyone is now in the room. Because your email invite didn't have time limits per topic, you need to organize the 60 minutes right now so one topic doesn't take over.",
+      "Propose clear time blocks for the 3 topics right at the start and confirm everyone agrees.",
+      "Use clear agenda-setting phrases ('We have 60 minutes, so let's spend 15 minutes on technical specs, 20 on samples, and 20 on prices').",
+      "How do you create structure at the start of a meeting when your email invite was brief?",
+      [
+        {
+          points: 10,
+          label: "'Welcome everyone! To make sure we finish by 11:00 CET, let's spend 15 minutes on technical drying times, 20 minutes on sample tins and delivery, and 20 minutes on pricing, leaving 5 minutes for action points. Does that work for everyone?'",
+          chairEval: "Turns a loose invite into a disciplined 60-minute plan.",
+          langEval: "Clear, polite B1 structuring ('Let's spend X minutes on...', 'Does that work for everyone?').",
+          phrases: ["Let's spend 15 minutes on...", "Does that work for everyone?"],
+          consequence: "Everyone agreed to the time blocks."
+        },
+        {
+          points: 7,
+          label: "'Welcome everyone! Let's go through the three bullet points from my email in order.'",
+          chairEval: "Gives order, though lacks specific minute targets.",
+          langEval: "Simple and clear.",
+          phrases: ["Let's go through the points in order"],
+          consequence: "Topics stayed in order, though Topic 1 ran a little long."
+        },
+        {
+          points: 4,
+          label: "'Hi all. Who wants to talk first today?'",
+          chairEval: "Invites the loudest speaker to dominate the call.",
+          langEval: "Too passive for a meeting chair.",
+          phrases: ["Who wants to talk first?"],
+          consequence: "Liam and Sofia both started talking at once about different problems."
+        },
+        {
+          points: 1,
+          label: "Start talking immediately about prices without greeting anyone or checking if all five people are there.",
+          chairEval: "Abrupt and disorganized.",
+          langEval: "No welcoming or framing.",
+          phrases: ["Okay, the price is..."],
+          consequence: "Claire hadn't even turned her audio on yet."
+        }
+      ]
+    ),
+    createStage(
+      4, "Friday 10:14 CET • Strong Irish Accent & Idioms",
+      "Understanding Liam's Fast Cork Report on Sample Tins",
+      "Liam (Cork, Ireland) speaks very fast with a strong accent: 'Right, well, the thing is, our fella in Dublin ordered two dozen wee tins of the matte lacquer a fortnight back, and it's gone pear-shaped—still sitting in customs!' Claire (France) whispers: 'Sorry, what is a fortnight and pear-shaped?'",
+      "Translate Liam's idioms into plain international English (24 small tins, ordered 2 weeks ago, problem in customs).",
+      "Clarify idioms and numbers warmly so all European colleagues stay included.",
+      "Why should chairs gently translate regional idioms ('a fortnight', 'gone pear-shaped') in European meetings?",
+      [
+        {
+          points: 10,
+          label: "'Thanks, Liam. Just to put that in plain numbers for everyone: Dublin ordered 24 small sample tins of matte lacquer two weeks ago, and there is a problem holding them in customs. Claire, can you check that shipment?'",
+          chairEval: "Bridges native idioms and international B1 comprehension smoothly without embarrassing anyone.",
+          langEval: "Great B1 paraphrasing ('Just to put that in plain numbers for everyone...').",
+          phrases: ["Just to put that in plain numbers...", "Two weeks ago", "Can you check that shipment?"],
+          consequence: "Claire understood immediately and located the customs hold."
+        },
+        {
+          points: 7,
+          label: "Explain to Claire: 'A fortnight means two weeks, and pear-shaped means something went wrong.'",
+          chairEval: "Helpful vocabulary explanation, though remember to repeat the exact number of tins (24) too.",
+          langEval: "Friendly A2/B1 explanation.",
+          phrases: ["A fortnight means two weeks"],
+          consequence: "Claire understood and asked Liam for the order number."
+        },
+        {
+          points: 4,
+          label: "Tell Claire: 'Don't worry about the details, it's just an Irish customs issue.'",
+          chairEval: "Claire IS the European Logistics Coordinator—she needs the exact details!",
+          langEval: "Dismissive response.",
+          phrases: ["Don't worry about the details"],
+          consequence: "Claire couldn't fix the shipment because she didn't get the facts."
+        },
+        {
+          points: 1,
+          label: "Laugh at Claire for not knowing British/Irish idioms.",
+          chairEval: "Damages psychological safety in a multilingual team.",
+          langEval: "Unprofessional behavior.",
+          phrases: ["You don't know what a fortnight is?"],
+          consequence: "Claire stopped asking clarification questions for the rest of the meeting."
+        }
+      ]
+    ),
+    createStage(
+      5, "Friday 10:26 CET • Strong Yorkshire Accent & Technical Terms",
+      "Clarifying Darren's Northern English Explanation on Metal Primer",
+      "Darren (Leeds, England) explains why anti-rust primer dried slowly in damp warehouses: 'If t'humidity's ower eighty percent, ya can't slap t'topcoat on after two hours—it'll blister reet off!' Lukas (Germany) asks: 'Did he say 18% or 80% humidity?'",
+      "Clarify the exact figure (80% humidity, wait longer before topcoat) and write 'Max 80% humidity' in the chat.",
+      "Distinguish 'eighty' (80) vs 'eighteen' (18) clearly and confirm in writing.",
+      "How do you prevent 'eighty' (80) and 'eighteen' (18) confusion on international audio calls?",
+      [
+        {
+          points: 10,
+          label: "'Good catch, Lukas—let's check with Darren. Darren, was that eighty percent (8-0) humidity? Yes? Great, I am writing \"Max 80% humidity\" in the chat now.'",
+          chairEval: "Catches a classic 18/80 listening trap that could ruin industrial metal coatings.",
+          langEval: "Clear number confirmation ('eighty percent, eight-zero') plus chat backup.",
+          phrases: ["Good catch", "Was that eighty percent (8-0)?", "I am writing that in the chat"],
+          consequence: "Lukas thanked you and noted the 80% rule in his German technical sheet."
+        },
+        {
+          points: 7,
+          label: "Ask Darren: 'Can you repeat that percentage slowly, Darren?'",
+          chairEval: "Good check, though typing '80%' in chat makes it 100% unmistakable.",
+          langEval: "Polite clarification request.",
+          phrases: ["Can you repeat that percentage slowly?"],
+          consequence: "Darren said 'Eighty—eight zero' and Lukas noted it down."
+        },
+        {
+          points: 4,
+          label: "Guess that it is probably 18% without asking Darren.",
+          chairEval: "Never guess technical coating specifications!",
+          langEval: "Dangerous assumption.",
+          phrases: ["I think he said 18%"],
+          consequence: "Wrong specification caused confusion for German customers."
+        },
+        {
+          points: 1,
+          label: "Say: 'Numbers don't really matter right now, let's talk about marketing.'",
+          chairEval: "Humidity limits are essential for paint performance.",
+          langEval: "Dismisses technical accuracy.",
+          phrases: ["Numbers don't matter right now"],
+          consequence: "Darren looked frustrated that technical specs were ignored."
+        }
+      ]
+    ),
+    createStage(
+      6, "Friday 10:35 CET • Off-Topic Tangent",
+      "Two Colleagues Start Discussing Last Year's Factory Holiday",
+      "During the lead-time discussion, Darren and Liam start reminiscing for 3 minutes about a funny incident at last year's UK trade show. Meanwhile, Sofia (Italy) is waiting to ask about Milan sample delivery dates.",
+      "Bring the conversation back to the agenda politely without killing the friendly atmosphere.",
+      "Use polite refocusing phrases ('That sounds funny, guys, but let's come back to today's delivery times so Sofia can share her update').",
+      "What is the best polite way to stop off-topic chat during a business meeting?",
+      [
+        {
+          points: 10,
+          label: "'Haha, that sounds like a great story for after the call! For now, let's come back to today's sample lead times so Sofia can give us her update from Milan.'",
+          chairEval: "Warm, polite refocusing that protects meeting time and includes Sofia.",
+          langEval: "Natural B1 refocusing ('Let's come back to today's topic...').",
+          phrases: ["Let's come back to today's topic", "So Sofia can give us her update"],
+          consequence: "Darren and Liam smiled, apologized briefly, and Sofia shared her Milan update."
+        },
+        {
+          points: 7,
+          label: "'Excuse me, we need to stay on topic please.'",
+          chairEval: "Effective, though slightly formal/stiff.",
+          langEval: "Polite standard phrase.",
+          phrases: ["We need to stay on topic please"],
+          consequence: "They stopped chatting and returned to the agenda."
+        },
+        {
+          points: 4,
+          label: "Join in the trade show story for another 5 minutes.",
+          chairEval: "Fun, but wastes 8 minutes total of a tight 60-minute meeting.",
+          langEval: "Loses chairing focus.",
+          phrases: ["Oh yes, I remember that!"],
+          consequence: "You ran out of time for pricing at the end."
+        },
+        {
+          points: 1,
+          label: "Say angrily: 'Stop wasting company time with stupid stories!'",
+          chairEval: "Overreaction destroys team rapport.",
+          langEval: "Aggressive and unprofessional.",
+          phrases: ["Stop wasting time with stupid stories"],
+          consequence: "Silence fell over the call for 20 seconds."
+        }
+      ]
+    ),
+    createStage(
+      7, "Friday 10:42 CET • Sample Tin Lead-Time Agreement",
+      "Solving Last Month's Missing Sample Tin Problem",
+      "Claire (France) explains why sample tins were delayed last month: 'Sales reps were emailing sample requests to three different people, so some got lost.' Sofia and Liam both say their clients need sample tins within 5 working days.",
+      "Propose a single clear sample-ordering process and realistic lead time that Logistics can guarantee.",
+      "Use proposal and agreement-checking phrases ('How about we use one single online form, and Claire confirms a 5-day delivery time?').",
+      "How do you turn a recurring operational complaint into a clear meeting decision?",
+      [
+        {
+          points: 10,
+          label: "'That makes sense, Claire. So let's agree on a clear rule: all sales reps send sample requests through one central form, and Logistics ships within 5 working days (7 days for UK/Ireland customs). Does everyone agree?'",
+          chairEval: "Solves the root cause clearly and sets realistic expectations for EU vs. non-EU shipping.",
+          langEval: "Clear decision-making phrasing ('Let's agree on a clear rule...', 'Does everyone agree?').",
+          phrases: ["Let's agree on a clear rule", "Does everyone agree?"],
+          consequence: "All five participants agreed to the new 5-day / 7-day sample rule."
+        },
+        {
+          points: 7,
+          label: "'Claire, please make sure samples go faster this month, okay?'",
+          chairEval: "Too general—without a single request form, requests will still get lost.",
+          langEval: "Weak action request.",
+          phrases: ["Please make sure they go faster"],
+          consequence: "Claire agreed to try, though asked reps to stop emailing multiple staff."
+        },
+        {
+          points: 4,
+          label: "Promise Sofia and Liam 48-hour free air delivery on all sample tins without asking Claire if there is budget.",
+          chairEval: "Unrealistic cost promise that Logistics cannot keep.",
+          langEval: "Over-promising.",
+          phrases: ["We will send everything in 48 hours"],
+          consequence: "Claire immediately said she had zero budget for express air freight."
+        },
+        {
+          points: 1,
+          label: "Tell sales reps to stop offering sample tins to customers completely.",
+          chairEval: "In the paint and lacquer business, customers never buy without testing a sample first.",
+          langEval: "Commercially damaging.",
+          phrases: ["No more sample tins"],
+          consequence: "Sofia, Liam, and Lukas all protested that sales would stop."
+        }
+      ]
+    ),
+    createStage(
+      8, "Friday 10:48 CET • Quiet Participant Inclusion",
+      "Bringing Quiet Colleagues Into the Pricing Discussion",
+      "Lukas (Germany) and Liam (Ireland) have been doing all the talking about prices and discounts for 6 minutes. Sofia (Italy) hasn't spoken yet on pricing, even though Italian furniture clients buy large volumes of wood lacquer.",
+      "Invite Sofia explicitly to share the Italian market view before locking the price list.",
+      "Use inclusive turn-giving phrases ('Sofia, we haven't heard from Italy yet on pricing—what is your view?').",
+      "Why is actively inviting quieter speakers important in international meetings?",
+      [
+        {
+          points: 10,
+          label: "'Thank you, Lukas and Liam. Sofia, we haven't heard from Italy yet on the wood lacquer prices—how do these numbers look for your furniture clients in Milan?'",
+          chairEval: "Ensures all major European markets shape the pricing decision.",
+          langEval: "Warm, inclusive A2/B1 phrase ('We haven't heard from Italy yet—how do these numbers look?').",
+          phrases: ["We haven't heard from Italy yet", "How do these numbers look?"],
+          consequence: "Sofia shared a crucial point about volume discounts for 500-liter orders."
+        },
+        {
+          points: 7,
+          label: "'Does anyone else want to say anything before we finish pricing?'",
+          chairEval: "Polite, though naming Sofia directly works much better when two people are dominating.",
+          langEval: "General open question.",
+          phrases: ["Does anyone else want to say anything?"],
+          consequence: "Sofia hesitated, then added a short comment."
+        },
+        {
+          points: 4,
+          label: "Close the pricing topic without asking Sofia at all.",
+          chairEval: "Misses vital feedback from one of VeroCoat's biggest lacquer markets.",
+          langEval: "Missed inclusion.",
+          phrases: ["Okay, pricing is finished"],
+          consequence: "Sofia emailed after the meeting saying Italian prices were too high."
+        },
+        {
+          points: 1,
+          label: "Say: 'Sofia, you are very quiet today—are you still awake?'",
+          chairEval: "Embarrassing joke in front of international colleagues.",
+          langEval: "Inappropriate humor.",
+          phrases: ["Are you still awake?"],
+          consequence: "Sofia looked uncomfortable and gave a one-word answer."
+        }
+      ]
+    ),
+    createStage(
+      9, "Friday 10:53 CET • Clarifying Discount Authority",
+      "Setting Clear Rules on Who Can Approve Extra Discounts",
+      "Sofia asks if regional reps can offer a 5% discount on large 500-liter orders without waiting three days for head-office approval. Lukas agrees this would help close deals faster.",
+      "Define the exact rule clearly (reps can give up to 5% on 500L+ orders; anything above 5% needs Martin's approval).",
+      "State conditions clearly using 'if' sentences ('If a client orders 500 liters or more, reps can give 5%').",
+      "How do clear 'if' rules prevent pricing confusion across five countries?",
+      [
+        {
+          points: 10,
+          label: "'Let's make that crystal clear: if a customer orders 500 liters or more, regional reps can approve up to 5% discount directly. If they ask for more than 5%, you must check with Martin first. Agreed?'",
+          chairEval: "Empowers sales reps to close big orders quickly while protecting company margins.",
+          langEval: "Clear A2/B1 conditional sentences ('If a customer orders..., reps can...').",
+          phrases: ["Let's make that crystal clear", "If a customer orders...", "Up to 5% discount"],
+          consequence: "Everyone wrote down the exact 500L / 5% discount rule."
+        },
+        {
+          points: 7,
+          label: "'Yes, you can give small discounts on big orders when you think it is necessary.'",
+          chairEval: "Too vague—'small discounts' and 'big orders' mean different things in Germany vs. Italy.",
+          langEval: "Needs exact numbers.",
+          phrases: ["Small discounts on big orders"],
+          consequence: "Reps later interpreted 'big order' differently."
+        },
+        {
+          points: 4,
+          label: "'Give whatever discount you need to beat competitors this month.'",
+          chairEval: "Dangerous margin erosion.",
+          langEval: "No commercial boundary.",
+          phrases: ["Give whatever discount you need"],
+          consequence: "Average profit margin dropped sharply across three countries."
+        },
+        {
+          points: 1,
+          label: "'Refuse every single discount request, even for 2,000-liter orders.'",
+          chairEval: "Inflexible pricing loses major industrial buyers.",
+          langEval: "Rigid response.",
+          phrases: ["Zero discounts ever"],
+          consequence: "Lukas warned he would lose a major German furniture account."
+        }
+      ]
+    ),
+    createStage(
+      10, "Friday 10:56 CET • Summarizing Decisions",
+      "Recapping All Agreements Before Closing",
+      "It is 10:56 CET. Because you didn't have pre-prepared slides earlier, summarizing all decisions clearly now is essential so everyone leaves on the same page.",
+      "Recap the 4 main decisions clearly and assign exact owners and deadlines.",
+      "Use structured summary signposts ('First..., Second..., Third..., Finally...').",
+      "Why do signpost words ('First', 'Second', 'Third') help A2/B1 listeners remember meeting outcomes?",
+      [
+        {
+          points: 10,
+          label: "'Let me summarize our four decisions: First, Darren sends the 80% humidity & 4h drying guide by Tuesday. Second, Claire tracks the 24 Cork tins by 16:00 today. Third, all sample requests use one form with 5–7 day delivery. Fourth, reps can give 5% off on 500L+ orders.'",
+          chairEval: "Pulls an improvised meeting together into four crystal-clear commitments.",
+          langEval: "Strong signpost structure ('First..., Second..., Third..., Fourth...').",
+          phrases: ["Let me summarize our four decisions", "First..., Second..., Third..."],
+          consequence: "Every single participant confirmed the summary was accurate."
+        },
+        {
+          points: 7,
+          label: "'Okay, so we agreed on the drying times, sample delivery, and the 5% discount. Please follow up on your tasks next week.'",
+          chairEval: "Covers the topics, though missing exact names and days weakens accountability.",
+          langEval: "General summary.",
+          phrases: ["So we agreed on..."],
+          consequence: "Most tasks happened, though one deadline slipped."
+        },
+        {
+          points: 4,
+          label: "'Ask Lukas if you forgot what we decided on prices.'",
+          chairEval: "As chair, summarizing is your job, not Lukas's.",
+          langEval: "Passes responsibility away.",
+          phrases: ["Ask Lukas if you forgot"],
+          consequence: "Lukas looked annoyed at being given extra admin work."
+        },
+        {
+          points: 1,
+          label: "End without any summary because it is almost 11:00.",
+          chairEval: "Without a closing recap, improvised meetings leave confusion.",
+          langEval: "No summary language.",
+          phrases: ["Time is up, goodbye"],
+          consequence: "Three different emails arrived later asking what had been decided."
+        }
+      ]
+    ),
+    createStage(
+      11, "Friday 10:59 CET • Closing & Minutes Commitment",
+      "Ending the Call Professionally",
+      "The summary is complete and the clock hits 10:59 CET. Everyone is ready to log off for their Friday tasks.",
+      "Thank the team, promise written minutes today, and wish everyone a good weekend.",
+      "Use natural, warm closing expressions.",
+      "What simple sentence reassures colleagues that they will receive a written record of the meeting?",
+      [
+        {
+          points: 10,
+          label: "'Thank you everyone for a great discussion today. I will send the written minutes and updated product sheet to all of you this afternoon. Have a lovely weekend!'",
+          chairEval: "Finishes right on time and promises the product sheet that was missing at the start.",
+          langEval: "Warm, clear closing ('Thank you everyone for a great discussion', 'I will send the written minutes this afternoon').",
+          phrases: ["Thank you everyone for a great discussion", "I will send the written minutes this afternoon"],
+          consequence: "Everyone thanked you and logged off right at 11:00 CET."
+        },
+        {
+          points: 7,
+          label: "'Thanks for joining, bye everyone!'",
+          chairEval: "Polite and on time, though promising the written minutes is even better.",
+          langEval: "Simple friendly goodbye.",
+          phrases: ["Thanks for joining, bye!"],
+          consequence: "Clean ending on schedule."
+        },
+        {
+          points: 4,
+          label: "'Sorry this meeting wasn't very well organized, I'll try better next time.'",
+          chairEval: "Never apologize excessively when the meeting actually went fine!",
+          langEval: "Undermines your own confidence.",
+          phrases: ["Sorry this wasn't well organized"],
+          consequence: "Colleagues felt slightly awkward."
+        },
+        {
+          points: 1,
+          label: "Keep talking for 10 more minutes about personal weekend plans.",
+          chairEval: "Runs past the scheduled end time.",
+          langEval: "Poor time discipline.",
+          phrases: ["Before you go, let me tell you..."],
+          consequence: "People left mid-sentence for other appointments."
+        }
+      ]
+    ),
+    createStage(
+      12, "Friday 15:00 CET • Post-Meeting Follow-Up",
+      "Writing Clear Minutes & Attaching the Product Sheet",
+      "In the afternoon, you write the meeting minutes email. Because you didn't attach the product code & price sheet before the meeting, attaching it clearly now is extra important.",
+      "Send clean bulleted minutes + the attached product code/price table + action points to all attendees and Martin.",
+      "Use clear headings ('Decisions', 'Action Points', 'Attached Documents').",
+      "How does a well-structured follow-up email rescue any small gaps from a last-minute meeting invitation?",
+      [
+        {
+          points: 10,
+          label: "Send a clear email with three sections: (1) Key Decisions, (2) Action Points with Owner & Deadline, and (3) Attached Product Code & Price PDF, CC'ing Martin Lindqvist.",
+          chairEval: "Complete recovery: gives everyone the exact written reference they needed.",
+          langEval: "Organized, easy-to-scan B1 business email formatting.",
+          phrases: ["Please find attached...", "Key Decisions", "Action Points"],
+          consequence: "Martin thanked you for the thorough follow-up and clear action list."
+        },
+        {
+          points: 7,
+          label: "Send a short paragraph summarizing the meeting without attaching the product sheet yet.",
+          chairEval: "Good summary, though forgetting the product sheet again slows sales reps down.",
+          langEval: "Clear prose.",
+          phrases: ["Here is a quick summary of today's call"],
+          consequence: "Lukas replied asking you to attach the product code table."
+        },
+        {
+          points: 4,
+          label: "Send a 2-line message: 'Thanks for today, please remember your tasks.'",
+          chairEval: "Too brief—doesn't record the numbers or deadlines.",
+          langEval: "Missing detail.",
+          phrases: ["Please remember your tasks"],
+          consequence: "Colleagues remembered different deadlines."
+        },
+        {
+          points: 1,
+          label: "Send nothing at all.",
+          chairEval: "Leaves no record of decisions.",
+          langEval: "No follow-up.",
+          phrases: ["No email"],
+          consequence: "Confusion continued into the following week."
+        }
+      ]
+    )
+  ],
+
+  // =========================================================================
+  // PATH 3: CHAOTIC RECOVERY TRACK (No Agenda & 15-Min Warning)
+  // =========================================================================
+  path3: [
+    createStage(
+      1, "Friday 10:03 CET • Late & Chaotic Start",
+      "Recovering From a 15-Minute-Notice Invite With No Agenda",
+      "Because you sent the video link only 15 minutes ago with no agenda, at 10:03 CET only Claire (France) and Sofia (Italy) are online. Lukas (Germany) messages: 'I am with a client until 10:15!' Liam (Ireland) and Darren (England) didn't realize it started at 09:00 their time.",
+      "Stay calm, message Liam/Darren/Lukas with the exact join time, and use the first 10 minutes productively with Claire and Sofia.",
+      "Apologize briefly for the short notice and organize a quick agenda immediately.",
+      "When half the team is late because of a last-minute invite, what should the chair do first?",
+      [
+        {
+          points: 10,
+          label: "Send a quick message to Liam, Darren, and Lukas ('Sorry for the short notice—join at 10:15 CET / 09:15 UK & Ireland for prices & specs'), and use 10:03–10:15 to review sample logistics with Claire and Sofia.",
+          chairEval: "Smart damage control: turns a messy start into a focused mini-session on samples while waiting for the others.",
+          langEval: "Calm apology and clear coordination ('Sorry for the short notice...', 'While we wait, let's review...').",
+          phrases: ["Sorry for the short notice", "While we wait, let's review..."],
+          consequence: "Claire and Sofia solved Italian sample routing by 10:14, right as Lukas, Liam, and Darren joined."
+        },
+        {
+          points: 7,
+          label: "Wait silently in the video room with Claire and Sofia for 12 minutes until everyone arrives.",
+          chairEval: "Gets everyone together at 10:15, though wastes 12 minutes with Claire and Sofia.",
+          langEval: "Polite waiting.",
+          phrases: ["Let's wait 10 minutes for the others"],
+          consequence: "Everyone joined at 10:15, leaving 45 minutes for the whole meeting."
+        },
+        {
+          points: 4,
+          label: "Start discussing German prices and UK technical issues with only Claire and Sofia present.",
+          chairEval: "Pointless to discuss Germany and UK topics without Lukas, Liam, and Darren.",
+          langEval: "Wrong topic order.",
+          phrases: ["Let's talk about Germany and England now"],
+          consequence: "You had to repeat everything all over again when they joined at 10:15."
+        },
+        {
+          points: 1,
+          label: "Get angry at Lukas, Liam, and Darren for being late.",
+          chairEval: "Blaming colleagues for your own 15-minute-notice invite destroys credibility.",
+          langEval: "Unfair blame.",
+          phrases: ["Why are you all so late?"],
+          consequence: "Everyone started the call in a bad mood."
+        }
+      ]
+    ),
+    createStage(
+      2, "Friday 10:15 CET • Creating an Agenda on the Spot",
+      "Everyone Joins at 10:15 CET — Setting Order Out of Chaos",
+      "At 10:15 CET, Lukas, Liam, and Darren join. Everyone starts asking what the meeting is about because there was no agenda in your email.",
+      "Take control calmly, apologize briefly, and write a 3-point agenda in the chat for the remaining 45 minutes.",
+      "Use clear organizing signposts ('We have 45 minutes until 11:00 CET. Here are our 3 points...').",
+      "How do you establish authority calmly when starting a meeting with no pre-sent agenda?",
+      [
+        {
+          points: 10,
+          label: "'Welcome everyone, and sorry for the short notice today. We have 45 minutes until 11:00 CET, so I've put 3 clear items in the chat: (1) Technical specs — 15m, (2) Samples & customs — 15m, (3) Prices & MOQs — 15m. Let's start with Darren.'",
+          chairEval: "Immediate structure rescues the remaining 45 minutes.",
+          langEval: "Clear apology + timed agenda signposts.",
+          phrases: ["Sorry for the short notice", "We have 45 minutes", "I've put 3 items in the chat"],
+          consequence: "The team appreciated the clear structure and focused immediately."
+        },
+        {
+          points: 7,
+          label: "'Hi all, we need to talk about the new wood lacquer, samples, and prices. Darren, please go first.'",
+          chairEval: "Gives a starting point, though lacks time limits.",
+          langEval: "Basic direction.",
+          phrases: ["Darren, please go first"],
+          consequence: "Darren started speaking, though without time limits."
+        },
+        {
+          points: 4,
+          label: "'Just tell me whatever problems you have right now!'",
+          chairEval: "Open-floor complaining without order causes chaos.",
+          langEval: "Unstructured prompt.",
+          phrases: ["Tell me whatever problems you have"],
+          consequence: "Liam, Sofia, and Lukas all started complaining at the same time."
+        },
+        {
+          points: 1,
+          label: "Say: 'Actually, I'm not sure what Martin wants us to discuss—does anyone know?'",
+          chairEval: "Shows zero leadership as the meeting chair.",
+          langEval: "Signals total unpreparedness.",
+          phrases: ["I'm not sure what to discuss"],
+          consequence: "Lukas suggested ending the call immediately."
+        }
+      ]
+    ),
+    createStage(
+      3, "Friday 10:20 CET • Overlapping Voices & Strong Accents",
+      "Liam (Ireland) and Darren (England) Talk Fast Over Each Other",
+      "Because both Liam (Cork) and Darren (Leeds) are frustrated about a slow-drying batch of metal primer in damp warehouses, they start talking fast in strong regional accents at the exact same time. Sofia and Claire look lost.",
+      "Pause the cross-talk politely, ask one person to speak slowly first, and summarize the technical problem.",
+      "Use firm, polite turn-taking and clarification phrases.",
+      "What phrases help when two native/fluent speakers talk fast over each other in strong accents?",
+      [
+        {
+          points: 10,
+          label: "'One moment please, guys—one at a time so everyone can follow! Darren, could you explain the technical drying issue slowly first, and then Liam will share the Irish warehouse update?'",
+          chairEval: "Restores calm order and protects comprehension for non-native colleagues.",
+          langEval: "Polite, clear control phrase ('One at a time so everyone can follow!').",
+          phrases: ["One at a time so everyone can follow", "Could you explain ... slowly first?"],
+          consequence: "Darren slowed down and explained the 80% humidity limit clearly."
+        },
+        {
+          points: 7,
+          label: "'Sorry, you are both speaking too fast! Please slow down.'",
+          chairEval: "Addresses speed, though still needs to choose who speaks first.",
+          langEval: "Direct speed request.",
+          phrases: ["Please slow down"],
+          consequence: "They slowed down, though still interrupted each other once."
+        },
+        {
+          points: 4,
+          label: "Let them finish arguing in fast regional slang for 6 minutes while Sofia and Claire sit confused.",
+          chairEval: "Excludes the rest of Europe from understanding the technical issue.",
+          langEval: "Passive chairing.",
+          phrases: ["Carry on"],
+          consequence: "Claire and Sofia had no idea what caused the primer issue."
+        },
+        {
+          points: 1,
+          label: "Mute everyone in the meeting angrily.",
+          chairEval: "Heavy-handed reaction creates resentment.",
+          langEval: "Aggressive action.",
+          phrases: ["I am muting you all"],
+          consequence: "Colleagues felt treated like schoolchildren."
+        }
+      ]
+    ),
+    createStage(
+      4, "Friday 10:28 CET • Misunderstood Technical Specification",
+      "Clarifying Recoat Time vs. Full Curing Time",
+      "Darren says: 'You can put t'second coat on after three hours, right, but don't ship t'metal frames for twenty-four hours or t'paint'll scratch in t'lorry!' Lukas asks: 'Wait—can we pack the metal frames after 3 hours?'",
+      "Correct Lukas's misunderstanding immediately before German factories damage freshly painted metal frames.",
+      "Contrast the two times clearly ('3 hours for the second coat, NOT for packing—wait 24 hours before shipping').",
+      "How do you correct a colleague's misunderstanding politely without making them feel foolish?",
+      [
+        {
+          points: 10,
+          label: "'Let's double-check that so there's no confusion: 3 hours is only for applying the second coat. We must wait 24 hours before packing or shipping in a truck. Darren, is that exact?' (Write both in chat).",
+          chairEval: "Prevents costly scratched paint claims in Germany.",
+          langEval: "Polite, face-saving correction ('Let's double-check that so there's no confusion...').",
+          phrases: ["Let's double-check that so there's no confusion", "3 hours for second coat, 24 hours before shipping"],
+          consequence: "Lukas thanked you for clarifying and updated his notes."
+        },
+        {
+          points: 7,
+          label: "'No Lukas, Darren said 24 hours for shipping, 3 hours is just for the second coat.'",
+          chairEval: "Corrects the mistake accurately.",
+          langEval: "Clear direct correction.",
+          phrases: ["No, 24 hours for shipping"],
+          consequence: "Lukas understood and wrote it down."
+        },
+        {
+          points: 4,
+          label: "'Yes, 3 hours sounds fine for packing.'",
+          chairEval: "Confirms a wrong specification!",
+          langEval: "Failed listening check.",
+          phrases: ["Yes, 3 hours sounds fine"],
+          consequence: "Freshly painted frames scratched during truck transport in Germany."
+        },
+        {
+          points: 1,
+          label: "'Lukas, weren't you listening? Darren just said 24 hours!'",
+          chairEval: "Rude tone embarrasses a key account manager.",
+          langEval: "Impolite scolding.",
+          phrases: ["Weren't you listening?"],
+          consequence: "Lukas became cold and curt for the rest of the meeting."
+        }
+      ]
+    ),
+    createStage(
+      5, "Friday 10:35 CET • Missing Sample Tins Escalation",
+      "Resolving the Delayed Cork & Milan Sample Orders",
+      "Liam (Ireland) and Sofia (Italy) both complain that sample tins sent last month either arrived late or had the wrong gloss/matte labels.",
+      "Establish a clear, single ordering rule and ask Claire (Logistics) to confirm realistic shipping days.",
+      "Summarize both complaints together and propose one shared solution.",
+      "How do you handle two regional reps complaining about the same logistics issue?",
+      [
+        {
+          points: 10,
+          label: "'So both Cork and Milan had delays and label errors last month. From today, let's send all sample orders through one central checklist with clear Gloss/Matte codes, and Claire will confirm shipping within 5–7 working days. Claire, does that work?'",
+          chairEval: "Fixes both the delay and the wrong-label error in one clear rule.",
+          langEval: "Structured problem-to-solution phrasing ('So both Cork and Milan had...', 'From today, let's...').",
+          phrases: ["From today, let's...", "Does that work?"],
+          consequence: "Claire, Liam, and Sofia all agreed the checklist would stop label errors."
+        },
+        {
+          points: 7,
+          label: "'Claire, please check why Cork and Milan had problems last month and email them tomorrow.'",
+          chairEval: "Assigns investigation to Claire, though agreeing on a prevention rule during the call is even better.",
+          langEval: "Polite follow-up request.",
+          phrases: ["Please check why ... and email them"],
+          consequence: "Claire promised to investigate by Monday."
+        },
+        {
+          points: 4,
+          label: "Tell Liam and Sofia to print their own labels and pour sample tins themselves in their offices.",
+          chairEval: "Violates chemical safety and EU labeling regulations for paints/varnishes.",
+          langEval: "Unsafe suggestion.",
+          phrases: ["Pour the tins yourselves"],
+          consequence: "Darren immediately warned that hand-pouring varnish without hazard labels is illegal."
+        },
+        {
+          points: 1,
+          label: "Blame the warehouse staff and say nothing can be done about sample delays.",
+          chairEval: "Helpless attitude frustrates sales reps.",
+          langEval: "Defeatist response.",
+          phrases: ["Nothing can be done"],
+          consequence: "Liam and Sofia escalated the complaint to Martin Lindqvist."
+        }
+      ]
+    ),
+    createStage(
+      6, "Friday 10:42 CET • Low-VOC Certificate Confusion",
+      "Clarifying EU Environmental Rules for Germany & France",
+      "Lukas (Germany) and Claire (France) ask if the new water-based wood lacquer already has its official EU Low-VOC certificate ready to send to customers today.",
+      "Check the exact certificate date with Darren (Technical) rather than guessing.",
+      "Ask a direct, polite verification question ('Darren, is the EU Low-VOC certificate ready today, or when will it be signed?').",
+      "Why is checking exact compliance dates with Technical staff vital before sales reps make promises to clients?",
+      [
+        {
+          points: 10,
+          label: "'Let's check directly with Technical so we give customers accurate dates. Darren, is the EU Low-VOC certificate ready to send today, or what exact date will it be ready?'",
+          chairEval: "Prevents false compliance promises to German and French buyers.",
+          langEval: "Clear verification question ('Is it ready today, or what exact date will it be ready?').",
+          phrases: ["Let's check directly with Technical", "What exact date will it be ready?"],
+          consequence: "Darren confirmed the signed PDF arrives Wednesday morning—and everyone noted Wednesday."
+        },
+        {
+          points: 7,
+          label: "'Darren, can you send the VOC certificate to Lukas and Claire soon?'",
+          chairEval: "Good handoff, though asking for an exact day ('Wednesday') is stronger than 'soon'.",
+          langEval: "Polite request.",
+          phrases: ["Can you send it soon?"],
+          consequence: "Darren replied 'Wednesday' and Lukas noted it down."
+        },
+        {
+          points: 4,
+          label: "Tell Lukas and Claire: 'Yes, just tell customers it's 100% certified today!' without asking Darren.",
+          chairEval: "Dangerous if the lab certificate isn't signed yet.",
+          langEval: "Unverified claim.",
+          phrases: ["Just tell them it's certified today"],
+          consequence: "German buyers demanded the PDF the same afternoon and couldn't get it."
+        },
+        {
+          points: 1,
+          label: "Say: 'Customers don't really care about VOC certificates anyway.'",
+          chairEval: "Completely false in Germany and France where environmental rules are strict.",
+          langEval: "Out-of-touch statement.",
+          phrases: ["Customers don't care about VOC"],
+          consequence: "Lukas and Claire strongly disagreed."
+        }
+      ]
+    ),
+    createStage(
+      7, "Friday 10:47 CET • Running Behind Schedule on Pricing",
+      "13 Minutes Left — Moving Quickly to Prices & MOQs",
+      "Because the meeting started late at 10:15, you only have 13 minutes left before 11:00 CET and still need to agree on prices and action points.",
+      "Give a clear time warning, focus strictly on key price decisions, and defer minor details.",
+      "Use polite time-pressure phrasing ('We have 13 minutes left, so let's focus on our two main price questions').",
+      "How do you keep a shortened meeting calm and productive in the final 10–15 minutes?",
+      [
+        {
+          points: 10,
+          label: "'Looking at the clock, we have 13 minutes left until 11:00 CET. Let's focus strictly on two things now: (1) minimum order quantities for smaller workshops, and (2) our action points.'",
+          chairEval: "Prioritizes the most important commercial decision for the remaining minutes.",
+          langEval: "Focused, calm B1 phrasing ('Let's focus strictly on two things now...').",
+          phrases: ["Looking at the clock, we have 13 minutes left", "Let's focus strictly on..."],
+          consequence: "Everyone stayed focused and moved straight to MOQs."
+        },
+        {
+          points: 7,
+          label: "'Hurry up everyone, we are almost out of time!'",
+          chairEval: "Creates stress rather than focus.",
+          langEval: "Too rushed ('Hurry up').",
+          phrases: ["Hurry up everyone"],
+          consequence: "People spoke faster, making accents harder to understand."
+        },
+        {
+          points: 4,
+          label: "Skip pricing completely and end the meeting early.",
+          chairEval: "Leaves sales reps without prices for Monday morning.",
+          langEval: "Abandons key agenda item.",
+          phrases: ["No time for prices today"],
+          consequence: "Sales reps couldn't quote clients on Monday."
+        },
+        {
+          points: 1,
+          label: "Start discussing office stationery budgets instead of paint prices.",
+          chairEval: "Complete wrong priority.",
+          langEval: "Off-topic.",
+          phrases: ["Let's talk about office supplies"],
+          consequence: "Lukas logged off in frustration."
+        }
+      ]
+    ),
+    createStage(
+      8, "Friday 10:51 CET • Resolving Price & Small-Order Tension",
+      "Finding a Practical MOQ Compromise Under Time Pressure",
+      "Liam (Ireland) and Sofia (Italy) say a 200-liter minimum order is too large for first-time furniture workshops, while Lukas (Germany) warns that tiny orders lose factory margin.",
+      "Propose a clean two-tier rule (200L standard price; 50L trial order at +8% fee) and confirm agreement quickly.",
+      "State the two options clearly with simple numbers.",
+      "Why are simple numbers ('200L standard / 50L trial at +8%') easiest for multilingual teams to agree on quickly?",
+      [
+        {
+          points: 10,
+          label: "'Let's keep it simple: 200 liters is our standard price, and new clients can order a 50-liter trial batch at +8%. Does that protect margin for Lukas and help Liam and Sofia win new workshops?'",
+          chairEval: "Quick, fair commercial compromise that works across all markets.",
+          langEval: "Clear, concise A2/B1 comparison.",
+          phrases: ["Let's keep it simple", "200 liters is standard, 50 liters trial at +8%"],
+          consequence: "Lukas, Liam, and Sofia all said 'Yes, that works!'"
+        },
+        {
+          points: 7,
+          label: "Ask Lukas to email a complex 6-tier discount table next week.",
+          chairEval: "Delays quoting until next week, though avoids rushed mistakes.",
+          langEval: "Defers decision.",
+          phrases: ["Lukas will email a table next week"],
+          consequence: "Reps had to wait until next week to quote small workshops."
+        },
+        {
+          points: 4,
+          label: "Tell Liam and Sofia to just sell 200 liters or nothing.",
+          chairEval: "Loses smaller workshop customers in Ireland and Italy.",
+          langEval: "Inflexible.",
+          phrases: ["200 liters or nothing"],
+          consequence: "Liam warned he would lose two new accounts."
+        },
+        {
+          points: 1,
+          label: "Offer 50 liters at a 20% discount to make everyone happy.",
+          chairEval: "Loses money on every small batch.",
+          langEval: "Margin-destroying offer.",
+          phrases: ["50 liters at 20% off"],
+          consequence: "Darren and Lukas immediately said the factory would lose money."
+        }
+      ]
+    ),
+    createStage(
+      9, "Friday 10:55 CET • Rapid Comprehension Check",
+      "Checking That Everyone Caught the Numbers After a Fast Call",
+      "Because the call was compressed into 45 minutes with fast English/Irish accents, you want to be 100% sure no numbers were misheard.",
+      "Type the 4 key numbers in the meeting chat and ask everyone to confirm they see them.",
+      "Use clear visual confirmation ('I have typed the 4 key numbers in the chat—please check them now').",
+      "How does typing key figures in the chat save a fast-paced international meeting?",
+      [
+        {
+          points: 10,
+          label: "Type in chat: '1) 3h recoat / 24h before packing; 2) 80% max humidity; 3) 5–7 day sample shipping; 4) 200L standard / 50L trial (+8%)' and ask: 'Can everyone see those numbers clearly?'",
+          chairEval: "Eliminates any lingering accent or speed misunderstandings in 30 seconds.",
+          langEval: "Clear written confirmation + checking question.",
+          phrases: ["I have typed the key numbers in the chat", "Can everyone see those clearly?"],
+          consequence: "Everyone confirmed the chat summary matched their notes."
+        },
+        {
+          points: 7,
+          label: "Read the numbers out loud quickly one more time.",
+          chairEval: "Helps, though written numbers in chat are much safer.",
+          langEval: "Verbal recap.",
+          phrases: ["Just to repeat the numbers quickly..."],
+          consequence: "Most caught them, though Claire double-checked one number later."
+        },
+        {
+          points: 4,
+          label: "Assume everyone wrote everything down correctly.",
+          chairEval: "Risky after a rushed start.",
+          langEval: "No check.",
+          phrases: ["You all have your notes"],
+          consequence: "Two offices had slightly different packing times."
+        },
+        {
+          points: 1,
+          label: "Ask: 'Did anyone actually understand Liam and Darren today?'",
+          chairEval: "Insulting to Liam and Darren.",
+          langEval: "Rude phrasing.",
+          phrases: ["Did anyone understand them?"],
+          consequence: "Ended the meeting on an awkward, offended note."
+        }
+      ]
+    ),
+    createStage(
+      10, "Friday 10:57 CET • Assigning Action Points",
+      "Locking In Clear Owners & Deadlines Before 11:00",
+      "Three minutes left! You need to assign clear follow-up tasks so today's agreements actually happen.",
+      "Name each person, their exact task, and the deadline day.",
+      "Use crisp action-point sentences.",
+      "Why must action points always include a specific day rather than 'as soon as possible'?",
+      [
+        {
+          points: 10,
+          label: "'Before we close, let's confirm action points: Claire will send Cork and Milan sample tracking today by 16:00; Darren will email the Low-VOC certificate and 24h curing sheet on Wednesday; Lukas will send the updated 50L/200L price list on Tuesday.'",
+          chairEval: "Turns a rocky start into a disciplined, accountable finish.",
+          langEval: "Clear A2/B1 action-point assignments with names and days.",
+          phrases: ["Before we close, let's confirm action points", "Today by 16:00", "On Tuesday"],
+          consequence: "All three colleagues confirmed their deadlines."
+        },
+        {
+          points: 7,
+          label: "'Claire, Darren, and Lukas, please send your updates next week.'",
+          chairEval: "Covers who does what, though lacks exact days.",
+          langEval: "General task reminder.",
+          phrases: ["Please send your updates next week"],
+          consequence: "Updates arrived, though spread across the whole week."
+        },
+        {
+          points: 4,
+          label: "'Let's all try to fix these problems soon.'",
+          chairEval: "No owners and no deadlines.",
+          langEval: "Too vague.",
+          phrases: ["Try to fix these soon"],
+          consequence: "Nobody knew who was updating the price list."
+        },
+        {
+          points: 1,
+          label: "Log off without assigning any tasks.",
+          chairEval: "Leaves no accountability.",
+          langEval: "Missing close.",
+          phrases: ["Goodbye"],
+          consequence: "Same problems repeated next week."
+        }
+      ]
+    ),
+    createStage(
+      11, "Friday 10:59 CET • Professional Closing",
+      "Thanking the Team After a Challenging Start",
+      "It is 10:59 CET. Despite the rushed invitation at the beginning, the team worked together well once you put structure in place.",
+      "Thank everyone for their flexibility, promise written minutes today, and close right on time.",
+      "Use polite, positive closing phrases.",
+      "How does a calm, appreciative closing leave a strong final impression?",
+      [
+        {
+          points: 10,
+          label: "'Thank you all for your flexibility and teamwork today—especially with the short notice. I will email the written minutes and action points this afternoon. Have a great weekend!'",
+          chairEval: "Honest, gracious, and finishes right on time at 11:00 CET.",
+          langEval: "Polite, natural B1 closing ('Thank you all for your flexibility and teamwork today').",
+          phrases: ["Thank you all for your flexibility", "I will email the written minutes this afternoon"],
+          consequence: "Colleagues thanked you and logged off in good spirits."
+        },
+        {
+          points: 7,
+          label: "'Thanks everyone, talk to you next month!'",
+          chairEval: "Friendly and on time, though mentioning the minutes email is helpful.",
+          langEval: "Casual friendly goodbye.",
+          phrases: ["Thanks everyone, talk next month"],
+          consequence: "Good finish on time."
+        },
+        {
+          points: 4,
+          label: "'Well, that was a total mess, sorry!'",
+          chairEval: "Overly negative—you actually recovered well in the second half.",
+          langEval: "Too self-critical.",
+          phrases: ["That was a total mess"],
+          consequence: "Left an unnecessary negative impression."
+        },
+        {
+          points: 1,
+          label: "Keep everyone on the line until 11:20 CET to make up for the late start.",
+          chairEval: "Punishes punctual colleagues by running late.",
+          langEval: "Ignores scheduled end time.",
+          phrases: ["We must stay until 11:20"],
+          consequence: "Colleagues dropped off annoyed."
+        }
+      ]
+    ),
+    createStage(
+      12, "Friday 14:45 CET • Post-Meeting Follow-Up",
+      "Sending Clean Written Minutes to Cement Your Recovery",
+      "In the afternoon, you write the follow-up email to all five European colleagues and CC Martin Lindqvist.",
+      "Send clear, well-organized minutes showing all decisions, numbers, and action points.",
+      "Use clean headings and past-tense reporting sentences.",
+      "Why is a crystal-clear follow-up email the ultimate recovery move after a bumpy meeting start?",
+      [
+        {
+          points: 10,
+          label: "Send a clean, structured minutes email with bulleted Decisions, exact Technical & Price Numbers, and an Action Points table (Owner + Deadline), CC'ing Martin Lindqvist.",
+          chairEval: "Proves organizational reliability and ensures every European office has accurate written facts.",
+          langEval: "Clear, polite B1 email formatting.",
+          phrases: ["Thank you for joining today's meeting", "Summary of Decisions", "Action Points"],
+          consequence: "Martin noted: 'Bumpy start, but you took control well and delivered very clear minutes.'"
+        },
+        {
+          points: 7,
+          label: "Send a brief email listing the three action points.",
+          chairEval: "Good accountability, though adding the technical numbers helps too.",
+          langEval: "Concise action email.",
+          phrases: ["Here are our action points"],
+          consequence: "Tasks were completed on time."
+        },
+        {
+          points: 4,
+          label: "Send an email apologizing again without listing the decisions.",
+          chairEval: "Apologies without facts don't help sales reps quote customers.",
+          langEval: "Missing key content.",
+          phrases: ["Sorry again about the short notice"],
+          consequence: "Lukas had to reply asking for the confirmed MOQ numbers."
+        },
+        {
+          points: 1,
+          label: "Send no follow-up email at all.",
+          chairEval: "Undoes your recovery during the call.",
+          langEval: "No written record.",
+          phrases: ["No email"],
+          consequence: "Misunderstandings returned the next week."
+        }
+      ]
+    )
+  ]
+};
+
+// 9. POST-MAIN TASK EXERCISES DATA (PHASE 4)
+const POST_TASK_MINUTES_BLANKS = [
+  {
+    id: "m1",
+    before: "Thank you all for joining today's European sales and technical meeting and following our",
+    after: ".",
+    options: ["agenda", "varnish", "warehouse"],
+    correct: "agenda"
+  },
+  {
+    id: "m2",
+    before: "During the call, Darren helped",
+    after: "that our new wood lacquer needs 4 hours before stacking.",
+    options: ["clarify", "interrupt", "postpone"],
+    correct: "clarify"
+  },
+  {
+    id: "m3",
+    before: "We",
+    after: "that all sample tin requests will use one central form with a 5-day EU lead time.",
+    options: ["agreed", "delayed", "canceled"],
+    correct: "agreed"
+  },
+  {
+    id: "m4",
+    before: "Please check the",
+    after: "below to see your assigned task and deadline.",
+    options: ["action points", "small talk", "accents"],
+    correct: "action points"
+  }
+];
+
+const POST_TASK_POLITE_UPGRADES = [
+  {
+    id: "pu1",
+    blunt: "\"Speak slower! Nobody understands your strong Irish accent.\"",
+    options: [
+      "\"Sorry Liam, could you repeat that a little more slowly so we all catch the exact numbers?\"",
+      "\"Liam, please stop talking and write an email instead.\"",
+      "\"Your English is too fast for European meetings.\""
+    ],
+    correctIndex: 0
+  },
+  {
+    id: "pu2",
+    blunt: "\"Be quiet Sofia, it's not your turn!\"",
+    options: [
+      "\"Sofia, you are interrupting everyone again.\"",
+      "\"Hold on one moment, Sofia—let's let Claire finish first, and then we'll come straight to Italy.\"",
+      "\"Wait until the very end if we have time.\""
+    ],
+    correctIndex: 1
+  },
+  {
+    id: "pu3",
+    blunt: "\"Stop talking about last year's trade show, we are wasting time!\"",
+    options: [
+      "\"That's a boring story, let's move on.\"",
+      "\"Haha, great story for after the call! For now, let's come back to today's delivery times.\"",
+      "\"Nobody cares about last year's show.\""
+    ],
+    correctIndex: 1
+  }
+];
+
+// 10. APPLICATION STATE
+let state = {
+  seed: generateSeed(),
+  phase: "phase1", // "phase1" | "phase2" | "phase3" | "outcome"
+  activeModifier: null,
+  // Phase 1 state
+  compAnswers: {},
+  vocabMatches: {},
+  selectedVocabTerm: null,
+  shuffledVocabDefs: [],
+  phraseFuncAnswers: {},
+  // Phase 2 state
+  shuffledEmails: [],
+  selectedEmail: null,
+  emailFeedbackShown: false,
+  // Phase 3 state
+  pathKey: null,
+  stageIndex: 0,
+  shuffledChoices: [],
+  selectedChoice: null,
+  lastConsequence: null,
+  // Phase 4 post-task state
+  minutesAnswers: {},
+  politeAnswers: {},
+  // Score & History
+  score: 0,
+  history: []
+};
+
+function generateSeed() {
+  return Math.random().toString(36).substring(2, 6).toUpperCase();
+}
+
+function initRun() {
+  const newSeed = generateSeed();
+  const shuffledMods = fisherYatesShuffle(REPLAY_MODIFIERS);
+  const shuffledDefs = fisherYatesShuffle(VOCAB_MATCH_ITEMS.map(item => item.correctDef));
+  const shuffledEmails = fisherYatesShuffle(PRE_MEETING_OPTIONS);
+
+  state = {
+    seed: newSeed,
+    phase: "phase1",
+    activeModifier: shuffledMods[0],
+    compAnswers: {},
+    vocabMatches: {},
+    selectedVocabTerm: null,
+    shuffledVocabDefs: shuffledDefs,
+    phraseFuncAnswers: {},
+    shuffledEmails: shuffledEmails,
+    selectedEmail: null,
+    emailFeedbackShown: false,
+    pathKey: null,
+    stageIndex: 0,
+    shuffledChoices: [],
+    selectedChoice: null,
+    lastConsequence: null,
+    minutesAnswers: {},
+    politeAnswers: {},
+    score: 0,
+    history: []
+  };
+
+  render();
+}
+
+// 11. HUD & PROGRESS BAR
+function updateHUD() {
+  const hudPath = document.getElementById("hud-path");
+  const hudStage = document.getElementById("hud-stage");
+  const hudScore = document.getElementById("hud-score");
+  const hudSeed = document.getElementById("hud-seed");
+  const progressBar = document.getElementById("top-progress-bar");
+
+  hudSeed.textContent = `Run: #${state.seed}`;
+  hudScore.textContent = `Score: ${state.score} / 135 pts`;
+
+  if (state.phase === "phase1") {
+    hudPath.textContent = "Phase 1: Pre-Task Review";
+    hudStage.textContent = "Warm-Up & Language";
+    progressBar.style.width = "8%";
+  } else if (state.phase === "phase2") {
+    hudPath.textContent = "Phase 2: Pre-Meeting Setup";
+    hudStage.textContent = "Invitation & Agenda";
+    progressBar.style.width = "16%";
+  } else if (state.phase === "phase3") {
+    const pathNames = {
+      path1: "Track A: Structured Chairing",
+      path2: "Track B: Improvised Chairing",
+      path3: "Track C: Recovery Track"
+    };
+    hudPath.textContent = pathNames[state.pathKey] || "Phase 3";
+    hudStage.textContent = `Stage ${state.stageIndex + 1} of 12`;
+    const pct = 18 + Math.round(((state.stageIndex + (state.selectedChoice ? 1 : 0)) / 12) * 76);
+    progressBar.style.width = `${pct}%`;
+  } else if (state.phase === "outcome") {
+    hudPath.textContent = "Phase 4: Results & Post-Task";
+    hudStage.textContent = state.pathKey === "refusal" ? "Postponed" : "Completed (12/12)";
+    progressBar.style.width = "100%";
+  }
+}
+
+function countWords(text) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+// 12. RENDER ROUTER
+function render() {
+  updateHUD();
+  const root = document.getElementById("app-root");
+
+  if (state.phase === "phase1") {
+    root.innerHTML = renderPhase1();
+    attachPhase1Events();
+  } else if (state.phase === "phase2") {
+    root.innerHTML = renderPhase2();
+    attachPhase2Events();
+  } else if (state.phase === "phase3") {
+    root.innerHTML = renderPhase3();
+    attachPhase3Events();
+  } else if (state.phase === "outcome") {
+    root.innerHTML = renderOutcome();
+    attachOutcomeEvents();
+  }
+}
+
+// ============================================================================
+// PHASE 1: PRE-MAIN TASK EXERCISES (EMAIL + COMPREHENSION + VOCAB + PHRASES)
+// ============================================================================
+function renderPhase1() {
+  const wordCount = countWords(INITIAL_EMAIL.body);
+  const compCount = Object.keys(state.compAnswers).length;
+  const vocabCount = Object.keys(state.vocabMatches).length;
+  const pfCount = Object.keys(state.phraseFuncAnswers).length;
+  const allReady =
+    compCount === COMPREHENSION_QUESTIONS.length &&
+    vocabCount === VOCAB_MATCH_ITEMS.length &&
+    pfCount === PHRASE_FUNCTION_ITEMS.length;
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Scenario & European Team Banner -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amberlight text-ambercoat font-semibold text-xs uppercase tracking-wider mb-1">
+              A2/B1 Business English Simulation &bull; VeroCoat Europe
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slatebrand">
+              Chairing an International Paint &amp; Varnish Sales Meeting
+            </h2>
+          </div>
+          <div class="bg-canvas border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs max-w-xs">
+            <div class="font-semibold text-slatebrand flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-ambercoat"></span>
+              Active Meeting Context (${state.activeModifier.code})
+            </div>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">${state.activeModifier.note}</p>
+          </div>
+        </div>
+
+        <!-- 5 European Attendees Strip -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+            Your European Meeting Attendees (5 Countries)
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${MEETING_ATTENDEES.map(p => `
+              <div class="rounded-xl p-2.5 border ${p.badgeCls} text-xs">
+                <div class="font-bold">${p.name}</div>
+                <div class="text-[11px] font-semibold opacity-80">${p.role} &bull; ${p.location}</div>
+                <p class="text-[11px] mt-1 opacity-90 leading-snug">${p.profile}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming Email Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-mist/80 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5 text-xs">
+            <div><span class="font-semibold text-slate-500">From:</span> <span class="font-semibold text-slatebrand">${INITIAL_EMAIL.from}</span></div>
+            <div><span class="font-semibold text-slate-500">Subject:</span> <span class="font-medium text-slate-800">${INITIAL_EMAIL.subject}</span></div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs border border-emerald-200">
+            A2/B1 Text: ${wordCount} words
+          </span>
+        </div>
+        <div class="p-5 sm:p-6 bg-white">
+          <div class="max-w-none text-sm sm:text-[15px] leading-relaxed whitespace-pre-line text-slate-800">${INITIAL_EMAIL.body}</div>
+        </div>
+      </div>
+
+      <!-- Pre-Main Task Exercises Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Exercise 1: Reading Comprehension -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Pre-Task 1: Situation Check</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${compCount} / ${COMPREHENSION_QUESTIONS.length}
+            </span>
+          </div>
+          <div class="space-y-4 flex-1">
+            ${COMPREHENSION_QUESTIONS.map((q, qIdx) => {
+              const userAns = state.compAnswers[q.id];
+              const isAnswered = userAns !== undefined;
+              return `
+                <div class="p-3.5 rounded-xl bg-canvas border border-slate-200/80 space-y-2">
+                  <p class="text-xs sm:text-sm font-semibold text-slatebrand">${qIdx + 1}. ${q.question}</p>
+                  <div class="space-y-1.5">
+                    ${q.options.map((opt, oIdx) => {
+                      let btnClass = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                      if (isAnswered) {
+                        if (oIdx === q.correctIndex) {
+                          btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium";
+                        } else if (oIdx === userAns) {
+                          btnClass = "bg-rose-50 border-rose-400 text-rose-900";
+                        } else {
+                          btnClass = "bg-white/60 border-slate-200 text-slate-400";
+                        }
+                      }
+                      return `
+                        <button type="button" data-comp-id="${q.id}" data-opt-idx="${oIdx}"
+                          class="comp-opt-btn w-full text-left p-2.5 rounded-lg border text-xs transition flex items-start gap-2 ${btnClass}">
+                          <span class="font-bold mt-0.5">${String.fromCharCode(65 + oIdx)}.</span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                  ${isAnswered ? `
+                    <div class="text-xs p-2 rounded-lg ${userAns === q.correctIndex ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/70 text-amber-950'}">
+                      <strong>${userAns === q.correctIndex ? 'Correct:' : 'Note:'}</strong> ${q.explanation}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Exercise 2: Meeting & Coatings Vocabulary Match -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Pre-Task 2: Key Vocabulary Match</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${vocabCount} / ${VOCAB_MATCH_ITEMS.length}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">
+            Click a <strong>word</strong> on the left, then click its <strong>meaning</strong> on the right.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Terms</div>
+              ${VOCAB_MATCH_ITEMS.map(item => {
+                const isMatched = Boolean(state.vocabMatches[item.id]);
+                const isSelected = state.selectedVocabTerm === item.id;
+                let cls = "bg-canvas hover:bg-amberlight/60 border-slate-200 text-slatebrand";
+                if (isMatched) cls = "bg-emerald-50 border-emerald-500 text-emerald-900";
+                else if (isSelected) cls = "bg-slatebrand text-white border-slatebrand ring-2 ring-ambercoat";
+                return `
+                  <button type="button" data-term-id="${item.id}" ${isMatched ? "disabled" : ""}
+                    class="vocab-term-btn w-full text-left p-2.5 rounded-xl border text-xs font-semibold transition flex items-center justify-between ${cls}">
+                    <span>${item.term}</span>
+                    ${isMatched ? '<span class="text-emerald-600 font-bold">&#10003;</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Meanings</div>
+              ${state.shuffledVocabDefs.map((defText, idx) => {
+                const matchedEntry = Object.entries(state.vocabMatches).find(([_, d]) => d === defText);
+                const isUsed = Boolean(matchedEntry);
+                let cls = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                if (isUsed) cls = "bg-emerald-50/70 border-emerald-300 text-emerald-800 opacity-75";
+                else if (state.selectedVocabTerm) cls = "bg-white hover:border-ambercoat hover:bg-amberlight/30 border-slate-300 text-slate-800 cursor-pointer";
+                return `
+                  <button type="button" data-def-idx="${idx}" ${isUsed ? "disabled" : ""}
+                    class="vocab-def-btn w-full text-left p-2.5 rounded-xl border text-[11px] leading-snug transition ${cls}">
+                    ${defText}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+          <div id="vocab-status-msg" class="mt-3 text-xs text-slate-500 min-h-[18px]"></div>
+        </div>
+      </div>
+
+      <!-- Pre-Task 3: Meeting Phrases Function Review -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Pre-Task 3: Review Useful Meeting Phrases</h3>
+            <p class="text-xs text-slate-500">Choose what each phrase is used for during an international meeting.</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+            ${pfCount} / ${PHRASE_FUNCTION_ITEMS.length}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${PHRASE_FUNCTION_ITEMS.map((item, idx) => {
+            const chosen = state.phraseFuncAnswers[item.id];
+            const answered = chosen !== undefined;
+            return `
+              <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 space-y-2">
+                <p class="text-xs sm:text-sm font-semibold text-slatebrand italic">${idx + 1}. ${item.phrase}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.options.map((opt, oIdx) => {
+                    let cls = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                    if (answered) {
+                      if (oIdx === item.correctIndex) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                      else if (oIdx === chosen) cls = "bg-rose-50 border-rose-400 text-rose-900";
+                      else cls = "bg-white/60 border-slate-200 text-slate-400";
+                    }
+                    return `
+                      <button type="button" data-pf-id="${item.id}" data-pf-idx="${oIdx}"
+                        class="pf-opt-btn px-3 py-1.5 rounded-lg border text-xs transition ${cls}">
+                        ${opt}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <!-- Proceed Banner to Phase 2 -->
+      <div class="bg-slatebrand text-white rounded-2xl p-5 sm:p-6 shadow-md border border-ambercoat/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-ambercoat/25 border border-ambercoat/50 text-amber-200 text-xs font-semibold">
+              Ready for Step 2: Pre-Meeting Preparation
+            </span>
+            <h3 class="font-heading text-xl font-bold">Prepare Your Invitation &amp; Agenda</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Before Friday's video call starts, how you prepare the invitation, time zones, and visual documents will decide whether the meeting runs smoothly or turns chaotic.
+            </p>
+          </div>
+          <div class="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
+            <button id="btn-to-phase2" type="button"
+              class="px-5 py-3 rounded-xl font-semibold text-sm transition shadow-lg flex items-center justify-center gap-2 ${allReady ? 'bg-ambercoat hover:bg-amber-600 text-white cursor-pointer' : 'bg-white/15 hover:bg-white/25 text-amber-100 border border-white/20'}">
+              <span>Choose Pre-Meeting Setup</span>
+              <span>&rarr;</span>
+            </button>
+            <span class="text-[11px] text-slate-300 text-center sm:text-right">
+              ${allReady ? 'All 3 pre-task reviews complete!' : 'Complete the 3 warm-up tasks above (or continue now)'}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachPhase1Events() {
+  document.querySelectorAll(".comp-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const compId = btn.getAttribute("data-comp-id");
+      const optIdx = parseInt(btn.getAttribute("data-opt-idx"), 10);
+      state.compAnswers[compId] = optIdx;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".vocab-term-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const termId = btn.getAttribute("data-term-id");
+      state.selectedVocabTerm = state.selectedVocabTerm === termId ? null : termId;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".vocab-def-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const defIdx = parseInt(btn.getAttribute("data-def-idx"), 10);
+      const chosenDef = state.shuffledVocabDefs[defIdx];
+      const statusEl = document.getElementById("vocab-status-msg");
+
+      if (!state.selectedVocabTerm) {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-ambercoat font-semibold">Click a word on the left first, then click its meaning.</span>`;
+        }
+        return;
+      }
+
+      const targetItem = VOCAB_MATCH_ITEMS.find(item => item.id === state.selectedVocabTerm);
+      if (targetItem && targetItem.correctDef === chosenDef) {
+        state.vocabMatches[targetItem.id] = chosenDef;
+        state.selectedVocabTerm = null;
+        render();
+      } else {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Not a match for "${targetItem.term}" — check the Meeting Phrasebook or try another meaning!</span>`;
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll(".pf-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pfId = btn.getAttribute("data-pf-id");
+      const pfIdx = parseInt(btn.getAttribute("data-pf-idx"), 10);
+      state.phraseFuncAnswers[pfId] = pfIdx;
+      render();
+    });
+  });
+
+  const btnPhase2 = document.getElementById("btn-to-phase2");
+  if (btnPhase2) {
+    btnPhase2.addEventListener("click", () => {
+      state.phase = "phase2";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// PHASE 2: PRE-MEETING PREPARATION DECISION (4 SHUFFLED OPTIONS)
+// ============================================================================
+function renderPhase2() {
+  return `
+    <div class="space-y-6 fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-slatebrand text-white text-xs font-semibold">
+            Phase 2 &bull; Pre-Meeting Organization
+          </span>
+          <span class="text-xs font-mono text-slate-500">
+            Options shuffled (Run #${state.seed})
+          </span>
+        </div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slatebrand">
+          How Will You Prepare Friday's Meeting?
+        </h2>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+          Read the <strong>four pre-meeting email options</strong> below. One cancels the meeting, while the other three lead into <strong>three different 12-stage chronological paths</strong> covering pre-meeting checks, the live video call, and post-meeting follow-up.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        ${state.shuffledEmails.map((emailOpt, idx) => {
+          const isSelected = state.selectedEmail && state.selectedEmail.id === emailOpt.id;
+          let cardBorder = "border-slate-200 hover:border-ambercoat/70 bg-white";
+          if (isSelected) {
+            cardBorder = "border-slatebrand ring-2 ring-ambercoat bg-amberlight/20";
+          } else if (state.emailFeedbackShown) {
+            cardBorder = "border-slate-200 opacity-60 bg-white";
+          }
+
+          return `
+            <div class="rounded-2xl border p-5 shadow-sm transition flex flex-col justify-between ${cardBorder}">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-mist text-slatebrand font-bold text-xs">
+                    Pre-Meeting Option ${String.fromCharCode(65 + idx)}
+                  </span>
+                  ${state.emailFeedbackShown && isSelected ? `
+                    <span class="px-2.5 py-1 rounded-full bg-slatebrand text-amber-200 font-semibold text-xs">
+                      +${emailOpt.points} pts
+                    </span>
+                  ` : `
+                    <span class="text-[11px] text-slate-400 font-medium">Compare &amp; Choose</span>
+                  `}
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Email Subject:</div>
+                <div class="text-xs sm:text-sm font-bold text-slatebrand mb-3 pb-2 border-b border-slate-100">
+                  ${emailOpt.subject}
+                </div>
+                <div class="text-xs text-slate-700 whitespace-pre-line leading-relaxed bg-canvas p-3.5 rounded-xl border border-slate-200/70 max-h-64 overflow-y-auto">${emailOpt.body}</div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <button type="button" data-email-id="${emailOpt.id}" ${state.emailFeedbackShown ? "disabled" : ""}
+                  class="select-email-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition ${isSelected ? 'bg-slatebrand text-white' : 'bg-mist hover:bg-slatebrand hover:text-white text-slatebrand'}">
+                  ${isSelected ? 'Selected Setup &#10003;' : `Choose Option ${String.fromCharCode(65 + idx)}`}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      ${state.emailFeedbackShown && state.selectedEmail ? `
+        <div class="bg-slatebrand text-white rounded-2xl p-6 shadow-xl border-2 border-ambercoat fade-in space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Pre-Meeting Feedback</span>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold mt-0.5">${state.selectedEmail.feedbackTitle}</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-ambercoat text-white font-bold text-sm">
+              +${state.selectedEmail.points} Points
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <div class="font-bold text-amber-200 mb-1">Meeting Organization</div>
+              <p class="text-slate-100 leading-relaxed">${state.selectedEmail.orgNote}</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <div class="font-bold text-amber-200 mb-1">Accent &amp; Clarity Support</div>
+              <p class="text-slate-100 leading-relaxed">${state.selectedEmail.commNote}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btn-start-path" type="button"
+              class="px-6 py-3 rounded-xl bg-ambercoat hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2">
+              <span>${state.selectedEmail.pathKey === 'refusal' ? 'Go to Post-Task Review' : 'Enter Friday\'s 12-Stage Chronology'}</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function attachPhase2Events() {
+  document.querySelectorAll(".select-email-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (state.emailFeedbackShown) return;
+      const emailId = btn.getAttribute("data-email-id");
+      const chosen = state.shuffledEmails.find(e => e.id === emailId);
+      if (!chosen) return;
+
+      state.selectedEmail = chosen;
+      state.emailFeedbackShown = true;
+      state.pathKey = chosen.pathKey;
+      state.score = chosen.points;
+      state.history.push({
+        stageLabel: "Phase 2: Pre-Meeting Setup",
+        choiceLabel: chosen.tag,
+        points: chosen.points,
+        phrases: ["Agenda", "Time Zones (CET/GMT)"]
+      });
+
+      render();
+    });
+  });
+
+  const btnStartPath = document.getElementById("btn-start-path");
+  if (btnStartPath) {
+    btnStartPath.addEventListener("click", () => {
+      if (state.pathKey === "refusal") {
+        state.phase = "outcome";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      state.phase = "phase3";
+      state.stageIndex = 0;
+      state.selectedChoice = null;
+      state.lastConsequence = `Friday morning arrives after your "${state.selectedEmail.tag}" setup.`;
+      loadStageChoices();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+function loadStageChoices() {
+  const pathStages = PATH_SCENARIOS[state.pathKey];
+  const currentStage = pathStages[state.stageIndex];
+  state.shuffledChoices = fisherYatesShuffle(currentStage.choices);
+}
+
+// ============================================================================
+// PHASE 3: 12 CHRONOLOGICAL SCENARIOS (PRE-MEETING -> MEETING -> FOLLOW-UP)
+// ============================================================================
+function renderPhase3() {
+  const pathStages = PATH_SCENARIOS[state.pathKey];
+  const stage = pathStages[state.stageIndex];
+
+  const pathBadgeMap = {
+    path1: { label: "Track A: Structured Chairing", cls: "bg-emerald-100 text-emerald-900 border-emerald-300" },
+    path2: { label: "Track B: Improvised Chairing", cls: "bg-sky-100 text-sky-900 border-sky-300" },
+    path3: { label: "Track C: Recovery Track", cls: "bg-amber-100 text-amber-900 border-amber-300" }
+  };
+  const badge = pathBadgeMap[state.pathKey];
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Chronology Link Banner -->
+      ${state.lastConsequence ? `
+        <div class="bg-mist border-l-4 border-ambercoat rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 shadow-sm">
+          <span class="font-bold text-ambercoat uppercase tracking-wider shrink-0 mt-0.5">What Happened Next:</span>
+          <span>${state.lastConsequence}</span>
+        </div>
+      ` : ""}
+
+      <!-- Main Scenario Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-slatebrand text-white font-bold text-xs">
+              Stage ${stage.stageNum} of 12
+            </span>
+            <span class="px-2.5 py-1 rounded-full border text-xs font-semibold ${badge.cls}">
+              ${badge.label}
+            </span>
+            <span class="text-xs font-semibold text-tealcoat bg-teallight/60 px-2.5 py-1 rounded-full">
+              ${stage.timeline}
+            </span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">
+            Choices Shuffled
+          </span>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slatebrand mb-2.5">
+            ${stage.title}
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${stage.situation}
+          </p>
+        </div>
+
+        <!-- Dual Focus Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl p-4 bg-canvas border border-slate-200/90">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slatebrand mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-ambercoat"></span>
+              Meeting Organization Goal
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${stage.chairFocus}</p>
+          </div>
+          <div class="rounded-xl p-4 bg-canvas border border-slate-200/90">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slatebrand mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-tealcoat"></span>
+              A2/B1 Language Focus
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${stage.languageFocus}</p>
+          </div>
+        </div>
+
+        <!-- Reflection / Discussion Box -->
+        <div class="rounded-xl p-4 bg-amberlight/70 border border-ambercoat/35">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+            Think Before You Choose:
+          </div>
+          <p class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">
+            ${stage.discussionPrompt}
+          </p>
+        </div>
+
+        <!-- 4 Shuffled Options -->
+        <div class="space-y-3 pt-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Choose What You Say or Do Next:
+          </div>
+          ${state.shuffledChoices.map((choice, idx) => {
+            const isChosen = state.selectedChoice === choice;
+            let btnCls = "bg-white hover:bg-canvas hover:border-ambercoat border-slate-200 text-slate-800 cursor-pointer";
+            if (state.selectedChoice) {
+              if (isChosen) {
+                btnCls = "bg-slatebrand text-white border-slatebrand ring-2 ring-ambercoat";
+              } else {
+                btnCls = "bg-slate-50 border-slate-200 text-slate-400 cursor-default";
+              }
+            }
+
+            return `
+              <button type="button" data-choice-idx="${idx}" ${state.selectedChoice ? "disabled" : ""}
+                class="stage-choice-btn w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${btnCls}">
+                <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs ${isChosen ? 'bg-ambercoat text-white' : 'bg-mist text-slatebrand'}">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span class="text-xs sm:text-sm leading-relaxed pt-0.5">${choice.label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <!-- Immediate Feedback Drawer -->
+      ${state.selectedChoice ? renderStageFeedback(state.selectedChoice, stage.stageNum) : ""}
+    </div>
+  `;
+}
+
+function renderStageFeedback(choice, stageNum) {
+  let qualityBadge = { text: "Best Practice (+10 pts)", cls: "bg-emerald-500 text-white" };
+  if (choice.points === 7) qualityBadge = { text: "Good / Practical (+7 pts)", cls: "bg-sky-500 text-white" };
+  else if (choice.points === 4) qualityBadge = { text: "Weak / Unclear (+4 pts)", cls: "bg-amber-500 text-white" };
+  else if (choice.points === 1) qualityBadge = { text: "Creates Problems (+1 pt)", cls: "bg-rose-600 text-white" };
+
+  return `
+    <div class="bg-slatebrand text-white rounded-2xl p-6 shadow-xl border-2 border-ambercoat fade-in space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Stage ${stageNum} Feedback</span>
+          <h3 class="font-heading text-xl font-bold mt-0.5">How Did That Work?</h3>
+        </div>
+        <span class="px-3.5 py-1 rounded-full font-bold text-xs sm:text-sm ${qualityBadge.cls}">
+          ${qualityBadge.text}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+          <div class="font-bold text-amber-200 mb-1">Meeting Organization &amp; Sales Impact</div>
+          <p class="text-slate-100 leading-relaxed">${choice.chairEval}</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+          <div class="font-bold text-amber-200 mb-1">English Language &amp; Clarity</div>
+          <p class="text-slate-100 leading-relaxed">${choice.langEval}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs text-slate-300 font-semibold">Key Phrases:</span>
+        ${choice.phrases.map(p => `
+          <span class="px-2.5 py-0.5 rounded-full bg-ambercoat/25 border border-ambercoat/50 text-amber-200 text-xs font-medium">
+            ${p}
+          </span>
+        `).join("")}
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button id="btn-next-stage" type="button"
+          class="px-6 py-3 rounded-xl bg-ambercoat hover:bg-amber-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2">
+          <span>${stageNum < 12 ? `Next: Stage ${stageNum + 1} of 12` : 'View Final Results & Post-Task Exercises'}</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function attachPhase3Events() {
+  document.querySelectorAll(".stage-choice-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (state.selectedChoice) return;
+      const idx = parseInt(btn.getAttribute("data-choice-idx"), 10);
+      const chosen = state.shuffledChoices[idx];
+      if (!chosen) return;
+
+      const stage = PATH_SCENARIOS[state.pathKey][state.stageIndex];
+      state.selectedChoice = chosen;
+      state.score += chosen.points;
+      state.history.push({
+        stageLabel: `Stage ${stage.stageNum}: ${stage.title}`,
+        choiceLabel: chosen.label,
+        points: chosen.points,
+        phrases: chosen.phrases
+      });
+
+      render();
+    });
+  });
+
+  const btnNext = document.getElementById("btn-next-stage");
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      state.lastConsequence = state.selectedChoice.consequence;
+      if (state.stageIndex < 11) {
+        state.stageIndex += 1;
+        state.selectedChoice = null;
+        loadStageChoices();
+      } else {
+        state.phase = "outcome";
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// PHASE 4: FINAL OUTCOME + POST-MAIN TASK MEETING LANGUAGE EXERCISES
+// ============================================================================
+function renderOutcome() {
+  let outcome = null;
+
+  if (state.pathKey === "refusal") {
+    outcome = {
+      tier: "Meeting Postponed",
+      headline: "You asked to cancel Friday's meeting and handle updates by email instead.",
+      badgeCls: "bg-slate-200 text-slate-800 border-slate-300",
+      cardAccent: "border-slate-400",
+      narrative: "Avoiding the video call saved you from handling strong English and Irish accents today, but email chains across six European offices caused delays on sample tins and lacquer prices. Try the post-task review exercises below, then start a new run to practice chairing the live call!"
+    };
+  } else if (state.score >= 108) {
+    outcome = {
+      tier: "Excellent Work",
+      headline: "The beginning of smooth European teamwork and strong new lacquer sales across all six countries.",
+      badgeCls: "bg-emerald-100 text-emerald-900 border-emerald-400",
+      cardAccent: "border-emerald-500",
+      narrative: "Martin Lindqvist and your European colleagues praised your clear chairing. By preparing a timed agenda, clarifying fast Irish and Yorkshire accents politely, keeping everyone on schedule, and sending bulleted action points the same afternoon, you prevented sample delays and helped win new furniture and industrial orders."
+    };
+  } else if (state.score >= 80) {
+    outcome = {
+      tier: "Well Done",
+      headline: "A productive European meeting that solved the main sample and pricing issues.",
+      badgeCls: "bg-blue-100 text-blue-900 border-blue-400",
+      cardAccent: "border-blue-500",
+      narrative: "Your team agreed on the new water-based lacquer curing rules, sample shipping timelines, and starter MOQs. A few small timing or clarification bumps meant one or two extra emails afterward, but overall you chaired the international group effectively."
+    };
+  } else if (state.score >= 50) {
+    outcome = {
+      tier: "Fine",
+      headline: "The meeting finished, though extra emails were needed to fix unclear points.",
+      badgeCls: "bg-amber-100 text-amber-900 border-amber-400",
+      cardAccent: "border-amber-500",
+      narrative: "Everyone appreciated getting together, but loose time management and missed clarifications on technical numbers or strong accents meant colleagues left with slightly different notes."
+    };
+  } else {
+    outcome = {
+      tier: "Poor",
+      headline: "Misunderstandings over accents, drying times, and prices caused late orders and angry complaints.",
+      badgeCls: "bg-rose-100 text-rose-900 border-rose-400",
+      cardAccent: "border-rose-600",
+      narrative: "Without a clear agenda, polite accent checks, or written action points, European branches quoted wrong prices, packed freshly lacquered panels too early, and blamed each other for missing sample tins."
+    };
+  }
+
+  const minutesDoneCount = Object.keys(state.minutesAnswers).length;
+  const politeDoneCount = Object.keys(state.politeAnswers).length;
+
+  return `
+    <div class="space-y-6 fade-in">
+      <!-- Final Verdict Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 ${outcome.cardAccent} shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="px-3.5 py-1 rounded-full border font-bold text-xs uppercase tracking-wider ${outcome.badgeCls}">
+            Result: ${outcome.tier}
+          </span>
+          <div class="text-sm font-bold text-slatebrand bg-canvas px-4 py-1.5 rounded-full border border-slate-200">
+            Score: ${state.score} / 135 pts &bull; Run #${state.seed}
+          </div>
+        </div>
+
+        <blockquote class="font-heading text-xl sm:text-2xl font-bold text-slatebrand leading-snug border-l-4 border-ambercoat pl-4">
+          “${outcome.headline}”
+        </blockquote>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          ${outcome.narrative}
+        </p>
+
+        <!-- 4 Score Tiers -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
+          <div class="p-2.5 rounded-xl border ${state.score >= 108 && state.pathKey !== 'refusal' ? 'bg-emerald-50 border-emerald-500 font-bold text-emerald-950' : 'bg-canvas border-slate-200 text-slate-500'}">
+            <div>108–135 pts</div>
+            <div class="font-semibold">Excellent Work</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score >= 80 && state.score < 108 && state.pathKey !== 'refusal' ? 'bg-blue-50 border-blue-500 font-bold text-blue-950' : 'bg-canvas border-slate-200 text-slate-500'}">
+            <div>80–107 pts</div>
+            <div class="font-semibold">Well Done</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score >= 50 && state.score < 80 && state.pathKey !== 'refusal' ? 'bg-amber-50 border-amber-500 font-bold text-amber-950' : 'bg-canvas border-slate-200 text-slate-500'}">
+            <div>50–79 pts</div>
+            <div class="font-semibold">Fine</div>
+          </div>
+          <div class="p-2.5 rounded-xl border ${state.score < 50 && state.pathKey !== 'refusal' ? 'bg-rose-50 border-rose-500 font-bold text-rose-950' : 'bg-canvas border-slate-200 text-slate-500'}">
+            <div>Below 50 pts</div>
+            <div class="font-semibold">Poor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST-MAIN TASK EXERCISES -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Post-Task 1: Meeting Minutes Email Gap-Fill -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Post-Task 1: Complete the Meeting Minutes</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${minutesDoneCount} / ${POST_TASK_MINUTES_BLANKS.length}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Choose the best word to complete each sentence from your post-meeting summary email.
+          </p>
+
+          <div class="space-y-3">
+            ${POST_TASK_MINUTES_BLANKS.map((item, idx) => {
+              const userVal = state.minutesAnswers[item.id];
+              const isCorrect = userVal === item.correct;
+              return `
+                <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 space-y-2 text-xs sm:text-sm">
+                  <p class="text-slate-800 leading-relaxed">
+                    <strong>${idx + 1}.</strong> ${item.before}
+                    <span class="inline-block px-2 py-0.5 rounded font-bold ${userVal ? (isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900') : 'bg-amberlight text-ambercoat'}">
+                      ${userVal || '______'}
+                    </span>
+                    ${item.after}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.options.map(opt => `
+                      <button type="button" data-min-id="${item.id}" data-min-val="${opt}"
+                        class="min-opt-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition ${userVal === opt ? (opt === item.correct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-700'}">
+                        ${opt}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Post-Task 2: Polite Meeting Language Upgrade -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Post-Task 2: Make It Polite &amp; Professional</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${politeDoneCount} / ${POST_TASK_POLITE_UPGRADES.length}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Replace each direct/impolite sentence with the best polite B1 meeting phrase.
+          </p>
+
+          <div class="space-y-3.5">
+            ${POST_TASK_POLITE_UPGRADES.map((item, idx) => {
+              const chosen = state.politeAnswers[item.id];
+              const answered = chosen !== undefined;
+              return `
+                <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 space-y-2">
+                  <div class="text-xs text-rose-700 font-semibold">
+                    ${idx + 1}. Too direct: ${item.blunt}
+                  </div>
+                  <div class="space-y-1.5">
+                    ${item.options.map((opt, oIdx) => {
+                      let cls = "bg-white hover:bg-slate-50 border-slate-200 text-slate-700";
+                      if (answered) {
+                        if (oIdx === item.correctIndex) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                        else if (oIdx === chosen) cls = "bg-rose-50 border-rose-400 text-rose-900";
+                        else cls = "bg-white/60 border-slate-200 text-slate-400";
+                      }
+                      return `
+                        <button type="button" data-pu-id="${item.id}" data-pu-idx="${oIdx}"
+                          class="pu-opt-btn w-full text-left p-2 rounded-lg border text-xs transition ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision Audit Log & Replay Button -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-slatebrand">Your Chronological Decision Log</h3>
+            <p class="text-xs text-slate-500">Review your choices from pre-meeting setup through follow-up.</p>
+          </div>
+          <button id="btn-play-again" type="button"
+            class="px-5 py-2.5 rounded-xl bg-slatebrand hover:bg-slatelight text-white font-semibold text-xs sm:text-sm shadow-md transition">
+            Play Again (New Shuffle &amp; Scenario Context)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1">
+          ${state.history.map(item => {
+            let ptBadge = "bg-slate-100 text-slate-700";
+            if (item.points >= 10) ptBadge = "bg-emerald-100 text-emerald-800";
+            else if (item.points >= 7) ptBadge = "bg-sky-100 text-sky-800";
+            else if (item.points >= 3) ptBadge = "bg-amber-100 text-amber-800";
+            else ptBadge = "bg-rose-100 text-rose-800";
+
+            return `
+              <div class="p-3 rounded-xl bg-canvas border border-slate-200/80 flex items-start justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-bold text-slatebrand">${item.stageLabel}</div>
+                  <p class="text-xs text-slate-600 line-clamp-2">${item.choiceLabel}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 ${ptBadge}">
+                  +${item.points} pts
+                </span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachOutcomeEvents() {
+  document.querySelectorAll(".min-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const mId = btn.getAttribute("data-min-id");
+      const val = btn.getAttribute("data-min-val");
+      state.minutesAnswers[mId] = val;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".pu-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const puId = btn.getAttribute("data-pu-id");
+      const puIdx = parseInt(btn.getAttribute("data-pu-idx"), 10);
+      state.politeAnswers[puId] = puIdx;
+      render();
+    });
+  });
+
+  const btnAgain = document.getElementById("btn-play-again");
+  if (btnAgain) {
+    btnAgain.addEventListener("click", () => {
+      initRun();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ============================================================================
+// MODAL & GLOBAL CONTROLS INITIALIZATION
+// ============================================================================
+function setupGlobalControls() {
+  const phraseGrid = document.getElementById("phrasebook-grid");
+  if (phraseGrid) {
+    phraseGrid.innerHTML = MEETING_PHRASEBOOK.map(cat => `
+      <div class="p-3 rounded-xl bg-white border border-slate-200">
+        <div class="font-bold text-slatebrand mb-1.5">${cat.category}</div>
+        <ul class="list-disc pl-4 space-y-1 text-slate-700">
+          ${cat.phrases.map(p => `<li><em>"${p}"</em></li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+  }
+
+  const glossaryGrid = document.getElementById("glossary-grid");
+  if (glossaryGrid) {
+    glossaryGrid.innerHTML = GLOSSARY_TERMS.map(g => `
+      <div class="p-3 rounded-xl bg-canvas border border-slate-200">
+        <div class="font-bold text-slatebrand text-xs sm:text-sm">${g.term}</div>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${g.def}</p>
+      </div>
+    `).join("");
+  }
+
+  const guideModal = document.getElementById("guide-modal");
+  document.getElementById("btn-guide").addEventListener("click", () => {
+    guideModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-close-guide").addEventListener("click", () => {
+    guideModal.classList.add("hidden");
+  });
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) guideModal.classList.add("hidden");
+  });
+
+  const confirmModal = document.getElementById("confirm-modal");
+  document.getElementById("btn-reshuffle").addEventListener("click", () => {
+    confirmModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+  });
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+    confirmModal.classList.add("hidden");
+    initRun();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  setupGlobalControls();
+  initRun();
+});
+</script>
+</body>
+</html>
