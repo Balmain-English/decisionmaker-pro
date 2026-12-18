@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Food Plant Safety Training Pack (A2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --grey: #1e272e;
+        --grey-soft: #2f3b45;
+        --orange: #d35400;
+        --orange-light: #fdf0e6;
+        --blue: #2980b9;
+        --blue-light: #eaf4fb;
+        --green: #27ae60;
+        --green-light: #e6fffa;
+        --red: #c0392b;
+        --red-light: #fff5f5;
+        --amber: #b7791f;
+        --amber-light: #fefcbf;
+        --border: #cbd5e0;
+        --text: #2c3e50;
+        --muted: #4a5568;
+        --bg: #f4f6f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding-bottom: 3rem;
+    }
+
+    /* Header */
+    header {
+        background: var(--grey);
+        color: #fff;
+        padding: 1rem 1.5rem;
+        border-bottom: 5px solid var(--orange);
+    }
+    .header-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    header h1 {
+        font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-transform: uppercase;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+    }
+    .header-sub {
+        font-size: 0.85rem;
+        color: #cbd5e0;
+        margin-top: 0.15rem;
+    }
+    .score-pill {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.22);
+        padding: 0.4rem 0.85rem;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        white-space: nowrap;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+    .nav-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        overflow-x: auto;
+        gap: 0.25rem;
+        padding: 0.4rem 0.75rem;
+        scrollbar-width: thin;
+    }
+    .tab-btn {
+        background: transparent;
+        border: 2px solid transparent;
+        color: var(--muted);
+        padding: 0.55rem 0.85rem;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #edf2f7; color: var(--grey); }
+    .tab-btn.active {
+        background: var(--grey);
+        color: #fff;
+    }
+    .tab-badge {
+        font-size: 0.75rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: var(--grey);
+        font-weight: 700;
+    }
+    .tab-btn.active .tab-badge {
+        background: var(--orange);
+        color: #fff;
+    }
+
+    /* Container & Panels */
+    .container { max-width: 960px; margin: 1.75rem auto; padding: 0 1rem; }
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+
+    .card {
+        background: #fff;
+        padding: 1.75rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        margin-bottom: 1.25rem;
+    }
+    .sim-screen { display: none; }
+    .sim-screen.active { display: block; }
+
+    h2 { color: var(--grey); margin-bottom: 0.75rem; font-size: 1.35rem; }
+    h3 { color: var(--grey); margin-bottom: 0.5rem; font-size: 1.08rem; }
+    p { margin-bottom: 0.9rem; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+
+    .eyebrow {
+        font-family: 'Roboto Mono', ui-monospace, monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--orange);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    .level-tag {
+        display: inline-block;
+        background: var(--blue-light);
+        color: var(--blue);
+        border: 1px solid #bee3f8;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        margin-bottom: 0.6rem;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+        background: #e2e8f0;
+        border-radius: 999px;
+        height: 10px;
+        overflow: hidden;
+        margin: 0.65rem 0 1.2rem 0;
+    }
+    .progress-fill {
+        background: var(--orange);
+        height: 100%;
+        width: 0%;
+        transition: width 0.25s ease;
+    }
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.blue { background: var(--blue); }
+
+    /* Buttons & Choices */
+    .choices-grid { display: grid; gap: 0.75rem; margin: 1.2rem 0; }
+    .choice-btn {
+        background: #fff;
+        border: 2px solid var(--border);
+        padding: 0.95rem 1.05rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 600;
+        text-align: left;
+        color: #2d3748;
+        transition: all 0.15s ease;
+        line-height: 1.45;
+    }
+    .choice-btn:hover:not(:disabled) {
+        border-color: var(--blue);
+        background: #f7fafc;
+    }
+    .choice-btn:disabled { opacity: 0.72; cursor: not-allowed; }
+    .choice-btn.selected-correct {
+        border-color: var(--green);
+        background: var(--green-light);
+        color: #14532d;
+        opacity: 1;
+    }
+    .choice-btn.selected-wrong {
+        border-color: var(--red);
+        background: var(--red-light);
+        color: #7f1d1d;
+        opacity: 1;
+    }
+
+    .btn-primary, .btn-secondary, .btn-danger, .btn-success {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.82rem 1.4rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+    .btn-primary { background: var(--grey); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--grey); border: 2px solid var(--border); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-orange {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.82rem 1.4rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        background: var(--orange);
+        color: #fff;
+    }
+    .btn-primary:hover, .btn-secondary:hover, .btn-danger:hover, .btn-success:hover, .btn-orange:hover {
+        opacity: 0.92;
+    }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem; }
+
+    /* Feedback Boxes */
+    .feedback {
+        padding: 1.25rem;
+        border-radius: 6px;
+        margin-top: 1.15rem;
+        display: none;
+    }
+    .feedback.show { display: block; }
+    .fb-good { background: var(--green-light); border-left: 5px solid var(--green); }
+    .fb-bad { background: var(--red-light); border-left: 5px solid var(--red); }
+    .fb-info { background: var(--blue-light); border-left: 5px solid var(--blue); }
+
+    .advice-box {
+        margin-top: 0.85rem;
+        padding: 0.75rem 1rem;
+        background: var(--orange-light);
+        border-left: 4px solid var(--orange);
+        border-radius: 4px;
+        font-size: 0.92rem;
+        color: #5c2b0a;
+    }
+    .discussion-box {
+        margin-top: 0.85rem;
+        padding: 0.85rem 1rem;
+        background: #edf2f7;
+        border-radius: 6px;
+        border-left: 4px solid var(--blue);
+        font-style: italic;
+        color: #2d3748;
+    }
+
+    .emergency-badge {
+        background: var(--red);
+        color: #fff;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.82rem;
+        font-weight: 800;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.03em;
+    }
+
+    .vpill {
+        display: inline-block;
+        background: #e2e8f0;
+        color: #2d3748;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        margin: 3px;
+        font-weight: 600;
+    }
+
+    /* Warm-Up Overview Grid */
+    .steps-overview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.65rem;
+        margin: 1rem 0 1.25rem 0;
+    }
+    .mini-step {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.85rem;
+    }
+    .mini-step strong { display: block; color: var(--grey); margin-bottom: 0.15rem; }
+
+    .quiz-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--grey);
+    }
+    .cat-badge {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .cat-safety { background: var(--orange-light); color: var(--orange); }
+    .cat-firstaid { background: #fde8e8; color: var(--red); }
+
+    .review-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
+    .review-item {
+        padding: 0.85rem 1rem;
+        border-radius: 6px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--red);
+        font-size: 0.9rem;
+    }
+    .review-item.ok { border-left-color: var(--green); }
+
+    /* Vocabulary Test */
+    .vocab-section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .pts-pill {
+        background: var(--grey);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+    }
+
+    .def-bank {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 0.9rem 1.05rem;
+        margin-bottom: 1rem;
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.9rem;
+    }
+    .match-row {
+        display: grid;
+        grid-template-columns: minmax(170px, 1fr) 2fr;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        margin-bottom: 0.55rem;
+        background: #fff;
+    }
+    .match-row.correct { border-color: var(--green); background: var(--green-light); }
+    .match-row.wrong { border-color: var(--red); background: var(--red-light); }
+    .match-word { font-weight: 700; color: var(--grey); }
+    .match-select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border: 1.5px solid var(--border);
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        background: #fff;
+        color: var(--text);
+    }
+    .item-fb {
+        grid-column: 1 / -1;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin-top: 0.2rem;
+    }
+    .item-fb.good { color: #166534; }
+    .item-fb.bad { color: #991b1b; }
+
+    .mcq-item {
+        padding: 0.9rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+        background: #fff;
+    }
+    .mcq-item.correct { border-color: var(--green); background: var(--green-light); }
+    .mcq-item.wrong { border-color: var(--red); background: var(--red-light); }
+    .mcq-q { font-weight: 700; color: var(--grey); margin-bottom: 0.55rem; font-size: 0.95rem; }
+    .mcq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.5rem; }
+    .mcq-label {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid #cbd5e0;
+        border-radius: 5px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    .mcq-label:hover { border-color: var(--blue); }
+
+    /* Drag and Drop */
+    .dnd-block {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1.1rem;
+        margin-bottom: 1.1rem;
+    }
+    .word-bank {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        min-height: 46px;
+        padding: 0.6rem;
+        background: #fff;
+        border: 2px dashed #cbd5e0;
+        border-radius: 6px;
+        margin: 0.65rem 0 1rem 0;
+        align-items: center;
+    }
+    .word-bank.drag-over { border-color: var(--blue); background: var(--blue-light); }
+    .drag-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.42rem 0.9rem;
+        background: var(--grey);
+        color: #fff;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: grab;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .drag-chip:hover { background: var(--blue); }
+    .drag-chip.dragging { opacity: 0.5; transform: scale(0.96); }
+    .drag-chip.selected { background: var(--orange); box-shadow: 0 0 0 3px rgba(211,84,0,0.28); }
+    .cloze-text {
+        font-size: 1.02rem;
+        line-height: 2.15;
+        color: var(--text);
+    }
+    .drop-zone {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 118px;
+        min-height: 34px;
+        padding: 0 0.4rem;
+        margin: 0 0.2rem;
+        border: 2px dashed var(--blue);
+        border-radius: 6px;
+        background: #fff;
+        vertical-align: middle;
+        font-weight: 700;
+        color: var(--blue);
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .drop-zone.drag-over { background: var(--blue-light); border-style: solid; }
+    .drop-zone.filled { border-style: solid; border-color: var(--grey); padding: 2px; background: #edf2f7; }
+    .drop-zone.correct { border-color: var(--green); background: var(--green-light); }
+    .drop-zone.wrong { border-color: var(--red); background: var(--red-light); }
+    .drop-zone .drag-chip { margin: 0; font-size: 0.86rem; padding: 0.26rem 0.72rem; }
+    .bank-hint { font-size: 0.82rem; color: #718096; font-style: italic; }
+
+    /* Email View */
+    .email-frame {
+        border: 1px solid #cbd5e0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .email-header {
+        background: #f1f5f9;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #cbd5e0;
+        font-size: 0.92rem;
+        display: grid;
+        gap: 0.3rem;
+    }
+    .email-header span.lbl { font-weight: 700; color: var(--grey); display: inline-block; width: 72px; }
+    .email-body {
+        padding: 1.4rem 1.35rem;
+        font-size: 0.97rem;
+        line-height: 1.65;
+        color: #2d3748;
+    }
+    .email-body h4 {
+        color: var(--grey);
+        margin: 1.1rem 0 0.35rem 0;
+        font-size: 1rem;
+        border-left: 3px solid var(--orange);
+        padding-left: 0.55rem;
+    }
+    .email-body ul {
+        margin: 0.25rem 0 0.65rem 1.35rem;
+        display: grid;
+        gap: 0.35rem;
+    }
+    .adv-hl { transition: background 0.15s ease; }
+    .show-advice .adv-hl.strong {
+        background: #fed7d7;
+        color: #742a2a;
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-weight: 700;
+    }
+    .show-advice .adv-hl.polite {
+        background: #fefcbf;
+        color: #744210;
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-weight: 700;
+    }
+    .hl-legend {
+        display: none;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        margin-top: 0.6rem;
+        padding: 0.55rem 0.85rem;
+        background: #f8fafc;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+    }
+    .hl-legend.show { display: flex; }
+
+    .phrase-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.6rem;
+        font-size: 0.9rem;
+    }
+    .phrase-table th, .phrase-table td {
+        border: 1px solid #e2e8f0;
+        padding: 0.6rem 0.75rem;
+        text-align: left;
+    }
+    .phrase-table th {
+        background: var(--grey);
+        color: #fff;
+        font-weight: 700;
+    }
+
+    /* Report */
+    .report-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.85rem;
+        margin: 1rem 0;
+    }
+    .stat-tile {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid var(--grey);
+        border-radius: 6px;
+        padding: 1rem;
+    }
+    .stat-tile.orange { border-top-color: var(--orange); }
+    .stat-tile.blue { border-top-color: var(--blue); }
+    .stat-tile.green { border-top-color: var(--green); }
+    .stat-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--grey); margin: 0.25rem 0; }
+    .stat-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.85rem;
+        margin-bottom: 0.9rem;
+    }
+    .field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--grey);
+        margin-bottom: 0.3rem;
+    }
+    .field input, .field select, .field textarea {
+        width: 100%;
+        padding: 0.58rem 0.72rem;
+        border: 1.5px solid var(--border);
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 0.93rem;
+        color: var(--text);
+        background: #fff;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+        outline: none;
+        border-color: var(--blue);
+    }
+
+    .checklist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.45rem;
+        margin-top: 0.5rem;
+    }
+    .check-item {
+        font-size: 0.88rem;
+        padding: 0.45rem 0.65rem;
+        border-radius: 5px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+    .check-item.done { background: var(--green-light); border-color: var(--green); color: #14532d; font-weight: 600; }
+
+    .toast {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        background: var(--grey);
+        color: #fff;
+        padding: 0.75rem 1.15rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+        header h1 { font-size: 1.05rem; }
+        .card { padding: 1.2rem; }
+        .match-row { grid-template-columns: 1fr; gap: 0.4rem; }
+    }
+
+    /* Clean Print Styles */
+    @media print {
+        body { background: #fff; padding: 0; }
+        .nav-bar, .no-print, .toast { display: none !important; }
+        header { border-bottom: 3px solid var(--orange); background: var(--grey) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .container { margin: 0.5rem auto; max-width: 100%; }
+        .card { box-shadow: none; border: 1px solid #cbd5e0; break-inside: avoid; }
+        .module-panel { display: none !important; }
+        .module-panel.active { display: block !important; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Pet Food Plant Safety Training Pack</h1>
+            <div class="header-sub">CEFR A2 English • Technician Safety, First Aid &amp; Advising Coworkers</div>
+        </div>
+        <div class="score-pill">Total: <span id="globalScore">0</span> / 76 pts</div>
+    </div>
+</header>
+
+<nav class="nav-bar no-print" aria-label="Training modules">
+    <div class="nav-inner">
+        <button class="tab-btn active" data-tab="warmup" onclick="switchTab('warmup')">
+            1. Warm-Up Quiz <span class="tab-badge" id="badge-warmup">0/20</span>
+        </button>
+        <button class="tab-btn" data-tab="sim" onclick="switchTab('sim')">
+            2. Safety Simulator <span class="tab-badge" id="badge-sim">0/36</span>
+        </button>
+        <button class="tab-btn" data-tab="vocab" onclick="switchTab('vocab')">
+            3. Vocab Test <span class="tab-badge" id="badge-vocab">0/20</span>
+        </button>
+        <button class="tab-btn" data-tab="email" onclick="switchTab('email')">
+            4. Safety Email
+        </button>
+        <button class="tab-btn" data-tab="report" onclick="switchTab('report')">
+            5. Report <span class="tab-badge" id="badge-report">View</span>
+        </button>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ==================== MODULE 1: WARM-UP QUIZ (20) ==================== -->
+    <section class="module-panel active" id="panel-warmup">
+        <div class="card" id="wu-start">
+            <span class="level-tag">CEFR A2 • Module 1 of 5</span>
+            <h2>Warm-Up: 20-Question Safety &amp; First Aid Quiz</h2>
+            <p>Welcome to <strong>Paws &amp; Grain Pet Food Plant</strong>! You work as a plant technician on the production, packaging, and warehouse lines. Before your shift simulator starts, test your basic safety and first aid knowledge.</p>
+            <div class="steps-overview">
+                <div class="mini-step"><strong>1. Warm-Up Quiz</strong>20 safety &amp; first aid questions (20 pts)</div>
+                <div class="mini-step"><strong>2. Safety Simulator</strong>12 branching shift scenarios (36 pts)</div>
+                <div class="mini-step"><strong>3. Vocabulary Test</strong>Match, MCQ &amp; drag-drop (20 pts)</div>
+                <div class="mini-step"><strong>4. Safety Email</strong>Read &amp; study advice phrases</div>
+                <div class="mini-step"><strong>5. Simple Report</strong>Score summary &amp; incident form</div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-orange" onclick="startWarmup()">Start 20-Question Warm-Up →</button>
+                <button class="btn-secondary" onclick="switchTab('sim')">Skip to Safety Simulator</button>
+            </div>
+        </div>
+
+        <div class="card" id="wu-game" style="display:none;">
+            <div class="quiz-meta">
+                <span id="wu-counter">Question 1 of 20</span>
+                <span id="wu-cat" class="cat-badge cat-safety">Plant Safety</span>
+                <span>Quiz Score: <strong id="wu-score-live">0</strong> / 20</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" id="wu-progress"></div></div>
+            <h2 id="wu-question" style="font-size:1.2rem;"></h2>
+            <div class="choices-grid" id="wu-choices"></div>
+
+            <div class="feedback" id="wu-feedback">
+                <strong id="wu-fb-label"></strong>
+                <p id="wu-fb-text" style="margin:0.4rem 0 0 0;"></p>
+                <div class="advice-box">
+                    <strong>Advice to remember:</strong> <span id="wu-fb-advice"></span>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-primary btn-block" id="wu-next-btn" style="display:none;" onclick="nextWarmup()">Next Question →</button>
+            </div>
+        </div>
+
+        <div class="card" id="wu-end" style="display:none;">
+            <span class="eyebrow">Warm-Up Complete</span>
+            <h2>Safety &amp; First Aid Quiz Results</h2>
+            <div id="wu-final-score" style="font-size:1.55rem; font-weight:800; margin:0.65rem 0; color:var(--grey);"></div>
+            <p id="wu-final-msg"></p>
+            <div class="btn-row">
+                <button class="btn-orange" onclick="switchTab('sim')">Continue to Module 2: Safety Simulator →</button>
+                <button class="btn-secondary" onclick="restartWarmup()">Retake 20-Question Quiz</button>
+            </div>
+            <div id="wu-review-wrap" style="margin-top:1.5rem; border-top:1px solid #e2e8f0; padding-top:1rem;">
+                <h3>Question Review</h3>
+                <div class="review-list" id="wu-review-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODULE 2: SAFETY SIMULATOR ==================== -->
+    <section class="module-panel" id="panel-sim">
+        <div class="card sim-screen active" id="sim-start">
+            <span class="level-tag">CEFR A2 • Module 2 of 5</span>
+            <h2>Pet Food Plant Technician Shift Simulator</h2>
+            <p>You are a technician at <strong>Paws &amp; Grain Pet Food Plant</strong>. During your shift, you work near mixing machines, hot steam pipes, oil coating lines, conveyor belts, cleaning chemicals, and forklifts.</p>
+            <p>Choose the safest action in each situation and give good advice to your coworkers. There are <strong>12 scenarios</strong> along your path (including <strong>2 emergency situations</strong>). A very dangerous choice in an emergency ends your shift early — read carefully!</p>
+            <div class="feedback fb-info show" style="margin:1rem 0 1.25rem 0;">
+                <strong>How scoring works (Max: 36 points):</strong>
+                <ul style="margin:0.4rem 0 0 1.2rem; font-size:0.92rem; color:#2d3748;">
+                    <li><strong>+3 points:</strong> Best, safest action and clear advice.</li>
+                    <li><strong>+2 points:</strong> Good action, safe but missing one small step.</li>
+                    <li><strong>+1 point:</strong> Risky shortcut — you continue, but learn the better way.</li>
+                    <li><strong>-1 point:</strong> Unsafe mistake — you must try again on that step.</li>
+                </ul>
+            </div>
+            <button class="btn-primary btn-block" onclick="startSim()">Start Shift Simulator →</button>
+        </div>
+
+        <div class="card sim-screen" id="sim-game">
+            <div class="quiz-meta" style="margin-bottom:0.5rem;">
+                <span id="sim-step-counter">Scenario 1</span>
+                <span>Simulator Score: <strong id="sim-score-live">0</strong> / 36</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill blue" id="sim-progress"></div></div>
+            <div id="sim-header"></div>
+            <h2 id="sim-title"></h2>
+            <p id="sim-desc"></p>
+            <div class="choices-grid" id="sim-choices"></div>
+
+            <div class="feedback" id="sim-feedback">
+                <strong id="sim-pts-label"></strong>
+                <p id="sim-fb-text" style="margin:0.45rem 0 0 0;"></p>
+                <div class="advice-box">
+                    <strong>Useful Advice Phrase:</strong> <span id="sim-phrase-text"></span>
+                </div>
+                <div class="discussion-box">
+                    <strong>💬 Speaking / Discussion Question:</strong>
+                    <p id="sim-dq-text" style="margin:0.25rem 0 0 0;"></p>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-block" id="sim-next-btn" style="display:none; margin-top:1rem;">Next Scenario →</button>
+            <button class="btn-danger btn-block" id="sim-report-btn" style="display:none; margin-top:1rem;">See Incident Report →</button>
+        </div>
+
+        <div class="card sim-screen" id="sim-gameover">
+            <h2 style="color:var(--red);">⚠️ Serious Safety Incident — Shift Stopped</h2>
+            <p id="sim-gameover-desc"></p>
+            <div class="discussion-box" style="margin-bottom:1.25rem;">
+                <strong>💬 Incident Debrief Question:</strong>
+                <p id="sim-gameover-dq" style="margin:0.25rem 0 0 0;"></p>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="startSim()">Restart Shift Simulator</button>
+                <button class="btn-secondary" onclick="switchTab('report')">Open Simple Report</button>
+            </div>
+        </div>
+
+        <div class="card sim-screen" id="sim-final">
+            <span class="eyebrow">Shift Complete</span>
+            <h2>Technician Shift Safety Report</h2>
+            <div id="sim-final-stats" style="font-size:1.5rem; font-weight:800; margin:0.7rem 0; color:var(--grey);"></div>
+            <p id="sim-final-msg"></p>
+            <div style="margin-top:1.4rem; border-top:1px solid #e2e8f0; padding-top:1rem;">
+                <h3>Safety Terms Practiced</h3>
+                <div id="sim-vocab-pills" style="margin-top:0.5rem;"></div>
+            </div>
+            <div class="btn-row" style="margin-top:1.5rem;">
+                <button class="btn-orange" onclick="switchTab('vocab')">Continue to Module 3: Vocab Test →</button>
+                <button class="btn-secondary" onclick="startSim()">Replay Simulator</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODULE 3: 20-PT VOCABULARY TEST ==================== -->
+    <section class="module-panel" id="panel-vocab">
+        <div class="card">
+            <span class="level-tag">CEFR A2 • Module 3 of 5</span>
+            <h2>20-Point Safety Vocabulary Test</h2>
+            <p>Complete all three parts below, then click <strong>Check My Vocabulary Test</strong> to see your score out of 20. (Part A: 7 pts + Part B: 7 pts + Part C: 6 pts = <strong>20 pts</strong>.)</p>
+
+            <div class="feedback" id="vocab-summary" style="margin-bottom:1.25rem;">
+                <strong id="vocab-summary-title"></strong>
+                <p id="vocab-summary-text" style="margin:0.3rem 0 0 0;"></p>
+            </div>
+
+            <!-- PART A -->
+            <div style="margin-top:1rem;">
+                <div class="vocab-section-title">
+                    <h3 style="margin:0;">Part A: Match the Word to the Definition</h3>
+                    <span class="pts-pill" id="partA-pill">0 / 7 pts</span>
+                </div>
+                <p style="font-size:0.92rem;">Read definitions <strong>A–G</strong>, then choose the correct letter next to each word.</p>
+                <div class="def-bank" id="def-bank-list"></div>
+                <div id="match-container"></div>
+            </div>
+
+            <!-- PART B -->
+            <div style="margin-top:1.9rem;">
+                <div class="vocab-section-title">
+                    <h3 style="margin:0;">Part B: Multiple Choice</h3>
+                    <span class="pts-pill" id="partB-pill">0 / 7 pts</span>
+                </div>
+                <p style="font-size:0.92rem;">Choose the best word to complete each sentence from the pet food plant.</p>
+                <div id="mcq-container"></div>
+            </div>
+
+            <!-- PART C -->
+            <div style="margin-top:1.9rem;">
+                <div class="vocab-section-title">
+                    <h3 style="margin:0;">Part C: Complete the Texts (Drag and Drop)</h3>
+                    <span class="pts-pill" id="partC-pill">0 / 6 pts</span>
+                </div>
+                <p style="font-size:0.92rem;"><strong>Drag</strong> each word from the box into the correct blank space. <em>(On a phone or tablet, tap a word to select it, then tap a blank space. Tap a filled blank to send the word back.)</em></p>
+                <div id="dnd-container"></div>
+            </div>
+
+            <div class="btn-row" style="margin-top:1.5rem;">
+                <button class="btn-success" onclick="checkVocabTest()">Check My Vocabulary Test (/ 20)</button>
+                <button class="btn-secondary" onclick="resetVocabTest()">Reset Vocabulary Test</button>
+                <button class="btn-orange" onclick="switchTab('email')">Next: Module 4 (Safety Email) →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODULE 4: SAFETY EMAIL ==================== -->
+    <section class="module-panel" id="panel-email">
+        <div class="card">
+            <span class="level-tag">CEFR A2 • Module 4 of 5</span>
+            <h2>Email to Workers: Safety Procedures Reminder</h2>
+            <p>Read this email from the plant Safety Coordinator. Notice how she gives clear rules and polite advice to all technicians.</p>
+
+            <div class="btn-row no-print" style="margin:0.5rem 0 1rem 0;">
+                <button class="btn-primary" id="toggle-hl-btn" onclick="toggleAdviceHighlight()">Highlight Advice Phrases</button>
+                <button class="btn-secondary" onclick="copyEmailText()">Copy Email Text</button>
+                <button class="btn-secondary" onclick="window.print()">Print Email</button>
+            </div>
+
+            <div class="hl-legend" id="hl-legend">
+                <span><span style="background:#fed7d7; color:#742a2a; padding:2px 6px; border-radius:3px; font-weight:700;">Red</span> = Strong safety rule (<em>must, never, always</em>)</span>
+                <span><span style="background:#fefcbf; color:#744210; padding:2px 6px; border-radius:3px; font-weight:700;">Yellow</span> = Friendly advice (<em>should, shouldn't, make sure, please remember to</em>)</span>
+            </div>
+
+            <div class="email-frame" id="email-card" style="margin-top:0.85rem;">
+                <div class="email-header">
+                    <div><span class="lbl">From:</span> Marta Lopez, Safety Coordinator &lt;safety@pawsandgrain.example&gt;</div>
+                    <div><span class="lbl">To:</span> All Production, Maintenance &amp; Warehouse Technicians</div>
+                    <div><span class="lbl">Date:</span> Monday Shift Briefing</div>
+                    <div><span class="lbl">Subject:</span> <strong>Important Safety Reminder: Stay Safe on Your Shift</strong></div>
+                </div>
+                <div class="email-body" id="email-body-content">
+                    <p>Dear Team,</p>
+                    <p>Thank you for your hard work this week at Paws &amp; Grain Pet Food Plant. Please take two minutes to read these safety rules. We want everyone to go home safe every day.</p>
+
+                    <h4>1. Safety Clothes and Hygiene (PPE)</h4>
+                    <ul>
+                        <li>You <span class="adv-hl strong">must</span> wear steel-toe boots, safety glasses, and a high-vis vest in the warehouse.</li>
+                        <li><span class="adv-hl strong">Always</span> put on your hairnet and beard net before you enter the food production room.</li>
+                        <li>You <span class="adv-hl polite">shouldn't</span> wear rings, watches, or loose clothes near moving belts.</li>
+                        <li>In the noisy grinding room, <span class="adv-hl polite">please remember to</span> wear ear protection.</li>
+                    </ul>
+
+                    <h4>2. Machines and Jams</h4>
+                    <ul>
+                        <li>If a machine stops or has a jam, <span class="adv-hl strong">never</span> put your hand inside it.</li>
+                        <li>You <span class="adv-hl strong">must</span> press the stop button, use Lockout/Tagout (LOTO) on the power switch, and call maintenance.</li>
+                        <li><span class="adv-hl polite">Make sure</span> every safety guard is closed before you start the line again.</li>
+                    </ul>
+
+                    <h4>3. Floors, Chemicals, and Heavy Bags</h4>
+                    <ul>
+                        <li>Oil or water makes the floor slippery. <span class="adv-hl polite">Please remember to</span> clean spills right away and put up a yellow warning sign.</li>
+                        <li>When you use cleaning spray, <span class="adv-hl strong">always</span> read the label and wear gloves and goggles. <span class="adv-hl strong">Never</span> mix two chemicals together.</li>
+                        <li>When you lift a 20 kg bag, you <span class="adv-hl polite">should</span> bend your knees and keep your back straight. If it is very heavy, ask a coworker to help you.</li>
+                    </ul>
+
+                    <h4>4. First Aid and Emergencies</h4>
+                    <ul>
+                        <li>If you hear the fire alarm, stop your machine and walk to the <strong>assembly point</strong> outside. Do not run and do not use water on oil or electrical fires.</li>
+                        <li>For a burn from hot steam, put the skin under <strong>cool running water for 20 minutes</strong>.</li>
+                        <li>For chemicals in the eyes, rinse at the <strong>eyewash station for 15 minutes</strong> and call the first aider right away.</li>
+                        <li>For a small cut, wash it, put on a <strong>blue bandage</strong> so it cannot fall into the food, and tell your supervisor.</li>
+                    </ul>
+
+                    <h4>5. Help Your Coworkers</h4>
+                    <ul>
+                        <li>If you see a new worker doing something unsafe, <span class="adv-hl polite">please advise them</span> politely. You can say: <em>"Stop for a second — you should put on your goggles first,"</em> or <em>"Don't forget to check the guard."</em></li>
+                        <li>If you see a hazard or a <strong>near-miss</strong>, tell your supervisor immediately.</li>
+                    </ul>
+
+                    <p style="margin-top:0.9rem;">Thank you for keeping our team and our pet food safe!</p>
+                    <p>Best regards,<br><strong>Marta Lopez</strong><br>Safety Coordinator — Paws &amp; Grain Pet Food Plant<br>First Aid Room: Extension 104 | Emergency Line: Plant Radio Channel 1</p>
+                </div>
+            </div>
+
+            <div style="margin-top:1.5rem;">
+                <h3>Quick A2 Language Box: Rules vs. Advice</h3>
+                <table class="phrase-table">
+                    <thead>
+                        <tr>
+                            <th>Purpose</th>
+                            <th>Useful Phrases</th>
+                            <th>Pet Food Plant Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strong Rule</strong></td>
+                            <td>You must… / Never… / Always…</td>
+                            <td>You <strong>must</strong> lock the power before you fix the machine.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Friendly Advice</strong></td>
+                            <td>You should… / You shouldn't…</td>
+                            <td>You <strong>should</strong> ask a coworker to help lift the 25 kg bag.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polite Reminder</strong></td>
+                            <td>Please remember to… / Make sure… / Don't forget to…</td>
+                            <td><strong>Make sure</strong> the floor is dry before you leave.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="discussion-box" style="margin-top:1.25rem; font-style:normal;">
+                <strong>💬 Speaking Practice (Ask a Partner):</strong>
+                <ol style="margin:0.45rem 0 0 1.25rem; font-size:0.92rem;">
+                    <li>A new worker starts tomorrow. What <strong>two things must</strong> they wear in the production room?</li>
+                    <li>You see a friend standing near a wet oil spill with no sign. What <strong>advice</strong> do you give them?</li>
+                    <li>Your coworker has a steam burn on their hand. What <strong>should</strong> they do first?</li>
+                </ol>
+            </div>
+
+            <div class="btn-row no-print" style="margin-top:1.35rem;">
+                <button class="btn-orange" onclick="switchTab('report')">Continue to Module 5: Simple Report →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODULE 5: SIMPLE REPORT ==================== -->
+    <section class="module-panel" id="panel-report">
+        <!-- Live Training Score Report -->
+        <div class="card">
+            <span class="level-tag">CEFR A2 • Module 5 of 5</span>
+            <h2>Simple Training Progress Report</h2>
+            <p>This report updates automatically with your scores from the Warm-Up Quiz, Safety Simulator, and Vocabulary Test.</p>
+
+            <div class="form-grid" style="margin-top:1rem;">
+                <div class="field">
+                    <label for="rep-name">Worker / Student Name</label>
+                    <input type="text" id="rep-name" placeholder="e.g. Alex Martin" oninput="syncReportMeta()">
+                </div>
+                <div class="field">
+                    <label for="rep-shift">Shift</label>
+                    <select id="rep-shift" onchange="syncReportMeta()">
+                        <option value="Morning (06:00–14:00)">Morning (06:00–14:00)</option>
+                        <option value="Afternoon (14:00–22:00)">Afternoon (14:00–22:00)</option>
+                        <option value="Night (22:00–06:00)">Night (22:00–06:00)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="rep-date">Date</label>
+                    <input type="date" id="rep-date" onchange="syncReportMeta()">
+                </div>
+            </div>
+
+            <div class="report-grid">
+                <div class="stat-tile orange">
+                    <div class="stat-label">1. Warm-Up Quiz</div>
+                    <div class="stat-value"><span id="rep-wu">0</span> / 20</div>
+                    <div class="stat-sub" id="rep-wu-status">Not started yet</div>
+                </div>
+                <div class="stat-tile blue">
+                    <div class="stat-label">2. Safety Simulator</div>
+                    <div class="stat-value"><span id="rep-sim">0</span> / 36</div>
+                    <div class="stat-sub" id="rep-sim-status">Not finished yet</div>
+                </div>
+                <div class="stat-tile green">
+                    <div class="stat-label">3. Vocabulary Test</div>
+                    <div class="stat-value"><span id="rep-vocab">0</span> / 20</div>
+                    <div class="stat-sub" id="rep-vocab-sub">A: 0/7 • B: 0/7 • C: 0/6</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-label">Overall Total</div>
+                    <div class="stat-value"><span id="rep-total">0</span> / 76</div>
+                    <div class="stat-sub" id="rep-rank">Level: Keep going!</div>
+                </div>
+            </div>
+
+            <div class="progress-wrap" style="height:14px;">
+                <div class="progress-fill green" id="rep-total-bar"></div>
+            </div>
+
+            <div class="feedback fb-info show" id="rep-advice-box" style="margin-top:0.85rem;">
+                <strong>Summary &amp; Next Steps:</strong>
+                <p id="rep-summary-text" style="margin:0.35rem 0 0 0;"></p>
+            </div>
+
+            <div style="margin-top:1.15rem;">
+                <h3>Modules Completed</h3>
+                <div class="checklist-grid">
+                    <div class="check-item" id="chk-wu">☐ 20-Question Safety &amp; First Aid Quiz</div>
+                    <div class="check-item" id="chk-sim">☐ Pet Food Plant Safety Simulator</div>
+                    <div class="check-item" id="chk-vocab">☐ 20-Point Vocabulary Test</div>
+                    <div class="check-item" id="chk-email">☐ Safety Reminder Email Reviewed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simple Incident / Near-Miss Report Form -->
+        <div class="card">
+            <span class="eyebrow">Practice Writing</span>
+            <h2>Simple Workplace Safety Report (Near-Miss / Incident)</h2>
+            <p>Fill out this short A2 safety report after a problem or near-miss, or click <strong>Load Example</strong> to see a model answer.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="inc-type">Type of Report</label>
+                    <select id="inc-type" onchange="saveAll()">
+                        <option value="Near-Miss (nobody hurt)">Near-Miss (nobody hurt)</option>
+                        <option value="Minor Injury / First Aid">Minor Injury / First Aid</option>
+                        <option value="Spill or Wet Floor">Spill or Wet Floor</option>
+                        <option value="Machine / Guard Problem">Machine / Guard Problem</option>
+                        <option value="Food Hygiene Issue">Food Hygiene Issue</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="inc-area">Area in the Plant</label>
+                    <select id="inc-area" onchange="saveAll()">
+                        <option value="Coating & Oil Spray Line">Coating &amp; Oil Spray Line</option>
+                        <option value="Packaging & Bagging Line">Packaging &amp; Bagging Line</option>
+                        <option value="Extruder & Cooking Line">Extruder &amp; Cooking Line</option>
+                        <option value="Mixing & Grinding Room">Mixing &amp; Grinding Room</option>
+                        <option value="Grain Storage (Silos)">Grain Storage (Silos)</option>
+                        <option value="Warehouse & Forklift Zone">Warehouse &amp; Forklift Zone</option>
+                        <option value="Cleaning & Sanitation Room">Cleaning &amp; Sanitation Room</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0.85rem;">
+                <label for="inc-what">1. What happened? (2 short sentences)</label>
+                <textarea id="inc-what" placeholder="Example: Oil leaked onto the floor near Machine 2. A worker almost slipped and fell." oninput="saveAll()"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+                <label for="inc-action">2. What did you do first?</label>
+                <textarea id="inc-action" placeholder="Example: I put up a yellow warning sign, stopped the leak, and called the supervisor." oninput="saveAll()"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+                <label for="inc-advice">3. Advice for other workers next time</label>
+                <textarea id="inc-advice" placeholder="Example: Workers should check the floor for oil and always clean spills right away." oninput="saveAll()"></textarea>
+            </div>
+
+            <div class="btn-row no-print">
+                <button class="btn-primary" onclick="downloadTextReport()">Download Full Report (.txt)</button>
+                <button class="btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+                <button class="btn-secondary" onclick="loadSampleReport()">Load Example</button>
+                <button class="btn-secondary" onclick="clearIncidentForm()">Clear Form</button>
+                <button class="btn-danger" onclick="resetEverything()">Reset All Scores</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+// ==================== DATA ====================
+
+const WARMUP_QUESTIONS = [
+    {
+        cat: "safety",
+        q: "Before you enter the pet food production room, what must you wear on your head?",
+        opts: [
+            { text: "A clean hairnet (and beard net if needed).", ok: true },
+            { text: "A baseball cap from home.", ok: false },
+            { text: "Nothing, if your hair is clean.", ok: false },
+            { text: "Only a pair of sunglasses.", ok: false }
+        ],
+        fb: "Hairnets keep hair out of the pet food and stop long hair from getting caught in machines.",
+        adv: "Always put on your hairnet before you open the door to the production room."
+    },
+    {
+        cat: "firstaid",
+        q: "You touch a hot steam pipe and burn your hand. What should you do FIRST?",
+        opts: [
+            { text: "Hold the burn under cool running water for 20 minutes.", ok: true },
+            { text: "Put butter or oil on the burn.", ok: false },
+            { text: "Put ice directly on your skin.", ok: false },
+            { text: "Pop any blisters right away.", ok: false }
+        ],
+        fb: "Cool (not icy) running water stops heat damage and reduces pain. Butter traps heat and causes infection.",
+        adv: "Use cool running water for 20 minutes, then cover the burn with a clean dressing."
+    },
+    {
+        cat: "firstaid",
+        q: "Cleaning spray splashes into a coworker's eyes. Where should you take them immediately?",
+        opts: [
+            { text: "To the eyewash station to rinse for at least 15 minutes.", ok: true },
+            { text: "To the break room to wipe their eyes with a dry towel.", ok: false },
+            { text: "Back to work if they feel okay after one minute.", ok: false },
+            { text: "Outside to look at the sun.", ok: false }
+        ],
+        fb: "Chemicals damage eyes quickly. Clean running water flushes the chemical out safely.",
+        adv: "Keep rinsing for 15 minutes and call the first aider or a doctor right away."
+    },
+    {
+        cat: "firstaid",
+        q: "A worker touches a broken live cable and gets an electric shock. What do you do FIRST?",
+        opts: [
+            { text: "Turn off the main power switch before you touch the worker.", ok: true },
+            { text: "Pull the worker away with your bare hands.", ok: false },
+            { text: "Pour a bucket of water on the cable.", ok: false },
+            { text: "Give the worker a cup of coffee.", ok: false }
+        ],
+        fb: "If you touch someone connected to live electricity, you will get shocked too! Cut the power first.",
+        adv: "Never touch a person on a live cable — switch off the power and call for emergency help."
+    },
+    {
+        cat: "safety",
+        q: "Why do food and pet food plants use BLUE bandages on small cuts?",
+        opts: [
+            { text: "Blue is easy to see if it falls into the food.", ok: true },
+            { text: "Blue bandages are cheaper than white ones.", ok: false },
+            { text: "Blue bandages stop fire.", ok: false },
+            { text: "Blue is the manager's favorite color.", ok: false }
+        ],
+        fb: "Pet food is never bright blue, so a lost blue plaster is spotted quickly on the line (and many have a metal strip).",
+        adv: "Always cover a cut with a blue waterproof bandage and tell your supervisor."
+    },
+    {
+        cat: "safety",
+        q: "You see oil on the floor near the coating machine. What is the BEST action?",
+        opts: [
+            { text: "Put up a yellow warning sign and clean it up right away.", ok: true },
+            { text: "Walk around it and let the next shift clean it.", ok: false },
+            { text: "Run fast across it so you don't slip.", ok: false },
+            { text: "Hide the spill with an empty cardboard box.", ok: false }
+        ],
+        fb: "Oil and fat make floors very slippery and cause serious falls.",
+        adv: "Never leave a spill on the floor. Warn others and clean it immediately."
+    },
+    {
+        cat: "safety",
+        q: "You need to lift a heavy 20 kg bag of kibble from the floor. How should you lift it?",
+        opts: [
+            { text: "Bend your knees, keep your back straight, and hold the bag close.", ok: true },
+            { text: "Bend your back with straight legs and pull fast.", ok: false },
+            { text: "Twist your body while lifting the bag high.", ok: false },
+            { text: "Kick the bag onto the table.", ok: false }
+        ],
+        fb: "Using your strong leg muscles protects your back from injury.",
+        adv: "Bend your knees, not your back — and ask a coworker to help if a bag is too heavy."
+    },
+    {
+        cat: "safety",
+        q: "The fire alarm starts ringing loudly. What must you do?",
+        opts: [
+            { text: "Stop your machine if safe, leave by the nearest exit, and go to the assembly point.", ok: true },
+            { text: "Finish packing your last five bags first.", ok: false },
+            { text: "Go back to your locker to get your phone and jacket.", ok: false },
+            { text: "Take the goods lift down to the ground floor.", ok: false }
+        ],
+        fb: "Leaving fast and meeting at the assembly point lets the supervisor check that everyone is safe.",
+        adv: "Never stop for bags or phones when the fire alarm rings. Walk quickly to the exit."
+    },
+    {
+        cat: "safety",
+        q: "You see a small electrical fire or a hot oil fire. What must you NEVER throw on it?",
+        opts: [
+            { text: "Water.", ok: true },
+            { text: "A fire blanket (for a small oil pan, if trained).", ok: false },
+            { text: "Baking soda.", ok: false },
+            { text: "Dry sand.", ok: false }
+        ],
+        fb: "Water spreads burning oil and conducts electricity, which can cause a shock or explosion.",
+        adv: "Never use water on oil or electrical fires. Sound the alarm and evacuate if you are not trained."
+    },
+    {
+        cat: "safety",
+        q: "You walk through the warehouse where forklifts are driving. What should you do?",
+        opts: [
+            { text: "Stay on the marked green walkway and make eye contact with the driver.", ok: true },
+            { text: "Walk behind a reversing forklift because it moves slowly.", ok: false },
+            { text: "Wear headphones and look at your phone.", ok: false },
+            { text: "Run between pallets to save time.", ok: false }
+        ],
+        fb: "Forklift drivers have big blind spots and heavy loads cannot stop quickly.",
+        adv: "Always use the green pedestrian lane and make sure the driver sees you."
+    },
+    {
+        cat: "safety",
+        q: "There is thick grain dust on top of a hot motor. Why is this dangerous?",
+        opts: [
+            { text: "Grain dust can catch fire or explode.", ok: true },
+            { text: "It makes the bags heavier.", ok: false },
+            { text: "It turns the lights off automatically.", ok: false },
+            { text: "It is only a problem for the paint color.", ok: false }
+        ],
+        fb: "Dry grain and flour dust burns very fast! Sparks or hot motors can start a dust fire.",
+        adv: "Keep areas clean from grain dust and never smoke or make sparks near silos."
+    },
+    {
+        cat: "safety",
+        q: "Kibble gets stuck inside a moving machine. What must you do before clearing it?",
+        opts: [
+            { text: "Press stop, use Lockout/Tagout (LOTO) on the power, and check it cannot start.", ok: true },
+            { text: "Push your hand in quickly between the moving parts.", ok: false },
+            { text: "Ask a coworker to just watch the start button.", ok: false },
+            { text: "Hit the machine side with a hammer while it runs.", ok: false }
+        ],
+        fb: "Lockout/Tagout guarantees nobody can restart the machine by accident while hands are near it.",
+        adv: "Never put your hand inside a running machine — always stop and lock the power first."
+    },
+    {
+        cat: "safety",
+        q: "The grinding room is very loud all day. Which PPE protects your ears?",
+        opts: [
+            { text: "Earplugs or ear defenders.", ok: true },
+            { text: "Safety gloves.", ok: false },
+            { text: "A dust mask.", ok: false },
+            { text: "Steel-toe boots.", ok: false }
+        ],
+        fb: "Loud factory noise slowly damages your hearing permanently if you do not protect it.",
+        adv: "Put on your ear protection before entering the grinding room."
+    },
+    {
+        cat: "safety",
+        q: "A bottle of cleaner is almost empty. Can you mix it with a different chemical to clean faster?",
+        opts: [
+            { text: "No! Mixing chemicals can make toxic gas or burns.", ok: true },
+            { text: "Yes, if both bottles are the same color.", ok: false },
+            { text: "Yes, if you add hot water.", ok: false },
+            { text: "Only on the night shift.", ok: false }
+        ],
+        fb: "Mixing cleaning chemicals (for example bleach and acid) creates dangerous poisonous gas.",
+        adv: "Never mix two cleaning chemicals together — always follow the bottle label."
+    },
+    {
+        cat: "firstaid",
+        q: "A coworker feels very dizzy and looks pale in the hot cooking room. What should you do?",
+        opts: [
+            { text: "Help them sit or lie down in a cool place and call the first aider.", ok: true },
+            { text: "Tell them to climb the ladder quickly to get air.", ok: false },
+            { text: "Leave them alone so they don't feel embarrassed.", ok: false },
+            { text: "Give them more heavy boxes to carry.", ok: false }
+        ],
+        fb: "Someone who is dizzy can faint and hit their head on the concrete floor.",
+        adv: "Sit or lie them down safely, loosen tight clothes, and get help right away."
+    },
+    {
+        cat: "firstaid",
+        q: "Your coworker cuts their finger and it is bleeding steadily. How do you help safely?",
+        opts: [
+            { text: "Put on disposable gloves and press a clean gauze pad firmly on the cut.", ok: true },
+            { text: "Hold the bleeding hand over the open kibble mixer.", ok: false },
+            { text: "Touch the open cut with dirty bare fingers.", ok: false },
+            { text: "Wrap dirty tape from the packing table around it.", ok: false }
+        ],
+        fb: "Clean gloves protect both of you from germs, and firm pressure helps the bleeding stop.",
+        adv: "Wear gloves, press a clean bandage firmly, and call the first aider if bleeding doesn't stop."
+    },
+    {
+        cat: "safety",
+        q: "A glass light bulb breaks above the packaging conveyor. What should you do?",
+        opts: [
+            { text: "Stop the line immediately and tell the supervisor so no glass enters the food.", ok: true },
+            { text: "Keep running the line and sweep the floor later.", ok: false },
+            { text: "Pick up sharp glass pieces with bare hands.", ok: false },
+            { text: "Say nothing because nobody saw it.", ok: false }
+        ],
+        fb: "Glass inside pet food can hurt animals badly and causes a major food recall.",
+        adv: "Stop the belt right away, keep people back, and report broken glass immediately."
+    },
+    {
+        cat: "firstaid",
+        q: "A worker breathes in heavy grain dust and starts coughing badly. What should they do first?",
+        opts: [
+            { text: "Move away to fresh air, sit down, and call the first aider.", ok: true },
+            { text: "Stay inside the silo and finish the job.", ok: false },
+            { text: "Hold their breath and keep sweeping dust.", ok: false },
+            { text: "Drink cleaning liquid.", ok: false }
+        ],
+        fb: "Fresh air helps the lungs recover. Serious coughing or trouble breathing needs medical care.",
+        adv: "Move to fresh air right away and always wear a dust mask in dusty rooms."
+    },
+    {
+        cat: "firstaid",
+        q: "A technician falls off a step and hurts their back badly. They cannot move. What do you do?",
+        opts: [
+            { text: "Do NOT move them. Call emergency services and the plant first aider right away.", ok: true },
+            { text: "Pull them up by their arms and walk them to the office.", ok: false },
+            { text: "Roll them over and ask them to stand up.", ok: false },
+            { text: "Give them a large sandwich.", ok: false }
+        ],
+        fb: "Moving someone with a possible neck or back injury can make the injury much worse.",
+        adv: "Keep the person still and warm, stay with them, and wait for emergency help."
+    },
+    {
+        cat: "safety",
+        q: "A heavy empty pallet almost falls off a high rack onto your head, but nobody is hurt. What is this called, and what should you do?",
+        opts: [
+            { text: "A near-miss — report it to your supervisor so it can be fixed.", ok: true },
+            { text: "Just bad luck — forget about it.", ok: false },
+            { text: "A break time — go drink tea.", ok: false },
+            { text: "A secret — never tell anyone.", ok: false }
+        ],
+        fb: "Reporting a near-miss helps fix the danger BEFORE someone actually gets hurt.",
+        adv: "Always report every near-miss — next time, someone could be injured."
+    }
+];
+
+const SIM_STEPS = {
+    s1: {
+        title: "Scenario 1: Oil Spill Blocking the Emergency Exit",
+        desc: "You arrive on the morning shift. You see oily coating liquid on the floor right in front of the green emergency exit door. A coworker walks past it and says, \"I'll clean it after lunch.\"",
+        choices: [
+            {
+                text: "\"Stop — you shouldn't leave this here. Let's put up a warning sign and clean it right now so the exit stays safe.\"",
+                pts: 3, type: "good",
+                fb: "Great decision! Slips and blocked exits are very dangerous. You gave clear, polite advice.",
+                phrase: "You shouldn't leave oil here — let's put up a warning sign and clean it now.",
+                dq: "How do you speak politely when a coworker wants to wait until later to clean a hazard?"
+            },
+            {
+                text: "Put up a yellow wet-floor sign and tell the supervisor to send a cleaner.",
+                pts: 2, type: "good",
+                fb: "Good safety step! Putting up a sign warns people, though cleaning it fast is even better.",
+                phrase: "Please be careful — I put up a warning sign near the exit.",
+                dq: "When should you clean a spill yourself, and when should you call a cleaner or supervisor?"
+            },
+            {
+                text: "Put some empty cardboard boxes over the oil so shoes don't get dirty.",
+                pts: 1, type: "bad",
+                fb: "Risky idea. Cardboard slides on oil and blocks the emergency exit door!",
+                phrase: "Don't cover oil with cardboard — people can slip even harder.",
+                dq: "Why must emergency exit doors always be completely clear?"
+            },
+            {
+                text: "Walk away too. It is not your machine, so it is not your job.",
+                pts: -1, type: "bad",
+                fb: "Safety is everyone's job! Someone could fall and hit their head. Try a safer choice.",
+                phrase: "Safety is everyone's job — never ignore a slippery floor.",
+                dq: "What can happen if every worker thinks 'that is not my job'?"
+            }
+        ],
+        next: "s2"
+    },
+    s2: {
+        title: "Scenario 2: Missing Hairnet & Loose Bracelet",
+        desc: "Before entering the mixing room, you see a new worker wearing a silver bracelet and no hairnet. He says, \"It's okay, I'm only going inside for two minutes.\"",
+        choices: [
+            {
+                text: "\"Please stop for a second. You must wear a hairnet and take off your bracelet — it can fall in the food or catch in the belt.\"",
+                pts: 3, type: "good",
+                fb: "Excellent! You explained both hygiene (pet food safety) and machine safety clearly and politely.",
+                phrase: "You must wear a hairnet and take off jewelry before you go inside.",
+                dq: "Why is it important to explain 'why' a safety rule exists to a new worker?"
+            },
+            {
+                text: "Hand him a clean hairnet and say, \"Don't forget to put this on!\"",
+                pts: 2, type: "good",
+                fb: "Helpful and friendly, but don't forget to remind him about the bracelet near moving machines!",
+                phrase: "Don't forget to put on a hairnet before entering the line.",
+                dq: "Which personal items (jewelry, phones, pens) are risky near food machines?"
+            },
+            {
+                text: "Let him go in for two minutes because he looks busy.",
+                pts: 1, type: "bad",
+                fb: "Unsafe shortcut. An accident or hair in the food can happen in just two seconds!",
+                phrase: "Even for one minute, you must follow the PPE rules.",
+                dq: "Why is 'just for two minutes' a dangerous excuse in a factory?"
+            },
+            {
+                text: "Shout at him angrily in front of the whole team.",
+                pts: -1, type: "bad",
+                fb: "Being angry makes new workers afraid to ask for help. Give clear, respectful advice instead. Try again.",
+                phrase: "Speak calmly and clearly when you remind coworkers about safety.",
+                dq: "Why does calm, friendly advice work better than shouting?"
+            }
+        ],
+        next: "s3"
+    },
+    s3: {
+        title: "Scenario 3: Jam Inside the Pellet Machine",
+        desc: "The pelletizer makes a strange noise and stops. Wet pet food is stuck inside the feeding chute. You want to clear it safely. What do you do?",
+        choices: [
+            {
+                text: "Press Stop, put your Lockout/Tagout padlock on the power switch, test that it won't start, and call maintenance.",
+                pts: 3, type: "good", path: "pathSafe",
+                fb: "Perfect Lockout/Tagout procedure! Nobody can restart the machine while it is being fixed.",
+                phrase: "First, turn off the power and lock it out with LOTO.",
+                dq: "Why should you test the Start button after you put your lock on?"
+            },
+            {
+                text: "Press the red Emergency Stop button, tell workers to stand back, and check the safety manual before calling the supervisor.",
+                pts: 3, type: "good", path: "pathCareful",
+                fb: "Very careful and smart! Keeping everyone back and checking instructions prevents accidents.",
+                phrase: "Step back from the machine — let's check the safety procedure first.",
+                dq: "Who should you call when a machine stops and you are not sure how to fix it?"
+            },
+            {
+                text: "Ask a coworker to slow the machine down while you push the food with a broom handle.",
+                pts: 1, type: "bad", next: "e1",
+                fb: "Very risky! The machine can pull the broom — and your arm — inside. Always lock power off first.",
+                phrase: "Never poke a moving machine with a tool or broom.",
+                dq: "What can happen if a broom or stick gets caught inside a machine?"
+            },
+            {
+                text: "Reach your hand in quickly to pull out the stuck food before it gets cold.",
+                pts: -1, type: "bad",
+                fb: "STOP! Putting your hand inside a machine that is still powered on can cause terrible injuries. Try again!",
+                phrase: "Never put your hand inside a machine that is not locked out.",
+                dq: "Why must we never trust a machine just because it stopped moving?"
+            }
+        ]
+    },
+    pathSafe: {
+        title: "Safe Path: Supervisor Wants a Fast Restart",
+        desc: "Maintenance finishes clearing the jam. Your shift supervisor looks at his watch and says, \"We are 20 minutes late! Start the belt now before we put the metal safety guard back on.\"",
+        choices: [
+            {
+                text: "\"I'm sorry, I can't start it yet. We must put the safety guard back on first so nobody gets hurt.\"",
+                pts: 3, type: "good",
+                fb: "Strong safety leadership! People are always more important than 20 minutes of production.",
+                phrase: "We must close the safety guard before we start the machine.",
+                dq: "Is it hard to say 'no' to a boss when it is about safety? How can you say it politely?"
+            },
+            {
+                text: "Put orange tape around the open machine and stand next to it while it runs slowly.",
+                pts: 2, type: "good",
+                fb: "You tried to protect people, but tape is NOT a strong safety guard. Put the guard back on first!",
+                phrase: "Warning tape cannot stop a hand from touching a moving belt.",
+                dq: "What is the difference between a warning sign and a real physical guard?"
+            },
+            {
+                text: "Start the machine now and say you will screw the guard back on during break time.",
+                pts: 1, type: "bad",
+                fb: "Dangerous! Running an unguarded belt risks serious hand injuries.",
+                phrase: "Never run a machine with missing safety guards.",
+                dq: "What happens if an inspector visits and sees a missing guard?"
+            },
+            {
+                text: "Throw the safety guard in the corner so nobody has to unscrew it again.",
+                pts: -1, type: "bad",
+                fb: "Totally unsafe and against the law! Guards save lives. Choose a safer answer.",
+                phrase: "Never remove or break a machine safety guard.",
+                dq: "Why do workers sometimes remove guards, and how can managers fix that problem?"
+            }
+        ],
+        next: "e1"
+    },
+    pathCareful: {
+        title: "Careful Path: Wrong Pet Food Label Found",
+        desc: "While you check the packaging area during the pause, you see regular chicken kibble bags going into boxes labeled \"Hypoallergenic Fish — No Chicken!\"",
+        choices: [
+            {
+                text: "Stop the packing line immediately, put the wrong boxes aside, and tell the supervisor to check every bag.",
+                pts: 3, type: "good",
+                fb: "Great food safety work! Dogs and cats with allergies can get very sick from the wrong recipe.",
+                phrase: "Hold on — stop the line! These bags have the wrong label.",
+                dq: "Why is the right label so important in a pet food plant?"
+            },
+            {
+                text: "Write a note on the clipboard for the quality manager to check at the end of the day.",
+                pts: 2, type: "good",
+                fb: "Good to write it down, but waiting until the end of the day means hundreds of wrong boxes might ship!",
+                phrase: "Tell quality control right away before the wrong boxes go on the truck.",
+                dq: "Why should we stop a mistake immediately instead of waiting until 5 PM?"
+            },
+            {
+                text: "Peel off the wrong box label on just the top box and ship the rest.",
+                pts: 1, type: "bad",
+                fb: "Risky! Wrong food could still be inside the lower boxes on the pallet.",
+                phrase: "Don't guess — check the full batch if a label is wrong.",
+                dq: "What does a product recall cost a food company?"
+            },
+            {
+                text: "Say, \"Pets can't read labels!\" and keep packing the boxes.",
+                pts: -1, type: "bad",
+                fb: "Pet owners read labels because their pets can have serious allergies! Try a safer option.",
+                phrase: "Always match the product to the correct label.",
+                dq: "How does good attention to detail help customers and their pets?"
+            }
+        ],
+        next: "e1"
+    },
+    e1: {
+        title: "EMERGENCY: Smoke in the Grain Dust Collector!",
+        isEmergency: true,
+        desc: "Suddenly, thick grey smoke comes out of the grain dust collector near the grinder! It smells hot and burning. Thick dry grain dust covers the floor around it.",
+        choices: [
+            {
+                text: "Push the red fire alarm immediately, hit the remote line stop if safe, and tell everyone to walk to the assembly point outside.",
+                pts: 3, type: "good", next: "s5",
+                fb: "EXCELLENT! Grain dust fires can explode fast. You kept everyone alive and alerted the fire team!",
+                phrase: "Fire alarm! Leave the building now and go to the assembly point!",
+                dq: "Why is evacuating fast more important than saving the machine?"
+            },
+            {
+                text: "Shout to warn your coworkers, hit the fire alarm, and leave through the nearest green exit door.",
+                pts: 2, type: "good", next: "s5",
+                fb: "GOOD ACTION! Everyone escaped safely and the alarm warned the whole plant.",
+                phrase: "Get out safely through the nearest exit — don't stop for your bag!",
+                dq: "Do you know where the closest emergency exit and assembly point are at your workplace?"
+            },
+            {
+                text: "Open the hot metal collector door yourself and spray water inside with a hose to stop the smoke.",
+                pts: 0, type: "bad", gameOver: true,
+                fb: "CRITICAL ERROR: Fresh air and water inside a hot grain dust collector cause a dangerous dust explosion and steam burn! Never open a burning dust unit. Shift over.",
+                phrase: "Never open a burning dust collector or spray water on an electrical dust fire.",
+                dq: "Why does adding fresh air (oxygen) to a hot dust fire make it explode?"
+            }
+        ]
+    },
+    s5: {
+        title: "Scenario 5: Heavy 25 kg Bags on a Broken Pallet",
+        desc: "After the drill/all-clear, you are back in the warehouse. A coworker tries to lift a heavy 25 kg ingredient bag alone from a low broken pallet. He is bending his back with straight legs.",
+        choices: [
+            {
+                text: "\"Wait — don't hurt your back! Bend your knees, and let's lift this bag together. Also let's move the broken pallet.\"",
+                pts: 3, type: "good",
+                fb: "Awesome teamwork! You prevented a back injury AND spotted the broken wooden pallet hazard.",
+                phrase: "Bend your knees and keep your back straight — let's lift it together.",
+                dq: "Why do workers sometimes lift heavy bags alone instead of asking for help?"
+            },
+            {
+                text: "Tell him to bend his knees and bring a rolling cart to move the bags.",
+                pts: 2, type: "good",
+                fb: "Great advice! Using a cart saves backs. Don't forget to mark the broken pallet too.",
+                phrase: "Use a cart or trolley when moving heavy bags.",
+                dq: "What tools help workers move heavy loads safely?"
+            },
+            {
+                text: "Tell him to throw the bag onto the table quickly to get it over with.",
+                pts: 1, type: "bad",
+                fb: "Throwing heavy bags causes shoulder strains and can rip the bag open onto the floor.",
+                phrase: "Never throw heavy bags — lift smoothly and steadily.",
+                dq: "What happens if a heavy bag rips open in the forklift lane?"
+            },
+            {
+                text: "Laugh and say, \"You look weak — I lift two bags at once!\"",
+                pts: -1, type: "bad",
+                fb: "Bad advice! Carrying 50 kg hurts your spine and encourages unsafe behavior. Try again.",
+                phrase: "Good technicians lift safely, not dangerously.",
+                dq: "Why does joking about 'being strong' cause more back injuries at work?"
+            }
+        ],
+        next: "s6"
+    },
+    s6: {
+        title: "Scenario 6: Chemical Spray Without Safety Goggles",
+        desc: "In the cleaning room, a young technician is pouring strong sanitizer into a bucket. She is not wearing safety goggles or gloves. She also asks if she can mix it with bleach to clean better.",
+        choices: [
+            {
+                text: "\"Stop — you mustn't mix bleach and sanitizer! Put on goggles and chemical gloves first, and read the label.\"",
+                pts: 3, type: "good",
+                fb: "Spot on! You stopped toxic gas AND protected her eyes and hands from chemical burns.",
+                phrase: "Never mix two cleaning chemicals — read the label and wear goggles.",
+                dq: "What information can you find on a chemical bottle label?"
+            },
+            {
+                text: "Give her goggles and gloves, and tell her to check the supervisor before mixing anything.",
+                pts: 2, type: "good",
+                fb: "Safe choice! Even better to tell her right away never to mix two chemicals.",
+                phrase: "Please put on goggles and gloves before opening chemical bottles.",
+                dq: "Where is the eyewash station in case cleaning spray splashes?"
+            },
+            {
+                text: "Tell her to mix just a tiny drop of bleach and hold her breath.",
+                pts: 1, type: "bad",
+                fb: "Very risky! Even small amounts of mixed chemicals can release harmful toxic fumes.",
+                phrase: "Holding your breath does not protect you from chemical gas.",
+                dq: "Why should you always work with good fresh air (ventilation) when cleaning?"
+            },
+            {
+                text: "Tell her she doesn't need goggles if she pours carefully.",
+                pts: -1, type: "bad",
+                fb: "Splashes happen unexpectedly! Eyes need real protection. Try another option.",
+                phrase: "Being careful is not enough — always wear goggles around chemicals.",
+                dq: "How fast can a drop of strong cleaner hurt someone's eye?"
+            }
+        ],
+        next: "s7"
+    },
+    s7: {
+        title: "Scenario 7: Hot Steam Leak Near the Extruder",
+        desc: "You hear a loud hissing sound beside the cooking line. Hot white steam is leaking from a small crack in a metal pipe right at shoulder height where people walk.",
+        choices: [
+            {
+                text: "Keep people away from the area, warn your supervisor right away, and mark the zone so maintenance can isolate the valve.",
+                pts: 3, type: "good",
+                fb: "Excellent! Hot steam burns instantly and you cannot always see where the hottest jet hits.",
+                phrase: "Stay back from this pipe! There is a hot steam leak — I'm calling maintenance.",
+                dq: "Why is hot steam often more dangerous than hot water?"
+            },
+            {
+                text: "Put orange cones around the path and tell coworkers to walk on the other side.",
+                pts: 2, type: "good",
+                fb: "Smart warning! Just make sure maintenance fixes the leak right away too.",
+                phrase: "Walk on the other side until maintenance fixes the pipe.",
+                dq: "Who must repair a pressurized steam pipe — an operator or trained maintenance?"
+            },
+            {
+                text: "Tie a wet cloth tightly around the hot pipe to stop the hiss.",
+                pts: 1, type: "bad",
+                fb: "Dangerous! The hot steam can go through the cloth and burn your hand badly.",
+                phrase: "Never touch a leaking steam pipe with your hands or a cloth.",
+                dq: "What PPE would someone still need when checking near a hot line?"
+            },
+            {
+                text: "Ignore the sound because the extruder is still making good pellets.",
+                pts: -1, type: "bad",
+                fb: "A small crack can burst open and badly burn the next person walking past! Try again.",
+                phrase: "Always report leaks early before they get bigger.",
+                dq: "Why do small pipe leaks become big emergencies if ignored?"
+            }
+        ],
+        next: "e2"
+    },
+    e2: {
+        title: "EMERGENCY: Forklift Hits a Chemical Drum!",
+        isEmergency: true,
+        desc: "In the narrow aisle, a forklift bumps a plastic drum of strong floor cleaner. Liquid splashes onto your coworker's arm and face! He shouts in pain, and strong fumes spread.",
+        choices: [
+            {
+                text: "Keep others away, guide him to the eyewash/shower to rinse with clean water for 15+ minutes, and call the first aider & emergency team right away.",
+                pts: 3, type: "good", next: "s8",
+                fb: "OUTSTANDING! Fast rinsing saves eyesight and skin, and keeping others away prevents a second injury.",
+                phrase: "Come with me to the eyewash right now — we need to rinse with water for 15 minutes!",
+                dq: "Why is it important to know where the nearest eyewash station is BEFORE an accident happens?"
+            },
+            {
+                text: "Walk him away from the spill to clean water, start rinsing his eyes/face, and shout for another worker to block the aisle and get the supervisor.",
+                pts: 2, type: "good", next: "s8",
+                fb: "GOOD ACTION! You helped the injured worker fast and asked a teammate to control the hazard area.",
+                phrase: "Start rinsing your eyes now — you, please block the aisle and call the supervisor!",
+                dq: "Why is teamwork so useful in a workplace emergency?"
+            },
+            {
+                text: "Give him a dry cotton cloth to wipe the liquid off, and tell him to wait until his break at 12:00 to wash his face.",
+                pts: 0, type: "bad", gameOver: true,
+                fb: "CRITICAL ERROR: Strong cleaner burns deeper into eyes and skin every minute! Waiting until break time causes permanent injury. Shift over.",
+                phrase: "Never wait to wash off a chemical splash — rinse immediately for at least 15 minutes!",
+                dq: "What happens if a chemical stays on someone's eye for 20 minutes without rinsing?"
+            }
+        ]
+    },
+    s8: {
+        title: "Scenario 8: Loud Grinding Room & No Earplugs",
+        desc: "You enter the grinding room to check the grain level. A technician has been working there for two hours without earplugs. He says, \"I'm used to the noise!\"",
+        choices: [
+            {
+                text: "\"Please take a spare pair of earplugs. You must protect your ears — noise damage happens slowly and doesn't come back.\"",
+                pts: 3, type: "good",
+                fb: "Great advice! Kind, factual, and gives him an easy solution right away.",
+                phrase: "You should wear earplugs here — hearing loss doesn't come back.",
+                dq: "Do you feel loud noise hurts less after a few hours? Why is that a trap?"
+            },
+            {
+                text: "Point at the ear-protection wall sign and remind him it is a company rule.",
+                pts: 2, type: "good",
+                fb: "Good reminder of the rule, though offering spare earplugs helps him act immediately.",
+                phrase: "Look at the blue sign — ear protection is required in this room.",
+                dq: "What colors are mandatory PPE signs (like ear protection or goggles) in factories?"
+            },
+            {
+                text: "Give him a normal cotton ball from the break room to put in his ears.",
+                pts: 1, type: "bad",
+                fb: "Not good enough. Cotton wool does not block loud factory noise properly.",
+                phrase: "Always use proper safety earplugs or ear defenders — not cotton wool.",
+                dq: "Why must PPE be tested and approved for industrial work?"
+            },
+            {
+                text: "Take your own earplugs out too so he doesn't feel silly.",
+                pts: -1, type: "bad",
+                fb: "Never copy an unsafe habit! Protect your own hearing and set a good example. Try again.",
+                phrase: "Always wear your PPE — set a safe example for others.",
+                dq: "How can experienced workers help build a safe culture on the shop floor?"
+            }
+        ],
+        next: "s9"
+    },
+    s9: {
+        title: "Scenario 9: Small Cut from a Box Cutter",
+        desc: "In the packing area, you accidentally open a cardboard box too fast toward your hand and get a small cut on your finger. It bleeds a little bit.",
+        choices: [
+            {
+                text: "Stop packing, clean the cut in the first aid station, cover it with a blue bandage + glove, tell your supervisor, and remember to cut AWAY from your body.",
+                pts: 3, type: "good",
+                fb: "Complete, safe, and hygienic! Food stays safe, your cut stays clean, and you learned safer knife use.",
+                phrase: "Always cut away from your body, and cover cuts with a blue bandage.",
+                dq: "Why should you always report even a small cut in a food or pet food plant?"
+            },
+            {
+                text: "Put on a clean bandage from the first aid kit and go back to packing immediately.",
+                pts: 2, type: "good",
+                fb: "Okay for stopping the bleeding, but make sure it is a BLUE bandage, wear a glove over it, and tell the supervisor!",
+                phrase: "Use a blue waterproof bandage and wear a glove in food zones.",
+                dq: "What should you do if a bandage falls off your hand near open boxes?"
+            },
+            {
+                text: "Wrap brown packing tape around your finger so you can finish the box.",
+                pts: 1, type: "bad",
+                fb: "Dirty tape can cause infection and fall into the pet food.",
+                phrase: "Never use packing tape on a cut — go to the first aid kit.",
+                dq: "Where is the closest first aid kit on your normal work floor?"
+            },
+            {
+                text: "Ignore the bleeding and keep handling open food bags.",
+                pts: -1, type: "bad",
+                fb: "Serious food hygiene and health risk! Stop, clean, and cover the cut. Try again.",
+                phrase: "Stop handling food right away if you have a bleeding cut.",
+                dq: "Why do clean hands and safe cuts protect both workers and customers?"
+            }
+        ],
+        next: "s10"
+    },
+    s10: {
+        title: "Scenario 10: Advising a Brand-New Worker",
+        desc: "Great job! It is the end of your shift. Tomorrow, a new technician joins your team. What is the BEST way to help them stay safe on day one?",
+        choices: [
+            {
+                text: "Walk the line together, point out emergency exits, eyewash, and first aid kit, and check PPE and LOTO rules clearly.",
+                pts: 3, type: "good",
+                fb: "Perfect mentoring! You are a real safety role model at Paws & Grain Pet Food Plant.",
+                phrase: "Let me show you the exits, eyewash station, and safety rules before we start.",
+                dq: "What 3 safety tips would you tell a brand-new technician in their first 5 minutes?"
+            },
+            {
+                text: "Give them the 10-page printed manual and tell them to read it quickly before lunch.",
+                pts: 2, type: "good",
+                fb: "Helpful to share the manual, but walking the floor and showing real hazards works much better for A2 learners!",
+                phrase: "Read the checklist, and ask me if you have any questions.",
+                dq: "Do people remember safety rules better by reading alone, or by seeing and practicing?"
+            },
+            {
+                text: "Tell them to just watch you silently from far away and copy everything.",
+                pts: 1, type: "bad",
+                fb: "Without explanation, new workers miss hidden dangers like steam pipes or dust risks.",
+                phrase: "Explain safety rules clearly — don't expect new workers to guess.",
+                dq: "Why is asking questions a good habit for new employees?"
+            },
+            {
+                text: "Tell them, \"Don't worry about rules — we just work fast here!\"",
+                pts: -1, type: "bad",
+                fb: "That creates accidents! Safety always comes before speed. Pick a helpful answer.",
+                phrase: "Always put safety before speed — every shift, every worker.",
+                dq: "What kind of team makes you feel safe and supported at work?"
+            }
+        ],
+        next: "final"
+    }
+};
+
+const SIM_BANDS = [
+    { min: 30, max: 36, label: "Safety Leader & Shift Mentor", msg: "Fantastic job! You know pet food plant safety and first aid very well, and you give clear, polite advice to your coworkers." },
+    { min: 18, max: 29, label: "Careful Plant Technician", msg: "Good work! You understand most safety procedures, but review a few shortcuts so every shift stays 100% safe." },
+    { min: -50, max: 17, label: "Safety Trainee — Keep Practicing", msg: "Good try! Read the Safety Email and replay the simulator to practice giving safer advice on the line." }
+];
+
+const SIM_VOCAB_PILLS = [
+    "PPE (Personal Protective Equipment)",
+    "Lockout/Tagout (LOTO)",
+    "Eyewash Station",
+    "Assembly Point",
+    "Slippery Spill",
+    "Blue Bandage",
+    "Safety Guard",
+    "Grain Dust Risk",
+    "Cool Running Water (20 min)",
+    "Near-Miss Report"
+];
+
+// Vocabulary Test Data (7 + 7 + 6 = 20 points exact)
+const VOCAB_DEFS = [
+    { letter: "A", text: "A place with clean water to rinse your eyes after a chemical splash." },
+    { letter: "B", text: "A safety rule to lock a machine's power off before you fix it." },
+    { letter: "C", text: "The safe place outside where workers meet during a fire alarm." },
+    { letter: "D", text: "Special gear like goggles, gloves, earplugs, and boots that keep you safe." },
+    { letter: "E", text: "A box with clean bandages and gauze to help an injured worker." },
+    { letter: "F", text: "A dangerous event where nobody got hurt, but it almost happened." },
+    { letter: "G", text: "A moving strip that carries bags or pet food from one machine to another." }
+];
+
+const VOCAB_MATCH = [
+    { word: "Eyewash station", ans: "A" },
+    { word: "Near-miss", ans: "F" },
+    { word: "Conveyor belt", ans: "G" }
+    { word: "Assembly point", ans: "C" },
+    { word: "Lockout/Tagout (LOTO)", ans: "B" },
+    { word: "PPE", ans: "D" },
+    { word: "First aid kit", ans: "E" },
+];
+
+const VOCAB_MCQ = [
+    {
+        q: "1. Before you enter the pet food room, you ______ put on a hairnet and safety boots.",
+        opts: ["must", "shouldn't", "don't have to", "never"],
+        ans: "must"
+    },
+    {
+        q: "2. Be careful! Oil on the floor makes it very ______.",
+        opts: ["slippery", "loud", "safe", "heavy"],
+        ans: "slippery"
+    },
+    {
+        q: "3. The grinding room is very noisy. Please wear your ______.",
+        opts: ["ear protection", "hairnet", "bandage", "forklift"],
+        ans: "ear protection"
+    },
+    {
+        q: "4. Smoke is coming from the machine! Push the red fire ______ right now.",
+        opts: ["alarm", "label", "shelf", "pallet"],
+        ans: "alarm"
+    },
+    {
+        q: "5. A worker cut his finger. Give him a ______ bandage so food stays safe.",
+        opts: ["blue", "paper", "wet", "loose"],
+        ans: "blue"
+    },
+    {
+        q: "6. When you lift a 20 kg bag, you ______ bend your knees and keep your back straight.",
+        opts: ["should", "mustn't", "never", "can't"],
+        ans: "should"
+    },
+    {
+        q: "7. Always read the warning ______ on the bottle before you use a cleaning spray.",
+        opts: ["label", "belt", "gate", "boot"],
+        ans: "label"
+    }
+];
+
+const VOCAB_DND = [
+    {
+        id: "t1",
+        title: "Text 1: First Aid for a Steam Burn",
+        bank: ["cool", "blisters", "doctor"],
+        parts: [
+            "If a coworker touches a hot pipe and burns their hand, don't put ice or butter on it. First, put the hand under ",
+            { blank: "b1", ans: "cool" },
+            " running water for 20 minutes. Do not pop any ",
+            { blank: "b2", ans: "blisters" },
+            ". Cover the burn with a clean dressing, and call the first aider or a ",
+            { blank: "b3", ans: "doctor" },
+            " if it is bad."
+        ]
+    },
+    {
+        id: "t2",
+        title: "Text 2: Cleaning & Machine Safety",
+        bank: ["goggles", "supervisor", "guard"],
+        parts: [
+            "Before you wash the packaging line, always turn the machine off and keep the safety ",
+            { blank: "b4", ans: "guard" },
+            " closed. Wear gloves and ",
+            { blank: "b5", ans: "goggles" },
+            " when you use cleaning spray so it cannot splash in your eyes. If you see a broken cable or a leak, tell your ",
+            { blank: "b6", ans: "supervisor" },
+            " right away."
+        ]
+    }
+];
+
+// ==================== STATE ====================
+const STORAGE_KEY = "petFoodSafetyPackA2_v1";
+
+let state = {
+    wuDone: false,
+    wuScore: 0,
+    wuAnswers: [], // { q, picked, right, ok }
+    simDone: false,
+    simScore: 0,
+    simRank: "Not finished yet",
+    vocabDone: false,
+    vocabA: 0,
+    vocabB: 0,
+    vocabC: 0,
+    emailRead: false,
+    name: "",
+    shift: "Morning (06:00–14:00)",
+    date: new Date().toISOString().slice(0, 10),
+    incType: "Near-Miss (nobody hurt)",
+    incArea: "Coating & Oil Spray Line",
+    incWhat: "",
+    incAction: "",
+    incAdvice: ""
+};
+
+// Runtime (in-session)
+let wuIndex = 0;
+let wuOrder = [];
+let simCurrentId = "s1";
+let simStepNum = 1;
+let simRunScore = 0;
+let selectedChipId = null;
+
+// ==================== HELPERS ====================
+function shuffleArray(array) {
+    const arr = array.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+}
+
+function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function saveAll() {
+    state.name = document.getElementById("rep-name").value;
+    state.shift = document.getElementById("rep-shift").value;
+    state.date = document.getElementById("rep-date").value;
+    state.incType = document.getElementById("inc-type").value;
+    state.incArea = document.getElementById("inc-area").value;
+    state.incWhat = document.getElementById("inc-what").value;
+    state.incAction = document.getElementById("inc-action").value;
+    state.incAdvice = document.getElementById("inc-advice").value;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function loadSaved() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+        }
+    } catch (e) {}
+    document.getElementById("rep-name").value = state.name || "";
+    document.getElementById("rep-shift").value = state.shift || "Morning (06:00–14:00)";
+    document.getElementById("rep-date").value = state.date || new Date().toISOString().slice(0, 10);
+    document.getElementById("inc-type").value = state.incType || "Near-Miss (nobody hurt)";
+    document.getElementById("inc-area").value = state.incArea || "Coating & Oil Spray Line";
+    document.getElementById("inc-what").value = state.incWhat || "";
+    document.getElementById("inc-action").value = state.incAction || "";
+    document.getElementById("inc-advice").value = state.incAdvice || "";
+}
+
+function updateBadgesAndReport() {
+    const vocabTotal = state.vocabA + state.vocabB + state.vocabC;
+    const simDisplay = Math.max(0, state.simScore);
+    const total = state.wuScore + simDisplay + vocabTotal;
+
+    document.getElementById("globalScore").textContent = total;
+    document.getElementById("badge-warmup").textContent = state.wuScore + "/20";
+    document.getElementById("badge-sim").textContent = simDisplay + "/36";
+    document.getElementById("badge-vocab").textContent = vocabTotal + "/20";
+
+    // Report tiles
+    document.getElementById("rep-wu").textContent = state.wuScore;
+    document.getElementById("rep-wu-status").textContent = state.wuDone ? "Completed" : (state.wuScore > 0 ? "In progress" : "Not started yet");
+
+    document.getElementById("rep-sim").textContent = simDisplay;
+    document.getElementById("rep-sim-status").textContent = state.simDone ? state.simRank : (state.simScore > 0 ? "In progress" : "Not finished yet");
+
+    document.getElementById("rep-vocab").textContent = vocabTotal;
+    document.getElementById("rep-vocab-sub").textContent = "A: " + state.vocabA + "/7 • B: " + state.vocabB + "/7 • C: " + state.vocabC + "/6";
+
+    document.getElementById("rep-total").textContent = total;
+    const pct = Math.round((total / 76) * 100);
+    document.getElementById("rep-total-bar").style.width = Math.min(100, pct) + "%";
+
+    let rank = "Keep going!";
+    if (total >= 65) rank = "Safety Champion (" + pct + "%)";
+    else if (total >= 48) rank = "Safe Technician (" + pct + "%)";
+    else if (total > 0) rank = "Safety Trainee (" + pct + "%)";
+    document.getElementById("rep-rank").textContent = rank;
+
+    // Checklist
+    setCheck("chk-wu", state.wuDone, "20-Question Safety & First Aid Quiz");
+    setCheck("chk-sim", state.simDone, "Pet Food Plant Safety Simulator");
+    setCheck("chk-vocab", state.vocabDone, "20-Point Vocabulary Test");
+    setCheck("chk-email", state.emailRead, "Safety Reminder Email Reviewed");
+
+    // Dynamic A2 summary advice
+    const tips = [];
+    if (!state.wuDone && !state.simDone && !state.vocabDone) {
+        document.getElementById("rep-summary-text").textContent =
+            "You haven't finished any graded modules yet. Start with Module 1 (Warm-Up Quiz), then play the Safety Simulator and try the 20-Point Vocabulary Test.";
+        return;
+    }
+    if (state.wuDone && state.wuScore >= 16) tips.push("Great safety and first aid knowledge in the Warm-Up Quiz!");
+    else if (state.wuDone) tips.push("Review the missed first aid questions (especially burns, eye splashes, and electric shock).");
+    else tips.push("Finish the 20-Question Warm-Up Quiz.");
+
+    if (state.simDone && state.simScore >= 28) tips.push("Strong decisions and helpful advice in the Safety Simulator!");
+    else if (state.simDone) tips.push("Try the Safety Simulator again to practice polite, safe advice with coworkers.");
+    else tips.push("Complete the Safety Simulator (Module 2).");
+
+    if (state.vocabDone && vocabTotal >= 16) tips.push("Excellent safety vocabulary score!");
+    else if (state.vocabDone) tips.push("Practice the Match and Drag-and-Drop safety words once more.");
+    else tips.push("Take the 20-Point Vocabulary Test (Module 3).");
+
+    document.getElementById("rep-summary-text").textContent = tips.join(" ");
+}
+
+function setCheck(id, done, label) {
+    const el = document.getElementById(id);
+    el.textContent = (done ? "☑ " : "☐ ") + label;
+    el.className = "check-item" + (done ? " done" : "");
+}
+
+function syncReportMeta() {
+    saveAll();
+}
+
+// ==================== TABS ====================
+function switchTab(tabId) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+    });
+    document.querySelectorAll(".module-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabId);
+    });
+    if (tabId === "email") {
+        state.emailRead = true;
+        saveAll();
+        updateBadgesAndReport();
+    }
+    if (tabId === "report") {
+        updateBadgesAndReport();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== MODULE 1: WARM-UP QUIZ ====================
+function startWarmup() {
+    wuIndex = 0;
+    wuOrder = WARMUP_QUESTIONS.slice();
+    state.wuScore = 0;
+    state.wuDone = false;
+    state.wuAnswers = [];
+    document.getElementById("wu-start").style.display = "none";
+    document.getElementById("wu-end").style.display = "none";
+    document.getElementById("wu-game").style.display = "block";
+    renderWarmupQuestion();
+    updateBadgesAndReport();
+}
+
+function restartWarmup() {
+    startWarmup();
+}
+
+function renderWarmupQuestion() {
+    const item = wuOrder[wuIndex];
+    document.getElementById("wu-counter").textContent = "Question " + (wuIndex + 1) + " of " + wuOrder.length;
+    document.getElementById("wu-score-live").textContent = state.wuScore;
+    document.getElementById("wu-progress").style.width = ((wuIndex) / wuOrder.length * 100) + "%";
+
+    const catEl = document.getElementById("wu-cat");
+    if (item.cat === "firstaid") {
+        catEl.textContent = "First Aid";
+        catEl.className = "cat-badge cat-firstaid";
+    } else {
+        catEl.textContent = "Plant Safety";
+        catEl.className = "cat-badge cat-safety";
+    }
+
+    document.getElementById("wu-question").textContent = (wuIndex + 1) + ". " + item.q;
+
+    const choicesBox = document.getElementById("wu-choices");
+    choicesBox.innerHTML = "";
+    const shuffled = shuffleArray(item.opts);
+    const rightObj = item.opts.find(o => o.ok);
+
+    shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = opt.text;
+        btn.onclick = () => pickWarmup(opt, btn, rightObj.text, item);
+        choicesBox.appendChild(btn);
+    });
+
+    const fb = document.getElementById("wu-feedback");
+    fb.className = "feedback";
+    document.getElementById("wu-next-btn").style.display = "none";
+}
+
+function pickWarmup(opt, clickedBtn, rightText, item) {
+    const allBtns = document.querySelectorAll("#wu-choices .choice-btn");
+    allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === rightText) b.classList.add("selected-correct");
+    });
+
+    const fb = document.getElementById("wu-feedback");
+    const lbl = document.getElementById("wu-fb-label");
+    if (opt.ok) {
+        state.wuScore += 1;
+        lbl.textContent = "✓ Correct! (+1 point)";
+        fb.className = "feedback fb-good show";
+    } else {
+        clickedBtn.classList.add("selected-wrong");
+        lbl.textContent = "✗ Not quite right (0 points) — Correct answer highlighted in green.";
+        fb.className = "feedback fb-bad show";
+    }
+
+    state.wuAnswers.push({ q: item.q, picked: opt.text, right: rightText, ok: opt.ok });
+    document.getElementById("wu-score-live").textContent = state.wuScore;
+    document.getElementById("wu-fb-text").textContent = item.fb;
+    document.getElementById("wu-fb-advice").textContent = item.adv;
+
+    const nextBtn = document.getElementById("wu-next-btn");
+    nextBtn.style.display = "inline-flex";
+    nextBtn.textContent = (wuIndex + 1 === wuOrder.length) ? "See Warm-Up Results →" : "Next Question →";
+    updateBadgesAndReport();
+    saveAll();
+}
+
+function nextWarmup() {
+    wuIndex += 1;
+    if (wuIndex >= wuOrder.length) {
+        finishWarmup();
+    } else {
+        renderWarmupQuestion();
+    }
+}
+
+function finishWarmup() {
+    state.wuDone = true;
+    saveAll();
+    updateBadgesAndReport();
+
+    document.getElementById("wu-game").style.display = "none";
+    document.getElementById("wu-end").style.display = "block";
+    document.getElementById("wu-final-score").textContent = "Final Warm-Up Score: " + state.wuScore + " / 20 points";
+
+    let msg = "Good effort! Read the answers you missed below, then practice them in the Safety Simulator.";
+    if (state.wuScore >= 18) msg = "Outstanding! You have strong safety and first aid knowledge for a pet food plant technician.";
+    else if (state.wuScore >= 13) msg = "Well done! Review the few questions below so you remember every safety rule.";
+    document.getElementById("wu-final-msg").textContent = msg;
+
+    const list = document.getElementById("wu-review-list");
+    list.innerHTML = "";
+    state.wuAnswers.forEach((a, idx) => {
+        const div = document.createElement("div");
+        div.className = "review-item" + (a.ok ? " ok" : "");
+        const title = document.createElement("div");
+        title.innerHTML = "<strong>Q" + (idx + 1) + ":</strong> ";
+        title.appendChild(document.createTextNode(a.q));
+        const body = document.createElement("div");
+        body.style.marginTop = "0.25rem";
+        body.textContent = a.ok ? ("✓ Your answer: " + a.picked) : ("✗ You picked: " + a.picked + "  |  ✓ Best answer: " + a.right);
+        div.appendChild(title);
+        div.appendChild(body);
+        list.appendChild(div);
+    });
+}
+
+// ==================== MODULE 2: SAFETY SIMULATOR ====================
+function showSimScreen(id) {
+    document.querySelectorAll(".sim-screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("sim-" + id).classList.add("active");
+}
+
+function startSim() {
+    simRunScore = 0;
+    simCurrentId = "s1";
+    simStepNum = 1;
+    state.simScore = 0;
+    state.simDone = false;
+    state.simRank = "In progress";
+    document.getElementById("sim-score-live").textContent = "0";
+    showSimScreen("game");
+    renderSimStep();
+    updateBadgesAndReport();
+}
+
+function renderSimStep() {
+    const data = SIM_STEPS[simCurrentId];
+    document.getElementById("sim-step-counter").textContent = "Step " + simStepNum + " of 12";
+    document.getElementById("sim-progress").style.width = Math.min(100, ((simStepNum - 1) / 12) * 100) + "%";
+    document.getElementById("sim-header").innerHTML = data.isEmergency
+        ? '<div class="emergency-badge">⚠️ EMERGENCY SITUATION — CHOOSE CAREFULLY</div>'
+        : "";
+    document.getElementById("sim-title").textContent = data.title;
+    document.getElementById("sim-desc").textContent = data.desc;
+
+    const container = document.getElementById("sim-choices");
+    container.innerHTML = "";
+    document.getElementById("sim-feedback").className = "feedback";
+    document.getElementById("sim-next-btn").style.display = "none";
+    document.getElementById("sim-report-btn").style.display = "none";
+
+    shuffleArray(data.choices).forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = choice.text;
+        btn.onclick = () => handleSimChoice(choice, btn);
+        container.appendChild(btn);
+    });
+}
+
+function handleSimChoice(choice, btn) {
+    const data = SIM_STEPS[simCurrentId];
+    const fbBox = document.getElementById("sim-feedback");
+    const lbl = document.getElementById("sim-pts-label");
+
+    if (data.isEmergency) {
+        if (choice.type === "bad") lbl.textContent = "⚠️ SERIOUS SAFETY ERROR";
+        else if (choice.pts === 3) lbl.textContent = "EXCELLENT EMERGENCY ACTION (+3 points)";
+        else lbl.textContent = "GOOD EMERGENCY ACTION (+2 points)";
+    } else {
+        lbl.textContent = choice.pts >= 0
+            ? ("+" + choice.pts + (choice.pts === 1 ? " Safety Point" : " Safety Points"))
+            : (choice.pts + " Penalty Point — Try another choice!");
+    }
+
+    document.getElementById("sim-fb-text").textContent = choice.fb;
+    document.getElementById("sim-phrase-text").textContent = "\"" + choice.phrase + "\"";
+    document.getElementById("sim-dq-text").textContent = choice.dq;
+    fbBox.className = "feedback show " + (choice.type === "good" ? "fb-good" : "fb-bad");
+
+    if (choice.gameOver) {
+        document.querySelectorAll("#sim-choices .choice-btn").forEach(b => b.disabled = true);
+        btn.classList.add("selected-wrong");
+        const reportBtn = document.getElementById("sim-report-btn");
+        reportBtn.style.display = "inline-flex";
+        reportBtn.onclick = () => {
+            document.getElementById("sim-gameover-desc").textContent = choice.fb;
+            document.getElementById("sim-gameover-dq").textContent = choice.dq;
+            showSimScreen("gameover");
+        };
+        state.simScore = Math.max(0, simRunScore);
+        state.simRank = "Shift stopped (Emergency error)";
+        updateBadgesAndReport();
+        saveAll();
+        return;
+    }
+
+    if (choice.pts === -1) {
+        simRunScore += choice.pts;
+        state.simScore = Math.max(0, simRunScore);
+        document.getElementById("sim-score-live").textContent = simRunScore;
+        btn.disabled = true;
+        btn.classList.add("selected-wrong");
+        updateBadgesAndReport();
+        return;
+    }
+
+    simRunScore += choice.pts;
+    state.simScore = Math.max(0, simRunScore);
+    document.getElementById("sim-score-live").textContent = simRunScore;
+    document.querySelectorAll("#sim-choices .choice-btn").forEach(b => b.disabled = true);
+    btn.classList.add(choice.type === "good" ? "selected-correct" : "selected-wrong");
+
+    const nextBtn = document.getElementById("sim-next-btn");
+    nextBtn.style.display = "inline-flex";
+    const nextId = choice.path || choice.next || data.next;
+    nextBtn.textContent = (nextId === "final") ? "Finish Shift & See Report →" : "Next Scenario →";
+    nextBtn.onclick = () => {
+        simCurrentId = nextId;
+        if (nextId === "final") {
+            finishSim();
+        } else {
+            simStepNum += 1;
+            renderSimStep();
+        }
+    };
+    updateBadgesAndReport();
+    saveAll();
+}
+
+function finishSim() {
+    const finalScore = Math.max(0, simRunScore);
+    state.simScore = finalScore;
+    state.simDone = true;
+    const band = SIM_BANDS.find(b => finalScore >= b.min && finalScore <= b.max) || SIM_BANDS[SIM_BANDS.length - 1];
+    state.simRank = band.label;
+
+    document.getElementById("sim-final-stats").textContent = "Final Score: " + finalScore + " / 36 Points";
+    document.getElementById("sim-final-msg").innerHTML = "<strong>Technician Rank: " + band.label + "</strong><br>" + band.msg;
+
+    const pills = document.getElementById("sim-vocab-pills");
+    pills.innerHTML = "";
+    SIM_VOCAB_PILLS.forEach(w => {
+        const span = document.createElement("span");
+        span.className = "vpill";
+        span.textContent = w;
+        pills.appendChild(span);
+    });
+
+    showSimScreen("final");
+    saveAll();
+    updateBadgesAndReport();
+}
+
+// ==================== MODULE 3: 20-PT VOCABULARY TEST ====================
+function buildVocabTest() {
+    // Part A: Def bank + match rows
+    const defList = document.getElementById("def-bank-list");
+    defList.innerHTML = "";
+    VOCAB_DEFS.forEach(d => {
+        const row = document.createElement("div");
+        row.innerHTML = "<strong>" + d.letter + ".</strong> " + d.text;
+        defList.appendChild(row);
+    });
+
+    const matchBox = document.getElementById("match-container");
+    matchBox.innerHTML = "";
+    VOCAB_MATCH.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "match-row";
+        row.id = "match-row-" + idx;
+
+        const w = document.createElement("div");
+        w.className = "match-word";
+        w.textContent = (idx + 1) + ". " + item.word;
+
+        const sel = document.createElement("select");
+        sel.className = "match-select";
+        sel.id = "match-sel-" + idx;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "-- Choose A–G --";
+        sel.appendChild(placeholder);
+        VOCAB_DEFS.forEach(d => {
+            const opt = document.createElement("option");
+            opt.value = d.letter;
+            opt.textContent = d.letter + ": " + d.text.slice(0, 52) + (d.text.length > 52 ? "…" : "");
+            sel.appendChild(opt);
+        });
+
+        const fb = document.createElement("div");
+        fb.className = "item-fb";
+        fb.id = "match-fb-" + idx;
+
+        row.appendChild(w);
+        row.appendChild(sel);
+        row.appendChild(fb);
+        matchBox.appendChild(row);
+    });
+
+    // Part B: Multiple choice
+    const mcqBox = document.getElementById("mcq-container");
+    mcqBox.innerHTML = "";
+    VOCAB_MCQ.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-item";
+        card.id = "mcq-item-" + idx;
+
+        const q = document.createElement("div");
+        q.className = "mcq-q";
+        q.textContent = item.q;
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "mcq-opts";
+        shuffleArray(item.opts).forEach(optVal => {
+            const lbl = document.createElement("label");
+            lbl.className = "mcq-label";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "vmcq-" + idx;
+            radio.value = optVal;
+            lbl.appendChild(radio);
+            lbl.appendChild(document.createTextNode(optVal));
+            optsWrap.appendChild(lbl);
+        });
+
+        const fb = document.createElement("div");
+        fb.className = "item-fb";
+        fb.id = "mcq-fb-" + idx;
+        fb.style.marginTop = "0.45rem";
+
+        card.appendChild(q);
+        card.appendChild(optsWrap);
+        card.appendChild(fb);
+        mcqBox.appendChild(card);
+    });
+
+    // Part C: Drag and Drop (with tap-to-place fallback!)
+    const dndBox = document.getElementById("dnd-container");
+    dndBox.innerHTML = "";
+    VOCAB_DND.forEach(block => {
+        const wrap = document.createElement("div");
+        wrap.className = "dnd-block";
+        wrap.id = "dnd-block-" + block.id;
+
+        const h = document.createElement("h3");
+        h.style.margin = "0 0 0.25rem 0";
+        h.textContent = block.title;
+        wrap.appendChild(h);
+
+        const bank = document.createElement("div");
+        bank.className = "word-bank";
+        bank.id = "bank-" + block.id;
+        bank.setAttribute("data-block", block.id);
+        enableBankDrop(bank);
+
+        shuffleArray(block.bank).forEach((word, wIdx) => {
+            const chip = createDragChip(word, block.id, "chip-" + block.id + "-" + wIdx);
+            bank.appendChild(chip);
+        });
+        wrap.appendChild(bank);
+
+        const p = document.createElement("div");
+        p.className = "cloze-text";
+        block.parts.forEach(part => {
+            if (typeof part === "string") {
+                p.appendChild(document.createTextNode(part));
+            } else {
+                const dz = document.createElement("span");
+                dz.className = "drop-zone";
+                dz.id = "dz-" + part.blank;
+                dz.setAttribute("data-block", block.id);
+                dz.setAttribute("data-ans", part.ans);
+                dz.setAttribute("aria-label", "Blank for " + block.title);
+                dz.textContent = "drop here";
+                enableDropZone(dz);
+                p.appendChild(dz);
+            }
+        });
+        wrap.appendChild(p);
+
+        const fb = document.createElement("div");
+        fb.className = "item-fb";
+        fb.id = "dnd-fb-" + block.id;
+        fb.style.marginTop = "0.6rem";
+        wrap.appendChild(fb);
+
+        dndBox.appendChild(wrap);
+    });
+}
+
+function createDragChip(word, blockId, chipId) {
+    const chip = document.createElement("span");
+    chip.className = "drag-chip";
+    chip.id = chipId;
+    chip.textContent = word;
+    chip.setAttribute("draggable", "true");
+    chip.setAttribute("data-word", word);
+    chip.setAttribute("data-block", blockId);
+
+    chip.addEventListener("dragstart", e => {
+        chip.classList.add("dragging");
+        e.dataTransfer.setData("text/plain", chip.id);
+        e.dataTransfer.effectAllowed = "move";
+    });
+    chip.addEventListener("dragend", () => {
+        chip.classList.remove("dragging");
+    });
+
+    // Click/Tap support for mobile & mouse users
+    chip.addEventListener("click", e => {
+        e.stopPropagation();
+        if (chip.parentElement && chip.parentElement.classList.contains("drop-zone")) {
+            returnChipToBank(chip);
+            return;
+        }
+        if (selectedChipId === chip.id) {
+            chip.classList.remove("selected");
+            selectedChipId = null;
+        } else {
+            document.querySelectorAll(".drag-chip.selected").forEach(c => c.classList.remove("selected"));
+            chip.classList.add("selected");
+            selectedChipId = chip.id;
+        }
+    });
+    return chip;
+}
+
+function returnChipToBank(chip) {
+    const blockId = chip.getAttribute("data-block");
+    const parent = chip.parentElement;
+    if (parent && parent.classList.contains("drop-zone")) {
+        parent.innerHTML = "drop here";
+        parent.classList.remove("filled", "correct", "wrong");
+    }
+    chip.classList.remove("selected", "dragging");
+    selectedChipId = null;
+    document.getElementById("bank-" + blockId).appendChild(chip);
+}
+
+function placeChipInZone(chip, zone) {
+    const chipBlock = chip.getAttribute("data-block");
+    const zoneBlock = zone.getAttribute("data-block");
+    if (chipBlock !== zoneBlock) {
+        showToast("Use a word from this text's box!");
+        return;
+    }
+    // If zone already has a chip, return it first
+    const existing = zone.querySelector(".drag-chip");
+    if (existing) {
+        returnChipToBank(existing);
+    }
+    // If chip came from another zone, clear old zone
+    const oldParent = chip.parentElement;
+    if (oldParent && oldParent.classList.contains("drop-zone") && oldParent !== zone) {
+        oldParent.innerHTML = "drop here";
+        oldParent.classList.remove("filled", "correct", "wrong");
+    }
+    zone.innerHTML = "";
+    zone.appendChild(chip);
+    zone.classList.add("filled");
+    zone.classList.remove("correct", "wrong");
+    chip.classList.remove("selected", "dragging");
+    selectedChipId = null;
+}
+
+function enableDropZone(zone) {
+    zone.addEventListener("dragover", e => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+    });
+    zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+    zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const chipId = e.dataTransfer.getData("text/plain");
+        const chip = document.getElementById(chipId);
+        if (chip) placeChipInZone(chip, zone);
+    });
+    zone.addEventListener("click", () => {
+        if (selectedChipId) {
+            const chip = document.getElementById(selectedChipId);
+            if (chip) placeChipInZone(chip, zone);
+        } else {
+            const existing = zone.querySelector(".drag-chip");
+            if (existing) returnChipToBank(existing);
+        }
+    });
+}
+
+function enableBankDrop(bank) {
+    bank.addEventListener("dragover", e => {
+        e.preventDefault();
+        bank.classList.add("drag-over");
+    });
+    bank.addEventListener("dragleave", () => bank.classList.remove("drag-over"));
+    bank.addEventListener("drop", e => {
+        e.preventDefault();
+        bank.classList.remove("drag-over");
+        const chipId = e.dataTransfer.getData("text/plain");
+        const chip = document.getElementById(chipId);
+        if (chip && chip.getAttribute("data-block") === bank.getAttribute("data-block")) {
+            returnChipToBank(chip);
+        }
+    });
+}
+
+function checkVocabTest() {
+    // Part A (7 pts)
+    let scoreA = 0;
+    VOCAB_MATCH.forEach((item, idx) => {
+        const val = document.getElementById("match-sel-" + idx).value;
+        const row = document.getElementById("match-row-" + idx);
+        const fb = document.getElementById("match-fb-" + idx);
+        row.classList.remove("correct", "wrong");
+        if (val === item.ans) {
+            scoreA += 1;
+            row.classList.add("correct");
+            fb.className = "item-fb good";
+            fb.textContent = "✓ Correct! (" + item.ans + ")";
+        } else {
+            row.classList.add("wrong");
+            fb.className = "item-fb bad";
+            fb.textContent = "✗ Correct answer: " + item.ans;
+        }
+    });
+
+    // Part B (7 pts)
+    let scoreB = 0;
+    VOCAB_MCQ.forEach((item, idx) => {
+        const checked = document.querySelector('input[name="vmcq-' + idx + '"]:checked');
+        const card = document.getElementById("mcq-item-" + idx);
+        const fb = document.getElementById("mcq-fb-" + idx);
+        card.classList.remove("correct", "wrong");
+        if (checked && checked.value === item.ans) {
+            scoreB += 1;
+            card.classList.add("correct");
+            fb.className = "item-fb good";
+            fb.textContent = "✓ Correct! (" + item.ans + ")";
+        } else {
+            card.classList.add("wrong");
+            fb.className = "item-fb bad";
+            fb.textContent = "✗ Correct answer: " + item.ans;
+        }
+    });
+
+    // Part C (6 pts)
+    let scoreC = 0;
+    VOCAB_DND.forEach(block => {
+        const wrongs = [];
+        block.parts.forEach(part => {
+            if (typeof part === "object") {
+                const dz = document.getElementById("dz-" + part.blank);
+                const chip = dz.querySelector(".drag-chip");
+                const word = chip ? chip.getAttribute("data-word") : "";
+                dz.classList.remove("correct", "wrong");
+                if (word === part.ans) {
+                    scoreC += 1;
+                    dz.classList.add("correct");
+                } else {
+                    dz.classList.add("wrong");
+                    wrongs.push(part.ans);
+                }
+            }
+        });
+        const fb = document.getElementById("dnd-fb-" + block.id);
+        if (wrongs.length === 0) {
+            fb.className = "item-fb good";
+            fb.textContent = "✓ All 3 blanks are correct!";
+        } else {
+            fb.className = "item-fb bad";
+            fb.textContent = "✗ Check the red blanks. Missing correct word(s): " + wrongs.join(", ");
+        }
+    });
+
+    state.vocabA = scoreA;
+    state.vocabB = scoreB;
+    state.vocabC = scoreC;
+    state.vocabDone = true;
+
+    const total = scoreA + scoreB + scoreC;
+    document.getElementById("partA-pill").textContent = scoreA + " / 7 pts";
+    document.getElementById("partB-pill").textContent = scoreB + " / 7 pts";
+    document.getElementById("partC-pill").textContent = scoreC + " / 6 pts";
+
+    const sum = document.getElementById("vocab-summary");
+    sum.className = "feedback show " + (total >= 14 ? "fb-good" : "fb-info");
+    document.getElementById("vocab-summary-title").textContent = "Vocabulary Test Score: " + total + " / 20 points";
+    document.getElementById("vocab-summary-text").textContent =
+        "Part A (Match): " + scoreA + "/7  •  Part B (Multiple Choice): " + scoreB + "/7  •  Part C (Drag & Drop): " + scoreC + "/6. " +
+        (total >= 17 ? "Great work! Your safety English is very strong." : (total >= 12 ? "Good job! Review the red items and try again." : "Keep practicing! Read the Safety Email and reset to try again."));
+
+    updateBadgesAndReport();
+    saveAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetVocabTest() {
+    state.vocabA = 0;
+    state.vocabB = 0;
+    state.vocabC = 0;
+    state.vocabDone = false;
+    selectedChipId = null;
+    document.getElementById("partA-pill").textContent = "0 / 7 pts";
+    document.getElementById("partB-pill").textContent = "0 / 7 pts";
+    document.getElementById("partC-pill").textContent = "0 / 6 pts";
+    document.getElementById("vocab-summary").className = "feedback";
+    buildVocabTest();
+    updateBadgesAndReport();
+    saveAll();
+    showToast("Vocabulary test reset!");
+}
+
+// ==================== MODULE 4: SAFETY EMAIL ====================
+function toggleAdviceHighlight() {
+    const body = document.getElementById("email-body-content");
+    const legend = document.getElementById("hl-legend");
+    const btn = document.getElementById("toggle-hl-btn");
+    const active = body.classList.toggle("show-advice");
+    legend.classList.toggle("show", active);
+    btn.textContent = active ? "Hide Advice Highlights" : "Highlight Advice Phrases";
+}
+
+function copyEmailText() {
+    const header =
+        "From: Marta Lopez, Safety Coordinator <safety@pawsandgrain.example>\n" +
+        "To: All Production, Maintenance & Warehouse Technicians\n" +
+        "Subject: Important Safety Reminder: Stay Safe on Your Shift\n\n";
+    const bodyText = document.getElementById("email-body-content").innerText;
+    const full = header + bodyText;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(() => showToast("Email copied!"))
+            .catch(() => fallbackCopy(full));
+    } else {
+        fallbackCopy(full);
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Email copied!"); }
+    catch (e) { showToast("Select and copy the email text."); }
+    document.body.removeChild(ta);
+}
+
+// ==================== MODULE 5: REPORT ====================
+function loadSampleReport() {
+    document.getElementById("inc-type").value = "Near-Miss (nobody hurt)";
+    document.getElementById("inc-area").value = "Coating & Oil Spray Line";
+    document.getElementById("inc-what").value = "Oil leaked from a hose onto the floor next to the conveyor belt. A coworker almost slipped and fell, but nobody was hurt.";
+    document.getElementById("inc-action").value = "I put up a yellow wet-floor warning sign right away. I asked everyone to walk around the oil and called my supervisor and maintenance to fix the hose.";
+    document.getElementById("inc-advice").value = "Workers should check the floor near the coating line every hour. Always clean spills fast and never walk away from a slippery floor.";
+    saveAll();
+    showToast("Example report loaded!");
+}
+
+function clearIncidentForm() {
+    document.getElementById("inc-what").value = "";
+    document.getElementById("inc-action").value = "";
+    document.getElementById("inc-advice").value = "";
+    saveAll();
+    showToast("Report form cleared.");
+}
+
+function downloadTextReport() {
+    saveAll();
+    const vocabTotal = state.vocabA + state.vocabB + state.vocabC;
+    const simDisplay = Math.max(0, state.simScore);
+    const total = state.wuScore + simDisplay + vocabTotal;
+    const pct = Math.round((total / 76) * 100);
+
+    const lines = [
+        "============================================================",
+        "  PAWS & GRAIN PET FOOD PLANT - A2 SAFETY TRAINING REPORT",
+        "============================================================",
+        "Worker / Student : " + (state.name || "(Not entered)"),
+        "Shift            : " + state.shift,
+        "Date             : " + state.date,
+        "",
+        "--- TRAINING SCORES ---",
+        "1. Warm-Up Quiz (Safety & First Aid) : " + state.wuScore + " / 20" + (state.wuDone ? "  [Completed]" : "  [In progress]"),
+        "2. Safety Simulator                  : " + simDisplay + " / 36  (" + state.simRank + ")",
+        "3. Vocabulary Test                   : " + vocabTotal + " / 20  (Part A: " + state.vocabA + "/7, Part B: " + state.vocabB + "/7, Part C: " + state.vocabC + "/6)",
+        "4. Safety Email Reviewed             : " + (state.emailRead ? "Yes" : "No"),
+        "TOTAL SCORE                          : " + total + " / 76 (" + pct + "%)",
+        "",
+        "--- SIMPLE WORKPLACE SAFETY REPORT ---",
+        "Report Type      : " + state.incType,
+        "Area in Plant    : " + state.incArea,
+        "",
+        "1. What happened?",
+        state.incWhat || "(Blank)",
+        "",
+        "2. What did you do first?",
+        state.incAction || "(Blank)",
+        "",
+        "3. Advice for other workers next time:",
+        state.incAdvice || "(Blank)",
+        "============================================================"
+    ].join("\n");
+
+    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeName = (state.name || "worker").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "worker";
+    a.href = url;
+    a.download = "pet-food-safety-report-" + safeName + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Report downloaded (.txt)!");
+}
+
+function resetEverything() {
+    if (!confirm("Reset all your quiz, simulator, vocabulary scores, and report fields?")) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = {
+        wuDone: false, wuScore: 0, wuAnswers: [],
+        simDone: false, simScore: 0, simRank: "Not finished yet",
+        vocabDone: false, vocabA: 0, vocabB: 0, vocabC: 0,
+        emailRead: false,
+        name: "", shift: "Morning (06:00–14:00)",
+        date: new Date().toISOString().slice(0, 10),
+        incType: "Near-Miss (nobody hurt)",
+        incArea: "Coating & Oil Spray Line",
+        incWhat: "", incAction: "", incAdvice: ""
+    };
+    document.getElementById("rep-name").value = "";
+    document.getElementById("inc-what").value = "";
+    document.getElementById("inc-action").value = "";
+    document.getElementById("inc-advice").value = "";
+    document.getElementById("wu-start").style.display = "block";
+    document.getElementById("wu-game").style.display = "none";
+    document.getElementById("wu-end").style.display = "none";
+    showSimScreen("start");
+    resetVocabTest();
+    updateBadgesAndReport();
+    showToast("All progress reset.");
+}
+
+// ==================== INIT ====================
+loadSaved();
+buildVocabTest();
+updateBadgesAndReport();
+</script>
+</body>
+</html>
