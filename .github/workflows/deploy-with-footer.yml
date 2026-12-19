@@ -1,0 +1,96 @@
+name: Deploy GitHub Pages with Footer
+
+on:
+  push:
+    branches: ["main"] # Change to "master" if your repo uses master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inject bilingual footer into HTML files
+        env:
+          SITE_URL: "https://balmain-english.github.io/decisionmaker-pro/"
+          SITE_NAME: "Balmain English"
+          AUTHOR: "Laurence Fagan"
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          from datetime import datetime
+          from pathlib import Path
+
+          year = datetime.now().year
+          site_url = os.environ["SITE_URL"]
+          site_name = os.environ["SITE_NAME"]
+          author = os.environ["AUTHOR"]
+
+          footer = f"""<!-- auto-footer -->
+          <footer style="margin-top:3rem;padding:1.25rem 1rem;border-top:1px solid #d0d7de;font-size:0.875rem;color:#57606a;text-align:center;line-height:1.6;">
+            <p style="margin:0 0 0.4rem;">
+              &copy; {year} {author} / {site_name}. Free to use for educational and non-commercial purposes only, provided proper credit and a link to <a href="{site_url}">{site_name}</a> are given.
+            </p>
+            <p style="margin:0;" lang="fr">
+              &copy; {year} {author} / {site_name}. Utilisation libre uniquement &agrave; des fins &eacute;ducatives et non commerciales, sous r&eacute;serve de mentionner la source et d&rsquo;inclure un lien vers <a href="{site_url}">{site_name}</a>.
+            </p>
+          </footer>
+          """
+
+          body_close = re.compile(r"</body>", re.IGNORECASE)
+          count = 0
+
+          for path in Path(".").rglob("*"):
+              if path.suffix.lower() not in {".html", ".htm"} or not path.is_file():
+                  continue
+              if any(part.startswith(".") for part in path.parts):
+                  continue
+
+              try:
+                  text = path.read_text(encoding="utf-8-sig")
+                  enc = "utf-8"
+              except UnicodeDecodeError:
+                  text = path.read_text(encoding="cp1252")
+                  enc = "cp1252"
+
+              if "<!-- auto-footer -->" in text:
+                  continue
+
+              matches = list(body_close.finditer(text))
+              if matches:
+                  last = matches[-1]
+                  updated = text[:last.start()] + footer + text[last.start():]
+              else:
+                  updated = text + "\n" + footer
+
+              path.write_text(updated, encoding=enc)
+              count += 1
+
+          print(f"Injected footer into {count} HTML file(s).")
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
