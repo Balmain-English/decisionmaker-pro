@@ -40,13 +40,15 @@ jobs:
           site_name = os.environ["SITE_NAME"]
           author = os.environ["AUTHOR"]
 
+          license_url = "https://creativecommons.org/licenses/by-nc/4.0/"
+
           footer = f"""<!-- auto-footer -->
           <footer style="margin-top:3rem;padding:1.25rem 1rem;border-top:1px solid #d0d7de;font-size:0.875rem;color:#57606a;text-align:center;line-height:1.6;">
-            <p style="margin:0 0 0.4rem;">
-              &copy; {year} {author} / {site_name}. Free to use for educational and non-commercial purposes only, provided proper credit and a link to <a href="{site_url}">{site_name}</a> are given.
+            <p style="margin:0 0 0.4rem;" lang="en">
+              Unless otherwise noted, original content is licensed under <a rel="license" href="{license_url}">CC BY-NC 4.0</a>. You may share and adapt it for noncommercial purposes if you credit <a href="{site_url}">{author} / {site_name}</a>, indicate changes, and link to the license. Third-party materials remain under their own terms.
             </p>
             <p style="margin:0;" lang="fr">
-              &copy; {year} {author} / {site_name}. Utilisation libre uniquement &agrave; des fins &eacute;ducatives et non commerciales, sous r&eacute;serve de mentionner la source et d&rsquo;inclure un lien vers <a href="{site_url}">{site_name}</a>.
+              Sauf indication contraire, le contenu original est mis à disposition selon la licence <a rel="license" href="{license_url}">CC BY-NC 4.0</a>. Vous pouvez le partager et l’adapter à des fins non commerciales, en créditant <a href="{site_url}">{author} / {site_name}</a>, en indiquant toute modification et en faisant un lien vers la licence. Les contenus de tiers restent soumis à leurs propres conditions.
             </p>
           </footer>
           """

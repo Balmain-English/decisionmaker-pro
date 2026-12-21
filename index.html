@@ -153,7 +153,7 @@
     .btn-footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 4px; font-size: 0.6rem; font-weight: 500; color: var(--accent-blue); gap: 3px; }
     .exercise-btn:hover .btn-footer { color: var(--accent-hover); }
 
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); font-size: 0.68rem; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); font-size: 0.68rem; }
     #count { font-weight: 700; color: var(--accent-blue); }
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 10px; top: 10px; background: var(--accent-blue); color: #000; padding: 8px; z-index: 100; }
@@ -203,7 +203,8 @@
     <footer>
       <div>Decisionmaker Directory</div>
       <div>Showing <span id="count">0</span> exercises</div>
-      <div class="license-notice">Original content &copy; 2026 Laurence Fagan-Balmain English is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. You may share and adapt it for noncommercial purposes with attribution; indicate changes and link to the full license. Third-party materials remain under their own terms.</div>
+      <!-- auto-footer -->
+  <div class="license-notice" style="flex: 1 0 100%; width: 100%; margin-top: 8px; line-height: 1.6; text-align: center;"><p lang="en">Unless otherwise noted, original content is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. You may share and adapt it for noncommercial purposes if you credit Laurence Fagan-Balmain English, indicate changes, and link to the license. Third-party materials remain under their own terms.</p><p lang="fr">Sauf indication contraire, le contenu original est mis à disposition selon la licence <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Vous pouvez le partager et l’adapter à des fins non commerciales, en créditant Laurence Fagan-Balmain English, en indiquant toute modification et en faisant un lien vers la licence. Les contenus de tiers restent soumis à leurs propres conditions.</p></div>
   </footer>
   </div>
 
