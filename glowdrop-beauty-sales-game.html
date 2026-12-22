@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlowDrop Beauty | The Cosmetics Sales Game (A2)</title>
+<style>
+:root{
+  --bg:#fcf8f6;
+  --surface:#ffffff;
+  --surface-soft:#f8f0f3;
+  --ink:#2d1a26;
+  --muted:#674f5e;
+  --plum:#5c2344;
+  --plum-hover:#742e57;
+  --rose:#c24165;
+  --sage:#1f6f54;
+  --sage-bg:#ebf7f2;
+  --sage-border:#b7e2d1;
+  --amber:#8f5807;
+  --amber-bg:#fff6e5;
+  --amber-border:#f2d49b;
+  --red:#a62c37;
+  --red-bg:#fdeef0;
+  --red-border:#f0bcc2;
+  --line:#e8d9e0;
+  --focus:#b46a00;
+  --shadow:0 8px 24px rgba(64,23,46,.07);
+  --radius:18px;
+  --font-size:17px;
+}
+
+/* High contrast accessibility mode */
+body.high-contrast{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-soft:#f2f2f2;
+  --ink:#111111;
+  --muted:#333333;
+  --plum:#003344;
+  --plum-hover:#004d66;
+  --rose:#8f002b;
+  --sage:#005237;
+  --sage-bg:#e6f5ef;
+  --sage-border:#005237;
+  --amber:#663d00;
+  --amber-bg:#fff4d6;
+  --amber-border:#663d00;
+  --red:#80000c;
+  --red-bg:#ffe6e8;
+  --red-border:#80000c;
+  --line:#222222;
+  --focus:#005fcc;
+  --shadow:none;
+}
+
+body.large-text{--font-size:20px}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:var(--font-size)/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+/* Skip link for keyboard users */
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--plum);color:#fff;padding:12px 18px;border-radius:0 0 10px 0;font-weight:700;
+}
+.skip-link:focus{left:0}
+
+/* Accessibility Utility Bar */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);
+  padding:8px max(16px,calc((100% - 1020px)/2));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+body.high-contrast .toolbar{background:#fff}
+.toolbar-brand{
+  display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:var(--plum);
+}
+.toolbar-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-btn{
+  background:var(--surface-soft);color:var(--ink);
+  border:2px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:.86rem;font-weight:700;min-height:38px;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:.15s;
+}
+.tool-btn:hover{border-color:var(--plum);background:#f1e3ea}
+.tool-btn[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+
+/* Header */
+header.hero{
+  background:linear-gradient(125deg,#4f1d3b 0%,#83325b 55%,#b84b6b 100%);
+  color:#fff;
+  padding:30px max(20px,calc((100% - 1020px)/2)) 34px;
+}
+body.high-contrast header.hero{background:#002633;border-bottom:4px solid #111}
+.hero-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand-logo{
+  width:72px;height:72px;border-radius:20px;
+  background:rgba(255,255,255,.16);
+  border:2px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-weight:700;
+}
+header h1{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.12;margin:8px 0 6px}
+header p{margin:0;color:#fceef3;max-width:680px;font-size:1.05em}
+
+main{max-width:1020px;margin:24px auto;padding:0 16px 64px}
+
+.panel{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius);
+  padding:clamp(20px,3.2vw,34px);
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+
+.stage-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface-soft);color:var(--plum);
+  border:1.5px solid var(--line);
+  padding:5px 12px;border-radius:999px;
+  font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.stage-pill.emergency-tag{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+
+h2{font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25;margin:4px 0 12px;color:var(--plum)}
+h3{font-size:1.15rem;margin:18px 0 10px;color:var(--plum)}
+p{margin:10px 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* Shop Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.shop-card{
+  border:2px solid var(--line);border-radius:14px;padding:15px;background:#fdfafb;
+  transition:transform .15s ease;
+}
+.shop-card:hover{transform:translateY(-2px)}
+.shop-icon{font-size:1.6rem;display:block;margin-bottom:6px}
+.shop-card strong{display:block;color:var(--plum);font-size:1.03rem;margin-bottom:4px}
+
+/* Steps Box */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 18px}
+.step-item{
+  background:var(--surface-soft);border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;
+}
+.step-num{
+  width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;
+  font-weight:800;display:grid;place-items:center;flex-shrink:0;font-size:.9rem;margin-top:2px;
+}
+
+/* Player name field */
+.name-box{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:#fdf7f9;border:2px dashed var(--line);border-radius:14px;padding:14px 16px;margin:18px 0;
+}
+.name-box label{font-weight:700;color:var(--plum)}
+.name-box input{
+  font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:10px;
+  min-width:210px;max-width:100%;color:var(--ink);background:#fff;
+}
+
+/* Email & Detail Box */
+.email-card{
+  border-left:6px solid var(--plum);
+  background:#fcf5f8;
+  border-top:1.5px solid var(--line);
+  border-right:1.5px solid var(--line);
+  border-bottom:1.5px solid var(--line);
+  padding:18px 20px;border-radius:0 14px 14px 0;margin:16px 0;
+}
+.email-card.emergency{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-border)}
+.email-meta{
+  font-size:.9rem;color:var(--muted);padding-bottom:10px;margin-bottom:12px;
+  border-bottom:1px dashed var(--line);
+}
+.email-meta strong{color:var(--ink)}
+
+/* Emergency Banner */
+.emergency-banner{
+  background:linear-gradient(90deg,#a62c37,#d44858);
+  color:#fff;padding:12px 16px;border-radius:12px;font-weight:800;
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:1rem;
+  box-shadow:0 4px 14px rgba(166,44,55,.25);
+}
+@media (prefers-reduced-motion:no-preference){
+  .emergency-banner{animation:pulseGlow 2.2s ease-in-out infinite}
+  @keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.01)}}
+}
+
+/* Listen & Tip bar */
+.helper-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.tip-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber-border);
+  border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;
+}
+
+/* Inline clickable vocab words */
+.vocab-word{
+  background:none;border:0;padding:0 2px;font:inherit;color:var(--plum);
+  font-weight:700;text-decoration:underline dotted 2px var(--rose);text-underline-offset:4px;
+  cursor:pointer;border-radius:4px;
+}
+.vocab-word:hover{background:#f7e4ec}
+
+/* Buttons */
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{
+  outline:3px solid var(--focus);outline-offset:3px;
+}
+.btn{
+  border:2px solid transparent;border-radius:12px;padding:12px 20px;min-height:48px;
+  font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:.15s;
+}
+.btn-primary{background:var(--plum);color:#fff}
+.btn-primary:hover{background:var(--plum-hover)}
+.btn-secondary{background:var(--surface-soft);color:var(--plum);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--plum);background:#f1e3ea}
+.btn-listen{
+  background:#fff;color:var(--plum);border:2px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;min-height:38px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-listen:hover{border-color:var(--plum);background:var(--surface-soft)}
+.btn-listen.speaking{background:var(--sage-bg);border-color:var(--sage);color:var(--sage)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* Quiz */
+.question{padding:16px 0;border-top:1.5px solid var(--line)}
+.question:first-child{border-top:0;padding-top:4px}
+.question p.q-title{font-weight:800;margin:0 0 10px;color:var(--ink)}
+.answers{display:grid;gap:8px}
+.answer{
+  display:flex;gap:12px;align-items:center;border:2px solid var(--line);
+  padding:12px 14px;border-radius:12px;cursor:pointer;background:#fff;min-height:48px;
+}
+.answer:hover{border-color:var(--rose);background:#fff9fb}
+.answer input{width:20px;height:20px;accent-color:var(--plum);flex-shrink:0}
+.answer.is-correct{background:var(--sage-bg);border-color:var(--sage)}
+.answer.is-wrong{background:var(--red-bg);border-color:var(--red)}
+.q-explain{
+  margin-top:8px;padding:10px 13px;border-radius:10px;font-size:.93rem;
+  background:var(--surface-soft);border:1.5px solid var(--line);
+}
+.q-explain.good{background:var(--sage-bg);border-color:var(--sage-border);color:#144d39}
+.q-explain.bad{background:var(--red-bg);border-color:var(--red-border);color:#751a23}
+
+/* Game Status Bar */
+.status-grid{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--surface-soft);border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin-bottom:12px;
+}
+.status-chips{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.93rem}
+.status-chips strong{color:var(--plum)}
+.mood-box{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:4px 12px;font-weight:700;font-size:.9rem;
+}
+.mood-face{font-size:1.3rem}
+
+.progress-wrap{background:#eadbe2;height:12px;border-radius:999px;overflow:hidden;margin:8px 0 6px}
+.progress{height:100%;background:linear-gradient(90deg,var(--plum),var(--rose));width:0;transition:width .35s ease;border-radius:999px}
+.progress.emergency-bar{background:linear-gradient(90deg,var(--red),#e0584a)}
+body.high-contrast .progress{background:var(--plum)}
+body.high-contrast .progress.emergency-bar{background:var(--red)}
+
+/* Choices */
+.option-list{display:grid;gap:12px;margin-top:14px}
+.choice{
+  width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+  padding:15px 16px;border-radius:14px;color:var(--ink);min-height:58px;
+  display:flex;align-items:flex-start;gap:12px;transition:.15s;
+}
+.choice:hover:not(:disabled){border-color:var(--rose);box-shadow:0 4px 14px rgba(92,35,68,.09);background:#fff9fb}
+.letter{
+  flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:var(--surface-soft);color:var(--plum);font-weight:800;
+  display:grid;place-items:center;border:1.5px solid var(--line);margin-top:1px;
+}
+.choice-body{flex:1}
+.choice-text{font-weight:750;display:block}
+.choice-sub{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.choice:disabled{opacity:.82;cursor:default}
+.choice.selected-good{opacity:1;border:3px solid var(--sage);background:var(--sage-bg)}
+.choice.selected-warn{opacity:1;border:3px solid var(--amber);background:var(--amber-bg)}
+.choice.selected-bad{opacity:1;border:3px solid var(--red);background:var(--red-bg)}
+.choice.best-hint{opacity:1;border:2.5px dashed var(--sage);background:#f4fbf8}
+.choice-badge{
+  display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;
+  font-size:.78rem;font-weight:800;
+}
+.badge-best{background:var(--sage);color:#fff}
+.badge-pick{background:var(--plum);color:#fff}
+
+/* Feedback & Discussion */
+.feedback{
+  border-radius:14px;padding:16px 18px;margin-top:16px;border:2px solid var(--line);
+}
+.feedback.good{background:var(--sage-bg);border-color:var(--sage-border)}
+.feedback.warn{background:var(--amber-bg);border-color:var(--amber-border)}
+.feedback.bad{background:var(--red-bg);border-color:var(--red-border)}
+.feedback-head{font-size:1.08rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.talk-box{
+  background:var(--amber-bg);border:2px solid var(--amber-border);
+  border-radius:14px;padding:14px 16px;margin-top:16px;
+}
+.talk-box strong{color:var(--amber)}
+
+/* Ending & Certificate */
+.hero-result{
+  text-align:center;padding:24px 18px;border-radius:16px;
+  background:linear-gradient(135deg,#fcf0f5,#fff8ec);
+  border:2px solid var(--line);margin-bottom:18px;
+}
+body.high-contrast .hero-result{background:#f5f5f5;border-color:#111}
+.trophy{font-size:3.2rem;line-height:1.1;margin-bottom:8px}
+.stars{font-size:1.7rem;letter-spacing:4px;margin:8px 0}
+.scorebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.metric{
+  background:var(--surface-soft);border:2px solid var(--line);
+  padding:14px;border-radius:14px;text-align:center;
+}
+.metric strong{display:block;font-size:1.5rem;color:var(--plum);line-height:1.2}
+.cert-name{
+  display:inline-block;margin:6px 0 4px;padding:4px 14px;border-radius:999px;
+  background:var(--plum);color:#fff;font-weight:800;font-size:.95rem;
+}
+
+/* Word Helper Drawer */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(45,26,38,.45);z-index:100;
+}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);z-index:110;
+  background:#fff;border-left:3px solid var(--plum);
+  display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.18);
+}
+.drawer-head{
+  padding:16px 18px;border-bottom:2px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--surface-soft);
+}
+.drawer-head h2{margin:0;font-size:1.2rem}
+.drawer-search{padding:12px 18px;border-bottom:1px solid var(--line)}
+.drawer-search input{
+  width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;
+}
+.drawer-body{padding:14px 18px 28px;overflow-y:auto;flex:1}
+.dict-item{
+  padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;
+  background:#fdfafb;
+}
+.dict-word{font-weight:800;color:var(--plum);font-size:1.02rem}
+.dict-ex{font-size:.88rem;color:var(--muted);font-style:italic;margin-top:3px}
+
+/* Inline Tooltip Popup */
+.tooltip-pop{
+  position:fixed;z-index:150;max-width:290px;
+  background:#2d1a26;color:#fff;padding:12px 14px;border-radius:12px;
+  font-size:.9rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.tooltip-pop strong{color:#ffd8e5;display:block;margin-bottom:2px}
+.tooltip-pop .t-ex{color:#f2dce4;font-style:italic;font-size:.84rem;margin-top:4px;display:block}
+.tooltip-pop .t-close{
+  position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer;padding:2px 6px;
+}
+
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:14px 16px 30px}
+
+/* Mobile tweaks */
+@media(max-width:600px){
+  .toolbar{padding:8px 12px}
+  header.hero{padding:22px 16px 26px}
+  .brand-logo{width:56px;height:56px}
+  .panel{padding:18px 15px}
+  .choice{padding:13px 12px}
+  .letter{width:28px;height:28px;font-size:.88rem}
+}
+
+/* Clean Print Certificate */
+@media print{
+  .toolbar,.actions,.helper-row,.drawer,.drawer-backdrop,.tooltip-pop,.skip-link{display:none!important}
+  body{background:#fff;color:#000}
+  header.hero{background:#fff!important;color:#000!important;border-bottom:2px solid #000;padding:12px 0}
+  header p{color:#000!important}
+  .eyebrow{border:1px solid #000;color:#000}
+  .panel{box-shadow:none;border:1.5px solid #000}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to game</a>
+
+<!-- Sticky Accessibility & Helper Toolbar -->
+<nav class="toolbar" aria-label="Accessibility and study tools">
+  <div class="toolbar-brand">
+    <span aria-hidden="true">💄</span>
+    <span>GlowDrop Beauty · A2 Game</span>
+  </div>
+  <div class="toolbar-controls">
+    <button type="button" class="tool-btn" id="btnTextSize" aria-pressed="false" title="Make text bigger">
+      <span aria-hidden="true">🔤</span> <span>A+</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnContrast" aria-pressed="false" title="High contrast mode">
+      <span aria-hidden="true">◐</span> <span>Contrast</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnSlow" aria-pressed="true" title="Toggle slow reading voice">
+      <span aria-hidden="true">🐢</span> <span id="slowLabel">Slow voice</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnSound" aria-pressed="true" title="Toggle fun sound effects">
+      <span aria-hidden="true" id="soundIcon">🔔</span> <span id="soundLabel">Sound on</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnWordHelp" aria-expanded="false" aria-controls="wordDrawer">
+      <span aria-hidden="true">📖</span> <span>Word Help</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Header -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 5C24 5 11 20.5 11 29.5C11 36.9558 16.8203 43 24 43C31.1797 43 37 36.9558 37 29.5C37 20.5 24 5 24 5Z" fill="#FFD9E6" stroke="#FFFFFF" stroke-width="2.6"/>
+        <path d="M18.5 29C18.5 32.5 20.8 35.5 24 36.2" stroke="#5C2344" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="29.5" cy="24.5" r="2.5" fill="#FFFFFF"/>
+        <path d="M36 9L37.2 12.2L40.5 13.5L37.2 14.8L36 18L34.8 14.8L31.5 13.5L34.8 12.2L36 9Z" fill="#FFE79A"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Fun Business English · Low A2</span>
+      <h1>GlowDrop Beauty</h1>
+      <p><strong>Can you win Luna's 25 beauty shops?</strong> Play as a Sales Manager, make fun choices, and save the big launch!</p>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- WELCOME SCREEN -->
+  <section id="welcome" class="panel" aria-labelledby="welcomeTitle">
+    <span class="stage-pill">Start · Your Role</span>
+    <h2 id="welcomeTitle">Welcome, Sales Manager! 🎉</h2>
+    <p>You work at <strong>GlowDrop Beauty</strong>. Your <button type="button" class="vocab-word" data-word="factory">factory</button> makes fun skincare, lipsticks, soaps, bath bombs, and mini travel creams.</p>
+    <p>Today, you get an exciting email from <strong>Maya Lin</strong>! She is the <button type="button" class="vocab-word" data-word="buyer">buyer</button> for <strong>Luna Beauty</strong> — a growing chain with <strong>25 shops</strong> and <strong>4 fun styles</strong>:</p>
+
+    <div class="grid">
+      <div class="shop-card">
+        <span class="shop-icon" aria-hidden="true">✈️</span>
+        <strong>PocketGlow</strong>
+        Small train-station and airport shops. Cheap, cute mini creams and lip balms.
+      </div>
+      <div class="shop-card">
+        <span class="shop-icon" aria-hidden="true">🛁</span>
+        <strong>FamilyBath</strong>
+        Everyday family shops. Gentle, <button type="button" class="vocab-word" data-word="safe">safe</button> soaps and colourful bath bombs.
+      </div>
+      <div class="shop-card">
+        <span class="shop-icon" aria-hidden="true">🌿</span>
+        <strong>GreenLeaf Corner</strong>
+        Eco shops. <button type="button" class="vocab-word" data-word="natural">Natural</button> creams in <button type="button" class="vocab-word" data-word="recyclable">recyclable</button> paper boxes (no plastic!).
+      </div>
+      <div class="shop-card">
+        <span class="shop-icon" aria-hidden="true">✨</span>
+        <strong>Velvet Luna</strong>
+        Fancy city shops. Glass bottles and pretty <button type="button" class="vocab-word" data-word="gift box">gift boxes</button>.
+      </div>
+    </div>
+
+    <h3>How to play</h3>
+    <div class="steps">
+      <div class="step-item"><span class="step-num">1</span><span>Read Maya's email and answer 8 easy quiz questions.</span></div>
+      <div class="step-item"><span class="step-num">2</span><span>Pick your first reply email. Your choice picks your story path!</span></div>
+      <div class="step-item"><span class="step-num">3</span><span>Make <strong>12 fun decisions</strong> — including a crazy <strong>midway emergency</strong>!</span></div>
+      <div class="step-item"><span class="step-num">4</span><span>Win points, keep Maya smiling, and get your certificate!</span></div>
+    </div>
+
+    <div class="name-box">
+      <label for="playerNameInput">Your name (optional):</label>
+      <input type="text" id="playerNameInput" maxlength="32" placeholder="For example: Alex" autocomplete="given-name">
+      <span class="small muted">Used in your emails &amp; final certificate.</span>
+    </div>
+
+    <p class="small muted"><strong>Tip:</strong> Click any <button type="button" class="vocab-word" data-word="sample">dotted word</button> to see its meaning, or click <strong>📖 Word Help</strong> at the top anytime! Play alone, with your teacher, or in pairs.</p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnStart">Start the game →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 1: INCOMING EMAIL & QUIZ -->
+  <section id="opening" class="panel hidden" aria-labelledby="openingTitle">
+    <span class="stage-pill">Stage 1 of 4 · New Email</span>
+    <h2 id="openingTitle">You have a new email! 📧</h2>
+
+    <div class="helper-row">
+      <button type="button" class="btn-listen" data-listen="openingEmail">
+        <span aria-hidden="true">🔊</span> <span>Listen to email</span>
+      </button>
+      <span class="tip-pill">💡 Click dotted words for easy meanings</span>
+    </div>
+
+    <article class="email-card" id="openingEmailText">
+      <div class="email-meta">
+        <strong>From:</strong> Maya Lin, Head <button type="button" class="vocab-word" data-word="buyer">Buyer</button> · Luna Beauty<br>
+        <strong>To:</strong> <span class="player-name-slot">Sales Manager</span>, GlowDrop Beauty<br>
+        <strong>Subject:</strong> New beauty supplier for our 25 shops! 💄
+      </div>
+      <p>Hi <span class="player-name-slot">there</span>,</p>
+      <p>We are looking for a fun, friendly cosmetics company to work with our <strong>25 shops</strong> in Europe.</p>
+      <p>We want skincare, lipsticks, soaps, bath bombs and travel minis. Our 4 shop types are very different! <strong>PocketGlow</strong> needs cheap minis. <strong>FamilyBath</strong> needs gentle, <button type="button" class="vocab-word" data-word="safe">safe</button> soaps. <strong>GreenLeaf Corner</strong> wants <button type="button" class="vocab-word" data-word="natural">natural</button> products in <button type="button" class="vocab-word" data-word="recyclable">recyclable</button> paper boxes (no plastic!). <strong>Velvet Luna</strong> wants fancy glass bottles and <button type="button" class="vocab-word" data-word="gift box">gift boxes</button>.</p>
+      <p>We love good quality, clear <button type="button" class="vocab-word" data-word="price">prices</button>, and on-time <button type="button" class="vocab-word" data-word="delivery">delivery</button>.</p>
+      <p>Are you interested? Please send a short email about your company and your best products. Then we can set up a quick <button type="button" class="vocab-word" data-word="meeting">meeting</button>!</p>
+      <p>Best wishes,<br><strong>Maya Lin</strong> · Luna Beauty Shops</p>
+    </article>
+
+    <h3>Part A: Did you understand?</h3>
+    <div id="comprehension"></div>
+
+    <h3>Part B: Useful words</h3>
+    <div id="vocabulary"></div>
+
+    <div class="talk-box">
+      <strong>🗣️ Talk about it:</strong> Which of the 4 Luna shops do you like best? Why?
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnCheckOpening">Check my answers ✓</button>
+      <button type="button" class="btn btn-secondary" id="btnOpenHelpFromQuiz">📖 Open Word Help</button>
+    </div>
+    <div id="openingFeedback" aria-live="polite"></div>
+  </section>
+
+  <!-- STAGE 2: FIRST REPLY -->
+  <section id="reply" class="panel hidden" aria-labelledby="replyTitle">
+    <span class="stage-pill">Stage 2 of 4 · Your First Reply</span>
+    <h2 id="replyTitle">What email will you send to Maya? ✍️</h2>
+    <p>Choose <strong>one email</strong> to send back. Be friendly and smart — your choice opens your story path!</p>
+    <div id="initialChoices" class="option-list"></div>
+    <div class="talk-box">
+      <strong>🗣️ Talk before choosing:</strong> Is it good to promise everything in 7 days? Or is it better to ask a few easy questions first?
+    </div>
+    <div id="initialFeedback" aria-live="polite"></div>
+  </section>
+
+  <!-- STAGE 3: 12 DECISIONS GAME -->
+  <section id="game" class="panel hidden" aria-labelledby="scenarioTitle">
+    <div class="status-grid">
+      <div class="status-chips">
+        <span id="routeLabel">Path: —</span>
+        <span id="stageLabel"><strong>1 / 12</strong></span>
+        <span>Score: <strong id="score">0</strong> pts</span>
+      </div>
+      <div class="mood-box" id="moodBox" aria-live="polite">
+        <span class="mood-face" id="moodFace" aria-hidden="true">😊</span>
+        <span id="moodText">Maya: Happy</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progressBar">
+      <div id="progress" class="progress"></div>
+    </div>
+    <div class="small muted" id="progressText">Decision 1 of 12</div>
+
+    <div id="emergencyBanner" class="emergency-banner hidden" role="alert">
+      <span aria-hidden="true">🚨</span>
+      <span>BIG EMERGENCY · MIDWAY SURPRISE!</span>
+    </div>
+
+    <div style="margin-top:14px">
+      <span class="stage-pill" id="roleTag">Decision</span>
+    </div>
+    <h2 id="scenarioTitle"></h2>
+
+    <div class="helper-row">
+      <button type="button" class="btn-listen" data-listen="scenario">
+        <span aria-hidden="true">🔊</span> <span>Listen</span>
+      </button>
+      <span class="tip-pill hidden" id="scenarioTip"></span>
+    </div>
+
+    <p id="scenarioContext"></p>
+    <div class="email-card" id="scenarioDetail"></div>
+
+    <h3>What do you do?</h3>
+    <div id="scenarioChoices" class="option-list"></div>
+
+    <div id="scenarioFeedback" aria-live="polite"></div>
+    <div class="talk-box" id="scenarioDiscussion"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary hidden" id="btnNextScenario">Next decision →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4: ENDING -->
+  <section id="ending" class="panel hidden" aria-labelledby="endingTitle">
+    <span class="stage-pill">Stage 4 of 4 · Final Result</span>
+    <div class="hero-result">
+      <div class="trophy" id="endingTrophy" aria-hidden="true">🏆</div>
+      <div id="certNameWrap" class="hidden"><span class="cert-name" id="certName"></span></div>
+      <h2 id="endingTitle" style="margin:8px 0"></h2>
+      <div class="stars" id="endingStars" aria-label="Star rating"></div>
+      <p id="endingText" style="max-width:680px;margin:8px auto 0"></p>
+    </div>
+
+    <div class="helper-row" style="justify-content:center">
+      <button type="button" class="btn-listen" data-listen="ending">
+        <span aria-hidden="true">🔊</span> <span>Listen to result</span>
+      </button>
+    </div>
+
+    <div class="scorebox">
+      <div class="metric"><strong id="finalScore">0 / 130</strong><span class="small muted">Total points</span></div>
+      <div class="metric"><strong id="finalPath">—</strong><span class="small muted">Story path</span></div>
+      <div class="metric"><strong id="finalQuiz">—</strong><span class="small muted">Stage 1 quiz</span></div>
+      <div class="metric"><strong id="finalMood">—</strong><span class="small muted">Maya's final mood</span></div>
+    </div>
+
+    <h3>Let's talk! (Easy review)</h3>
+    <ol>
+      <li>Which decision was the funniest or most difficult?</li>
+      <li>What happened during the big emergency (Decision 6)? Did you save the day?</li>
+      <li>Name <strong>3 new English words</strong> you learned today!</li>
+      <li>What is one mistake you will NOT make next time you play?</li>
+    </ol>
+
+    <div class="talk-box">
+      <strong>🎤 1-Minute Challenge:</strong> Pretend you are calling your boss at GlowDrop Beauty! Say: (1) how many shops you won, (2) one problem you fixed, and (3) what happens next!
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnReplay">🔄 Play again (new choices!)</button>
+      <button type="button" class="btn btn-secondary" id="btnPrint">🖨️ Print my certificate</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  GlowDrop Beauty and Luna Beauty Shops are fun fictional companies made for A2 Business English practice. Works offline!
+</footer>
+
+<!-- Word Help Slide-Over Drawer -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="wordDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="wordDrawerTitle">
+  <div class="drawer-head">
+    <h2 id="wordDrawerTitle">📖 Easy Word Help</h2>
+    <button type="button" class="tool-btn" id="btnCloseDrawer" aria-label="Close Word Help">✕ Close</button>
+  </div>
+  <div class="drawer-search">
+    <label for="dictSearch" class="small muted" style="display:block;margin-bottom:4px">Find a word:</label>
+    <input type="search" id="dictSearch" placeholder="Type sample, discount, price...">
+  </div>
+  <div class="drawer-body" id="dictList"></div>
+</aside>
+
+<!-- Inline Tooltip Popup -->
+<div id="tooltipPop" class="tooltip-pop hidden" role="tooltip"></div>
+
+<script>
+"use strict";
+
+const VOCAB_GLOSSARY = [{"word": "buyer", "emoji": "🛒", "def": "The person at a shop who buys products from you.", "ex": "Maya is the buyer for 25 shops."}, {"word": "sample", "emoji": "🧴", "def": "A small free product to test before buying many.", "ex": "Can you send a lip balm sample?"}, {"word": "order", "emoji": "📋", "def": "A request to buy products.", "ex": "The client placed an order for 500 soaps."}, {"word": "stock", "emoji": "📦", "def": "Products ready in the building to sell or send.", "ex": "We have 200 boxes in stock today."}, {"word": "delivery", "emoji": "🚚", "def": "Bringing products to the shop.", "ex": "The delivery arrives on Monday."}, {"word": "discount", "emoji": "🏷️", "def": "A lower price (money off).", "ex": "She wants a 10% discount."}, {"word": "price", "emoji": "💶", "def": "How much money something costs.", "ex": "What is the price of one cream?"}, {"word": "budget", "emoji": "💰", "def": "The money a person or shop can spend.", "ex": "The shop has a small budget."}, {"word": "label", "emoji": "🔖", "def": "The sticker on a bottle or box with the product name.", "ex": "Check the label before printing!"}, {"word": "natural", "emoji": "🌿", "def": "Made from plants, not man-made chemicals.", "ex": "GreenLeaf wants natural soap."}, {"word": "recyclable", "emoji": "♻️", "def": "Paper or glass you can use again to make new things.", "ex": "We use recyclable paper boxes."}, {"word": "factory", "emoji": "🏭", "def": "The big building where you make the products.", "ex": "Our factory makes 1,000 lipsticks a day."}, {"word": "safe", "emoji": "✅", "def": "Not dangerous. Good for skin and health.", "ex": "Our baby soap is safe for skin."}, {"word": "shade", "emoji": "💄", "def": "One exact colour of lipstick or makeup.", "ex": "This pink shade is very popular."}, {"word": "scent", "emoji": "🌸", "def": "The smell of a cream, soap, or bath bomb.", "ex": "Rose and lemon are popular scents."}, {"word": "gift box", "emoji": "🎁", "def": "A pretty box with 2 or 3 products inside.", "ex": "Velvet Luna sells Christmas gift boxes."}, {"word": "contract", "emoji": "✍️", "def": "A written agreement between two companies.", "ex": "Both sides sign the contract."}, {"word": "late", "emoji": "⏰", "def": "After the promised day or time.", "ex": "The truck is two hours late."}, {"word": "broken", "emoji": "💥", "def": "In pieces. Not working or damaged.", "ex": "Three glass bottles arrived broken."}, {"word": "meeting", "emoji": "🤝", "def": "Time to talk together about work.", "ex": "We have a video meeting at 10 am."}, {"word": "profit", "emoji": "📈", "def": "The money you keep after paying your costs.", "ex": "A very big discount means low profit."}, {"word": "promise", "emoji": "🤞", "def": "Saying you will definitely do something.", "ex": "Only make a promise you can keep!"}, {"word": "mistake", "emoji": "🙈", "def": "Something done wrong by accident.", "ex": "The wrong sticker was a big mistake."}, {"word": "plan", "emoji": "🗺️", "def": "Steps you will do next.", "ex": "We need a fast plan for the weekend."}];
+const READING_QUIZ = [{"q": "How many shops does Luna Beauty have?", "a": ["5 shops", "15 shops", "25 shops", "50 shops"], "correct": 2, "why": "Maya writes: 'We have 25 shops in Europe.'"}, {"q": "What products does Maya want to buy?", "a": ["Shoes and bags", "Skincare, lipsticks, soaps and bath bombs", "Food and coffee", "Chairs and tables"], "correct": 1, "why": "The email asks for skincare, lipsticks, soaps, bath bombs, and travel minis."}, {"q": "Which shop wants paper boxes and NO plastic?", "a": ["PocketGlow", "FamilyBath", "GreenLeaf Corner", "Velvet Luna"], "correct": 2, "why": "GreenLeaf Corner is the eco shop. It wants natural products and recyclable paper boxes."}, {"q": "What does Maya ask you to send first?", "a": ["A signed 5-year contract", "Free boxes for all 25 shops", "A short email about your company and products", "Your bank account number"], "correct": 2, "why": "She asks for a short email about your company, your best products, and a time for a quick meeting."}];
+const VOCAB_QUIZ = [{"q": "A 'sample' is:", "a": ["A very big box of 1,000 items", "A small free product to test first", "A late delivery truck"], "correct": 1, "why": "Buyers test a small sample before they buy a big order."}, {"q": "A 'discount' means:", "a": ["A lower price", "A faster plane", "A nicer colour"], "correct": 0, "why": "Discount = money off the normal price (for example, 10% cheaper)."}, {"q": "'Recyclable' boxes are:", "a": ["Made only of metal", "Paper boxes we can use again", "Boxes that break easily"], "correct": 1, "why": "Recyclable means old paper or glass can be made into new things."}, {"q": "Who is a 'buyer'?", "a": ["The person who drives the van", "The person who makes the soap", "The person who buys products for a shop"], "correct": 2, "why": "Maya Lin is the buyer. She chooses and buys beauty products for Luna's shops."}];
+const INITIAL_CHOICES = [{"id": "refuse", "title": "Say no politely", "sub": "Say your company is too small for 25 shops right now.", "points": 0, "route": "", "tone": "Polite 'No'", "email": "Dear Maya,<br><br>Thank you for your email. We make good cosmetics, but 25 shops is too big for our factory right now. We must say no this time. Good luck finding a new company!<br><br>Best wishes,<br>{{NAME}}<br>GlowDrop Beauty", "feedback": "Very polite and honest! It is good not to make big promises you cannot keep. But you said no too fast — you could ask to start with just 2 or 3 small shops!"}, {"id": "strategic", "title": "Smart & friendly reply", "sub": "Talk about her 4 shop types, ask 3 easy questions, and suggest a short video call.", "points": 10, "route": "strategic", "tone": "Smart & friendly", "email": "Dear Maya,<br><br>Thank you for your email! I love Luna Beauty's 4 shop styles. At GlowDrop Beauty, we make fun travel minis, gentle family soaps, natural eco boxes and pretty gift sets.<br><br>Before I send prices, I have 3 quick questions:<br>1. Which shops are first?<br>2. How many products do you want?<br>3. When do you need them?<br><br>Can we have a 20-minute video call on Thursday at 10 am?<br><br>Best wishes,<br>{{NAME}}<br>Sales Manager, GlowDrop Beauty", "feedback": "Awesome email! You showed you read her message carefully. You asked easy, smart questions and suggested a real meeting time. Maya is smiling!"}, {"id": "basic", "title": "Short & simple reply", "sub": "Say 'yes, we are interested!' and attach your big product list (PDF).", "points": 6, "route": "basic", "tone": "Simple & polite", "email": "Dear Maya,<br><br>Thank you for writing to us. Yes, we are very interested! GlowDrop Beauty makes many nice creams, lipsticks and soaps.<br><br>Please see our full product list attached. Tell us if you want more information.<br><br>Kind regards,<br>{{NAME}}<br>GlowDrop Beauty", "feedback": "Nice and polite! But your list has 180 products, so Maya is busy and confused. It is better to ask a few questions first and show the best 5 or 6 products."}, {"id": "risky", "title": "Big promise reply!", "sub": "Say 'YES TO EVERYTHING!' — promise the lowest price and delivery in 1 week!", "points": 3, "route": "risky", "tone": "Too fast & risky!", "email": "Dear Maya,<br><br>Hello! Great news — GlowDrop Beauty can do EVERYTHING for all 25 shops! We are the cheapest in Europe and we can deliver every box in 7 days! Just send your order today and we will start tonight! No problems at all!<br><br>Cheers,<br>{{NAME}}<br>GlowDrop Beauty", "feedback": "Oh! Lots of energy, but hold on! You did NOT check the factory, the prices or the boxes first. 7 days for 25 shops is impossible! Big promises can cause big trouble later."}];
+const PATHS = {"strategic": [{"role": "Video Call · First Meeting", "title": "1. Time for the first call!", "tip": "sample = small free product to test", "context": "Maya joins the video call with a big coffee mug and a smile! She wants to start with 4 shops first: one PocketGlow, one FamilyBath, one GreenLeaf Corner and one Velvet Luna.", "detail": "Maya says: 'Show me your plan! I want to test your products next week. What do you suggest first?'", "talk": "Which 2 products would you show Maya first? Why?", "options": [["Send one big price for ALL 25 shops today.", "Too fast! You don't know the exact products or numbers yet. A wrong price causes stress.", 4], ["Ask about numbers, scents and budget for the 4 shops, then send 4 small sample boxes.", "Super smart! You listen first and send the right samples for each shop type.", 10], ["Only talk about Velvet Luna because luxury boxes cost more money.", "Careful! Maya wants a partner for ALL 4 shop types, not just the expensive one.", 5], ["Say: 'Buy first, and we can talk about the details later!'", "Oh no! Nobody buys 1,000 creams without knowing the details first.", 1]]}, {"role": "Product Choice · Shop Style", "title": "2. Pick the right boxes!", "tip": "recyclable = paper you can use again", "context": "Your factory designer shows you box ideas. GreenLeaf Corner wants zero plastic. PocketGlow needs tiny bottles that fit in a coat pocket. Velvet Luna wants a shiny luxury look.", "detail": "Your boss asks: 'Can we just put EVERYTHING in the same plain white plastic box? It's cheaper!'", "talk": "Do you like plain plastic boxes for every shop? Why or why not?", "options": [["Yes! Use the same white plastic box for every shop.", "Simple, but GreenLeaf Corner says NO to plastic, and Velvet Luna wants something pretty!", 2], ["Make one smart plan: strong minis for PocketGlow, paper boxes for GreenLeaf, and glass bottles for Velvet Luna.", "YES! Every shop gets the right look, and your factory still keeps things neat and simple.", 10], ["Let every shop manager draw their own crazy box.", "Fun idea, but 25 different boxes will cost way too much money and time!", 3], ["Make gold diamond boxes for everyone — even the cheap airport minis!", "Way too expensive! Nobody wants to pay €25 for a mini lip balm at a train station.", 4]]}, {"role": "Money Talk · Price & Discount", "title": "3. Maya asks for a discount!", "tip": "discount = lower price · profit = money you keep", "context": "Maya loves your samples! She writes back quickly. She says your price is 10% higher than her old company — because your cream uses real fruit oil and better paper boxes.", "detail": "Maya's email: 'I really like your samples! Can you drop the price by 15% on everything?'", "talk": "How do you say 'no' to a big discount in a friendly way?", "options": [["Say 'Okay, 15% off!' right away.", "Maya is happy today, but you lose ALL your profit! Next month your boss will not smile.", 2], ["Explain why the quality is better, and offer 2 options: a smaller box OR 5% off for a bigger order.", "Brilliant! You protect your profit AND give Maya friendly choices.", 10], ["Write back: 'No discounts. Our price is the price. Bye!'", "Too cold! Maya might leave and buy from another company.", 3], ["Say yes to 15% off, then secretly put cheaper cream inside.", "Never do this! When customers feel the cheap cream, you lose Maya forever.", 0]]}, {"role": "Product Testing · Safety Check", "title": "4. Check the bath bombs!", "tip": "scent = smell · safe = good for skin", "context": "FamilyBath loves your fizzy strawberry bath bombs! They ask for a brighter pink colour so kids smile when they see them. Wait — you haven't tested the new pink colour on skin yet!", "detail": "Your assistant says: 'We only have 2 days to start making them. Skip the skin test! Pink is just pink!'", "talk": "Why is safety testing extra important for family products?", "options": [["Skip the test! We must stay fast.", "Big danger! If kids get itchy skin or pink stains in the bath, Luna Beauty will be very angry.", 0], ["Wait 3 days, test the new pink colour for skin safety, and get Maya's 'OK' by email.", "Perfect! Safe skin means happy kids, happy parents and safe business.", 10], ["Use dark brown instead of pink because you already tested brown.", "Safe, yes, but Maya wanted fun bright pink — ask her before changing colours!", 5], ["Make the bath bombs today and test them next month after selling them.", "Too late! You must ALWAYS test cosmetics BEFORE customers use them.", 1]]}, {"role": "Planning · First Order", "title": "5. Signing the first real order!", "tip": "stock = products ready in the building", "context": "Great news! Maya sends the first order for the 4 test shops. She wants fast refills when a product sells out on a busy Saturday.", "detail": "Maya asks: 'If we run out of Cloud Lip Balm on Friday, can you send 500 more on Monday?'", "talk": "What should you keep ready in your stock room?", "options": [["Promise to keep 10,000 free extra boxes for her forever.", "Too expensive! If Maya stops ordering, you are stuck with 10,000 lip balms in your office!", 3], ["Agree on a smart plan: keep a small extra stock of the top 3 best-sellers, and update the list every month.", "Awesome teamwork! Fast refills for Maya, safe costs for GlowDrop.", 10], ["Say: 'No fast refills. Every small order takes 5 weeks!'", "A bit slow. Empty shop shelves mean lost sales for both companies.", 4], ["Sign the order now and ignore her question.", "Oops! Unanswered questions become big arguments next week.", 1]]}, {"isEmergency": true, "role": "🚨 EMERGENCY! · Viral Surprise!", "title": "6. EMERGENCY: The mixing machine broke!", "tip": "plan = clear next steps", "context": "WOW AND OH NO!! A famous beauty TikToker just posted a video calling your Cloud Lip Balm 'THE BEST LIP BALM EVER!!' Maya calls you in panic — right when your big mixing machine breaks down!", "detail": "URGENT CALL FROM MAYA: 'Everyone is asking for Cloud Lip Balm!! I need 2,000 more by Friday! And why is your factory line quiet?! HELP!'", "talk": "When there is an emergency, do you hide the bad news or tell the truth with a plan?", "options": [["Turn off your phone for 2 days and hope the machine fixes itself.", "Yikes! Hiding makes Maya panic 10 times more and destroys trust.", 0], ["Tell Maya the truth right away AND share a fast plan: move 500 from stock today, fix the machine tonight, and send 1,500 on Monday!", "HERO MOMENT!! Honest news + a clear plan turns a scary day into a big win!", 10], ["Promise all 2,000 on Friday anyway and pray for a miracle.", "If the boxes don't arrive on Friday, Maya's shops are empty AND she stops trusting you.", 1], ["Say: 'Sorry, not my problem! Call another brand!'", "Giving away your viral hit to another company?! Never!", 3]]}, {"role": "Factory Team · Fast Fix", "title": "7. Help the factory move fast!", "tip": "shade = exact colour · label = sticker on the bottle", "context": "The mechanic fixed the mixing machine at midnight! The team is tired but excited. They are pouring 1,500 Cloud Lip Balms. Wait — the strawberry label roll is low, so they ask about switching lids.", "detail": "Factory leader says: 'We ran out of pink lids. Can we use 500 blue lids for the strawberry lip balm?'", "talk": "Would customers buy strawberry lip balm with a blue lid?", "options": [["Sure! Put blue lids on them and tell nobody.", "Uh oh! Shoppers might think it's mint toothpaste, and Maya hates surprises!", 2], ["Send Maya a quick photo of a cute 'Limited Edition Blue Lid!' — ask her YES before packing.", "Genius! Turning a problem into a fun 'Special Edition' with Maya's okay is top sales magic!", 10], ["Stop everything and wait 3 weeks for pink lids.", "Way too slow! By then the TikTok trend is over.", 3], ["Sell the lip balms with NO lids at all.", "Ha! Sticky pocket mess — definitely NOT!", 0]]}, {"role": "Delivery · Four Different Shops", "title": "8. Delivery day drama!", "tip": "delivery = bringing products to the shop", "context": "The 1,500 Cloud Lip Balms are packed! Now the driver must visit 4 shops in 2 cities. One shop is on a small car-free street with no big trucks allowed after 9 am.", "detail": "Driver texts you: 'Boss! This street has tiny flower pots and a market! My big van can't enter!'", "talk": "What easy check saves time on delivery day?", "options": [["Tell the driver: 'Good luck! Figure it out!'", "Poor driver! The boxes might go back to the factory and arrive late.", 1], ["Call the shop manager, meet the driver with a small trolley before 9 am, and write notes for next time!", "So organised! Happy driver, happy shop manager, zero broken boxes!", 10], ["Leave all the boxes in the middle of the vegetable market.", "Oops! Your lip balms might end up next to the onions!", 0], ["Cancel all 4 deliveries for the week.", "No need to stop the other 3 shops just because of one tiny street!", 3]]}, {"role": "Customer Help · Easy Reading", "title": "9. Better labels for everyone!", "tip": "label = sticker with name & info", "context": "The viral weekend was a HUGE hit! Sales are up 200%! One older customer writes to Maya: 'I love your velvet hand cream, but the tiny gold letters on white are impossible to read!'", "detail": "Maya forwards the message: 'Good point! Can your designer fix the next print?'", "talk": "What makes a product label easy to read in a shop?", "options": [["Keep tiny gold letters — they look fancy!", "Fancy is nice, but if shoppers can't read 'Hand Cream' or allergies, they won't buy it!", 2], ["Use bigger, darker text with clear icons (like a leaf for vegan and hands for cream) so everyone can read it.", "Wonderful! Clear labels look modern AND help every shopper buy faster.", 10], ["Remove all words from the bottle and only draw a picture.", "Funny, but laws require ingredient lists and clear product names!", 1], ["Make the bottle twice as big just to fit bigger words.", "Too expensive and won't fit on PocketGlow's tiny shelves!", 4]]}, {"role": "Eco Check · GreenLeaf Corner", "title": "10. Green check from the eco buyer!", "tip": "natural = from plants · recyclable = can use again", "context": "Luna Beauty's Eco Manager visits GlowDrop Beauty! She loves your recyclable paper boxes, but she notices you still wrap your shipping boxes in lots of plastic bubble wrap.", "detail": "Eco Manager asks: 'How can we remove this plastic wrap next month?'", "talk": "What can protect glass bottles WITHOUT plastic bubble wrap?", "options": [["Say: 'It's fine, we recycle at home!' and keep using plastic.", "She wants real changes for shipping, not small talk!", 2], ["Be honest! Show a test box with strong folded cardboard paper inside and share the small price option.", "Honest and smart! Real green ideas win big points with eco buyers.", 10], ["Put glass bottles inside with zero protection at all.", "Crash! Shattered glass smells like rose perfume and costs a lot of money!", 0], ["Lie and say 'There is zero plastic here!' while hiding the bubble wrap roll.", "Bad idea — she is literally standing in the room!", 0]]}, {"role": "Gift Sets · Holiday Season", "title": "11. The fun holiday gift box!", "tip": "gift box = pretty box with 2-3 products inside", "context": "Winter holidays are coming! Velvet Luna wants a special gift box with hand cream, bath bomb and lip balm. The shop staff want to open cartons fast and see what's inside without ripping every box.", "detail": "Maya asks: 'Give me one great gift box idea that looks special AND is easy for our staff!'", "talk": "Which 3 products make YOUR dream cosmetics gift box?", "options": [["A boring brown tape box with zero printing.", "Easy to stack, yes, but nobody buys a boring brown box as a holiday gift!", 3], ["A pretty paper gift box with a clear window cutout, folded flat for easy storage, and clear side labels.", "Chef's kiss! Pretty for shoppers, fast for staff, and safe for shipping!", 10], ["A giant wooden suitcase box that costs €15 just for the box!", "Pretty, but way too heavy, expensive and hard for shops to store!", 4], ["Loose products dumped in a paper shopping bag.", "Things roll around, scratch and break before arriving at the party!", 2]]}, {"role": "Big Win · 3-Year Contract!", "title": "12. All 25 shops want GlowDrop!", "tip": "contract = written agreement", "context": "One year later — YOU DID IT! Maya and Luna's CEO invite you to sign a 3-year contract for ALL 25 shops! They ask for a 5% yearly discount and 2 fun new product ideas every season.", "detail": "Maya smiles: 'You were amazing during the TikTok crazy week. Ready to become our Star Partner?'", "talk": "Why is it good to write clear numbers inside a contract?", "options": [["Give a 5% discount on EVERYTHING with zero minimum orders and free custom work forever.", "Careful! That might eat up all your company's profit when orders grow!", 3], ["Give the 5% discount IF Luna hits agreed order goals, include 2 seasonal ideas, and set clear meeting dates.", "PERFECT WIN-WIN!! Both Luna Beauty and GlowDrop grow happy and strong together!", 10], ["Say: 'No discounts ever! Take it or leave it!'", "Too stiff! Another brand could steal this amazing 25-shop contract.", 4], ["Shake hands and skip writing a contract.", "Never skip a written contract for a 3-year deal! Memories forget details.", 2]]}], "basic": [{"role": "Follow-Up · Too Many Products", "title": "1. Maya is lost in your PDF!", "tip": "budget = money you can spend", "context": "You sent Maya your huge 180-product PDF list. She replies two days later looking a little overwhelmed — she doesn't have time to read 60 pages!", "detail": "Maya writes: 'Nice list, but way too long! Please pick your best 6 products for our 4 shop types.'", "talk": "Why is a short list of 6 products better than 180 products?", "options": [["Send the 180-page PDF again with bigger arrows.", "No! That just annoys a busy buyer even more.", 1], ["Make a clean 1-page list with 6 star products, clear photos, simple prices and 3 easy questions.", "Much better! Maya can read it in 2 minutes with her coffee!", 10], ["Pick only the 6 cheapest soaps you sell.", "She has eco and luxury shops too — not just cheap items!", 4], ["Call her 5 times in one hour until she picks something.", "Whoa, slow down! Too many calls feels pushy.", 2]]}, {"role": "Labels · Blurry Logo", "title": "2. The tiny blurry logo!", "tip": "label = sticker on the bottle", "context": "Maya likes your 1-page list! She wants a sample label with the Luna Beauty logo for a mini hand cream. She sends a tiny, blurry screenshot from Instagram.", "detail": "Your designer laughs: 'If I print this on a bottle, the moon logo will look like a blurry potato!'", "talk": "What file should you ask Maya for?", "options": [["Print the blurry potato moon anyway — maybe nobody looks closely!", "On a beauty bottle, a blurry logo looks cheap and unprofessional!", 1], ["Politely ask Maya for the clean, original logo file and confirm the bottle size and colours.", "Great job! Professional companies always check print files before printing.", 10], ["Draw a brand-new moon yourself and hope she doesn't notice.", "Never change a client's official logo without asking!", 3], ["Send a sample with zero logo and say 'Imagine your moon here.'", "Okay for a quick chat, but still better to get the real logo first.", 6]]}, {"role": "Time Talk · Delivery Date", "title": "3. Can you make it in 6 weeks?", "tip": "late = after the promised day", "context": "Maya wants 1,000 creams and soaps in 6 weeks for a big shop party. Your factory needs 5 weeks to make them, and the truck takes 1 to 2 weeks to drive there.", "detail": "Maya asks: 'Promise me everything arrives in 6 weeks?'", "talk": "5 weeks + 2 weeks = 7 weeks! What do you tell Maya?", "options": [["Say 'YES, I promise!' even though 5 + 2 = 7!", "Dangerous! Making a promise you can't keep causes huge stress in week 6.", 1], ["Be honest! Explain the real 6–7 week timeline, and offer to send the top 2 products faster first.", "Honest AND helpful! Maya can plan her party with zero bad surprises.", 10], ["Say 'Impossible! Call someone else!'", "Don't give up so fast! Sending half early could still work great.", 4], ["Tell her 5 weeks and forget to count the truck trip!", "Trucks don't teleport! Always count travel time.", 2]]}, {"role": "Extra Work · Changes", "title": "4. 'Just one more tiny change...'", "tip": "price = how much it costs", "context": "You updated the gift box design twice for free (like you promised). Now Maya emails with FOUR big new changes: a new font, a new flower picture, gold tape and 2 extra languages!", "detail": "Your designer sighs: 'This takes 8 more hours of work! Are we doing it free again?'", "talk": "How do you say 'extra changes cost a little more' nicely?", "options": [["Do all 8 hours for free and say nothing.", "Helpful once, risky forever! Soon you work every weekend for zero pay.", 3], ["Smile warmly, explain that 2 changes were included, and send a clear small price and new date for the extra work.", "Fair, clear and respectful! Professionals agree on costs BEFORE extra work.", 10], ["Shout back: 'NO MORE CHANGES! TOO LATE!'", "Too rude! You can say yes with a fair price.", 2], ["Make the changes silently and send a surprise bill next month.", "Surprise bills make clients angry! Always tell the price first.", 1]]}, {"role": "Growing · More Products", "title": "5. Beyond just hand cream!", "tip": "sample = small free product to test", "context": "Your first order of hand creams goes great! Shops love them. Then you discover Luna still buys ALL their soaps, lip balms and bath bombs from 3 other companies.", "detail": "Your boss says: 'Maya thinks we ONLY sell hand cream! How do we show her more?'", "talk": "How can you show Maya your other great products?", "options": [["Cut the hand cream price by 15% and say nothing else.", "That just lowers your profit — she still doesn't know about your lip balms!", 3], ["Ask for a quick 15-minute review meeting and bring 3 fun samples: a bath bomb, a lip balm and a green soap!", "Awesome! Real samples let Maya smell, touch and fall in love with your range.", 10], ["Email her three more giant PDF catalogues.", "Remember Stage 1? Busy buyers skip giant PDFs!", 2], ["Wait 2 years until she asks.", "Too slow! Show her gently while she is already happy with you.", 4]]}, {"isEmergency": true, "role": "🚨 EMERGENCY! · Sticker Mix-Up!", "title": "6. EMERGENCY: Wrong stickers on 2,000 bottles!", "tip": "mistake = something done wrong", "context": "OH NO!! A busy print shop made a funny (and scary!) mistake: they put 'VANILLA HAND CREAM' stickers on 2,000 bottles of 'ROSE HAIR OIL' — TWO DAYS before Luna's big weekend sale!!", "detail": "URGENT MESSAGE FROM MAYA: 'A shop assistant put ROSE HAIR OIL on her hands and now smells like a giant flower salad!! Pull these bottles fast! What are you doing right now?!'", "talk": "When your team makes a mistake, what is the FIRST rule?", "options": [["Tell Maya: 'Just write HAIR OIL with a black marker on every bottle!'", "Imagine 2,000 marker bottles on a beauty shelf! No way!", 0], ["Say sorry clearly, stop the shops from selling them, send the correct new stickers + 400 ready-made bottles by fast van for the weekend!", "Amazing recovery! Fast action + honesty + no excuses saves the sale and the friendship.", 10], ["Blame the printer and tell Maya: 'Call the printer yourself!'", "Never push the problem onto your client! YOU sold the bottles to Maya.", 1], ["Laugh and say: 'Rose oil is nice on hands too!'", "Haha, funny joke — terrible sales answer! Wrong labels break safety rules.", 1]]}, {"role": "Prevention · Checklists", "title": "7. Stop the sticker mistake forever!", "tip": "label = sticker on the bottle", "context": "Your fast van reached the shops in time for Saturday morning! Phew! Now you need to make sure the 'Hair Oil / Hand Cream' sticker mix-up NEVER happens again.", "detail": "Your printer calls: 'Sorry about that! Next time I'll just read carefully, okay?'", "talk": "What simple step stops label mistakes at a factory?", "options": [["Say: 'Okay, please be careful!' and change nothing.", "Hope is not a plan! Busy workers still make mistakes without a checklist.", 2], ["Put clear product codes + colours on every label file AND always check the first 5 printed bottles together.", "Smart and simple! A 5-minute check saves 2,000 mistakes!", 10], ["Make ALL bottles black-and-white with no pictures.", "Boring! Cosmetics should look joyful and clear, just checked properly.", 4], ["Stop selling Rose Hair Oil forever.", "Why kill a popular product? Just fix the sticker check!", 3]]}, {"role": "Trust · After a Mistake", "title": "8. Maya's boss asks questions!", "tip": "meeting = talk together about work", "context": "The weekend sale worked out fine, but Luna's Senior Buyer puts a short 'PAUSE' on new orders until GlowDrop shows how you improved your checks.", "detail": "Maya texts: 'I still like you! Just send my boss a short, clear 1-page plan showing what you fixed.'", "talk": "What helps a nervous buyer trust you again?", "options": [["Send just 1 line: 'Sorry, we won't do it again!'", "A bit too short. Bosses want real steps, not just 'sorry.'", 3], ["Send a clean 1-page plan: what went wrong, 3 new check steps, and offer a quick photo check before shipping.", "So mature and clear! Luna's boss happily lifts the pause!", 10], ["Send a huge angry email saying 'We worked all weekend! Be grateful!'", "Big mistake! Anger ends the partnership fast.", 0], ["Mail free chocolates to Luna's boss to make him forget.", "Sweet gesture, maybe awkward — it does NOT fix the label problem!", 2]]}, {"role": "Smart Packaging · QR Codes", "title": "9. Adding QR codes to shop cards", "tip": "safe = works well without problems", "context": "The pause is over! Luna wants shiny little desk cards with QR codes that open a short video: 'How to use our night cream' — in 4 different languages!", "detail": "Assistant asks: 'Should I print all 5,000 cards now without scanning the codes on my phone?'", "talk": "Always test a QR code before printing! What could go wrong?", "options": [["Print all 5,000! QR codes always work!", "Oops! What if the link goes to a cat video or a 404 error page?!", 1], ["Test every single QR code on two phones AND check the spellings in all 4 languages before printing.", "Yes! 3 minutes of testing saves 5,000 wasted cards.", 10], ["Put just one random link to your homepage.", "Confusing! Shoppers want the quick 'How to use' video right away.", 5], ["Use thin paper that curls up near bathroom sinks.", "Water ruins thin paper fast. Pick wipe-clean card!", 3]]}, {"role": "Rush Orders · Busy Seasons", "title": "10. Crazy last-minute Friday orders!", "tip": "late = after the promised day", "context": "FamilyBath loves calling at 4 pm on Fridays to ask for 300 extra bath bombs for Monday! Fast weekend trucks cost double money and make your team exhausted.", "detail": "Your accountant points at the bills: 'These fast trucks are eating all our profit!'", "talk": "How do you help a client plan earlier without sounding mean?", "options": [["Keep paying double truck costs quietly every Friday.", "Soon you lose money on every single bath bomb order!", 2], ["Show Maya the costs nicely, suggest a regular monthly order calendar, and add a clear small fee for 48-hour rush trucks.", "Fair and clear! Planning saves Maya money AND saves your weekends.", 10], ["Say: 'We refuse all urgent orders forever!'", "Sometimes shops really run out — a fair rush fee is nicer than a hard no.", 4], ["Raise the price of ALL products for ALL shops by 20%.", "Not fair to the other shops that always order on time!", 3]]}, {"role": "Creative Pitch · Luxury Shops", "title": "11. Try out for Velvet Luna!", "tip": "scent = smell · glass = fancy heavy bottle", "context": "Maya is impressed with how much GlowDrop has grown! She invites you to pitch a brand-new lavender sleep spray for her fancy Velvet Luna city shops.", "detail": "Maya says: 'Show me this is luxury — NOT just an everyday bathroom spray!'", "talk": "What makes a cosmetic product feel fancy and luxury?", "options": [["Put your basic bathroom spray in the exact same bottle with a gold star sticker.", "Not enough! Luxury buyers notice cheap bottles right away.", 2], ["Present a frosted glass bottle, calming lavender scent, clean box design, and 2 fun story lines for the shop card.", "Ooh, fancy! Maya can already see it on the Velvet Luna shelf!", 10], ["Copy a famous luxury perfume bottle line for line.", "Danger! Copying brands gets you in legal trouble.", 0], ["Suggest a €500 crystal bottle nobody can afford.", "Too extreme! Know Velvet Luna's normal price range first.", 3]]}, {"role": "Year Review · Level Up!", "title": "12. Time for the big yearly review!", "tip": "contract = written agreement", "context": "One year later! You grew from a random PDF sender into a trusted supplier for 18 shops. Now Maya invites you to present for 'Top Partner' status across all 25 shops!", "detail": "Luna's team asks: 'Why should GlowDrop win the big 25-shop contract?'", "talk": "Give ONE strong reason why a buyer should pick GlowDrop!", "options": [["Only say: 'We are the cheapest!'", "Competing only on cheap prices hurts your profit and ignores your great service!", 3], ["Show clear wins: on-time delivery numbers, zero sticker mistakes since your fix, happy shopper reviews and new ideas for next year!", "Boom! Real facts + great ideas win big contracts every time!", 10], ["Just smile and say: 'Because we are friends now, Maya!'", "Friendly is wonderful, but big companies need real facts too.", 2], ["Promise 1-hour drone delivery to every shop!", "Whoa! Back to silly promises — keep it real and exciting!", 1]]}], "risky": [{"role": "Big Fix · Telling the Truth", "title": "1. Oh no! 7 days is impossible!", "tip": "promise = saying you will do something", "context": "Uh oh! After your 'WE CAN DO EVERYTHING IN 7 DAYS!' email, your factory manager turns white as a ghost. Making products for 25 shops actually takes 5 weeks!", "detail": "Factory manager: '7 days?! Unless you own a magic wand, we can only finish 2 shops this month!'", "talk": "How do you fix a promise that was too big?", "options": [["Say nothing and hope the factory discovers magic!", "Bad plan! In 7 days you will have zero boxes and an angry client.", 0], ["Call Maya honestly today: apologise for the fast email, share your REAL dates, and offer a great 2-shop start first!", "Brave and smart! Honest fixes right away save your reputation.", 10], ["Blame your factory manager in an email to Maya.", "Unprofessional! Companies work as ONE team.", 1], ["Quit and delete Maya's email forever.", "Running away means zero sales and bad word-of-mouth.", 3]]}, {"role": "Safety Check · Kids' Bath Set", "title": "2. Tiny sparkles in a kids' gift box!", "tip": "safe = good for skin & health", "context": "You quickly said 'Sure!' to Maya's kids' bath set idea. Now your designer puts tiny loose plastic stars and strong adult perfume inside — without checking safety rules!", "detail": "Maya asks: 'Are these 100% safe for 4-year-old kids?'", "talk": "Should you guess about children's safety?", "options": [["Say 'Yep, totally safe!' without checking.", "Very dangerous! NEVER guess when children's safety is involved.", 0], ["Pause and say: 'Let's check age safety rules first — and switch to gentle soap and big safe paper stars!'", "YES! Safe kids and honest answers rebuild Maya's trust.", 10], ["Stick a tiny 'Be careful!' note on the box and still sell it.", "A tiny sticker does not make an unsafe item safe!", 2], ["Take the kids' set out for now while you sell the safe adult soaps.", "Careful and smart backup plan until tests are done!", 7]]}, {"role": "Order Mix-Up · Wrong Price", "title": "3. The scary order email!", "tip": "order = request to buy products", "context": "Remember your first email promising 'the cheapest price'? Maya now sends an order for 5,000 creams at half price — even LOWER than your cost to make them!", "detail": "Maya writes: 'You said cheapest in Europe! So I put €1.50 per cream on the order. Thanks!'", "talk": "If making 1 cream costs €2.00, what happens if you sell it for €1.50?", "options": [["Accept €1.50 and lose €2,500 on your very first order!", "Ouch! Losing €0.50 on every cream sinks your business fast.", 0], ["Call Maya calmly, show the real ingredient costs, and send one clear updated order sheet to sign together.", "Right move! Fix price mistakes BEFORE you start the machines.", 10], ["Reply in ALL CAPS: 'NO!! €1.50 IS CRAZY!!'", "Too aggressive! Calm and friendly gets much better results.", 3], ["Start making 5,000 creams while you still argue about the price.", "Never start big production before BOTH sides agree on the price!", 1]]}, {"role": "Oops! · Wrong Shade", "title": "4. 'Swamp Green' instead of 'Fresh Mint'!", "tip": "shade = exact colour of makeup", "context": "Because everyone rushed, two email files got mixed up! The factory printed 500 lip balms with the box name 'SWAMP GREEN' instead of 'FRESH MINT' — and the lids don't match!", "detail": "Maya texts a photo with three crying emojis: 'Who wants to put SWAMP GREEN on their lips?!'", "talk": "What file name stops confusion: 'Final_NEW2.pdf' or 'MintLip_v3_APPROVED.pdf'?", "options": [["Tell Maya: 'Actually, swamps are very trendy this year!'", "Funny joke! Zero chance Maya buys 'Swamp Green' lips though!", 1], ["Own the mistake, check which email caused it, fix the file names, and agree fairly on replacing the boxes fast.", "Awesome responsibility! Turning chaos into clean systems wins back respect.", 10], ["Delete the old emails so nobody sees who made the mistake.", "Hiding proof breaks trust and stops you from fixing the system.", 0], ["Say: 'It's YOUR fault, Maya! You should have checked!'", "Never blame the client without checking your own records first.", 1]]}, {"role": "Second Chance · Test Period", "title": "5. 30-day 'Prove It' test!", "tip": "plan = clear steps you do next", "context": "Because of the rough start, Maya puts GlowDrop on a 30-day 'Prove It' test with 3 shops. One more big mistake and she cancels everything!", "detail": "Maya says: 'I like your team's energy, but show me real control for the next 30 days!'", "talk": "What makes a nervous client feel calm again?", "options": [["Send another huge email full of exclamation marks and promises!", "Please no! More hype makes Maya even more nervous.", 1], ["Send a simple 1-page weekly update every Tuesday with real photos, exact dates and checked lists!", "Gold star! Calm, steady facts are the best medicine for worry.", 10], ["Stay completely quiet for 30 days so you don't bother her.", "Silence makes clients think something is on fire!", 2], ["Ask a brand-new intern to handle Maya alone.", "No way! Stay involved and show leadership.", 1]]}, {"isEmergency": true, "role": "🚨 EMERGENCY! · Fizzy Van Disaster!", "title": "6. EMERGENCY: The bath bombs are fizzing in the van!!", "tip": "broken = damaged · late = after promised time", "context": "DISASTER STRIKES!! A wild rainstorm leaks water into your delivery van 4 hours before Luna's BIG shop opening party! Soft paper boxes break open, and 300 pink bath bombs start foaming like a giant strawberry bubble bath inside the van!!", "detail": "URGENT CALL FROM MAYA: 'Wait... why did the driver just send a photo of pink foam coming out the back door?! My VIP party starts in 4 hours!!'", "talk": "The van is a pink bubble party! What do you save FIRST?", "options": [["Wait 5 hours for the foam to stop raining and miss the whole party.", "Instant game over with Maya! The VIP guests see empty shelves.", 0], ["Call Maya right away, pull out the dry boxes safely, and rush 150 fresh display bath bombs & gift boxes in a clean backup car with plastic covers!", "LEGENDARY RESCUE!! Quick thinking + dry backup stock saves the VIP opening party!", 10], ["Spray perfume on the wet mushy foam boxes and put them on the shelf!", "Eww! Melted pink mush on a VIP table? Please no!", 0], ["Tell the driver to blame the clouds and go home.", "Nature happens, yes — but great sales managers solve problems, not blame clouds!", 2]]}, {"role": "Backup Boxes · Fast Switch", "title": "7. Packing dry boxes in 30 minutes!", "tip": "stock = ready products in the building", "context": "Your backup car is leaving in 30 minutes to rescue the party! You have 150 fresh bath bombs, and only plain white gift bags (no Luna sticker printed on them yet).", "detail": "Your teammate yells: 'Zero printed boxes left! How do we make plain white bags look fancy in 20 minutes?!'", "talk": "How can simple packing still look pretty for a party?", "options": [["Throw the bath bombs loose into a garbage bag!", "Definitely not! Presentation matters at a beauty party!", 0], ["Tie pretty pink ribbons on clean white bags, add a printed neat card, and tell Maya you're bringing them fresh!", "So creative and classy! Shoppers will actually LOVE the cute ribbon touch!", 10], ["Use leftover dirty cardboard boxes from last month.", "Never send dusty or old boxes to a shiny shop launch.", 1], ["Spend 3 hours looking for gold pens while missing the party!", "Speed matters right now — keep it pretty AND simple!", 3]]}, {"role": "Fair Bill · Party Rescue Costs", "title": "8. Who pays for the emergency car?", "tip": "discount = lower price · late = after time", "context": "YOU SAVED THE PARTY! The pink ribbons looked gorgeous, and nobody guessed about the soapy van! Now there's a bill: €300 for the broken bath bombs and €200 for the fast rescue car.", "detail": "Accountant asks: 'Who pays this €500? Us or Maya?'", "talk": "Who should pay when our delivery van leaked water?", "options": [["Charge Maya the FULL €500 with a sneaky note!", "Zero chance! The leaky van wasn't Maya's fault. She'll cancel you instantly.", 0], ["Pay for the leaky van's damaged boxes yourself, share clear honest numbers with Maya, and promise waterproof wraps next time!", "Class act! Owning your mistake builds huge respect and keeps the account.", 10], ["Hide the €500 inside next month's soap price secretly.", "Sneaky prices break trust when buyers check the invoice.", 2], ["Refuse to deliver next week's creams until Maya pays €500.", "Holding future orders hostage destroys every bit of progress!", 0]]}, {"role": "Team Rules · Clean Files", "title": "9. Cleaning up the messy computer!", "tip": "mistake = something done wrong", "context": "Maya is amazed by your party rescue! She cancels the 'Prove It' warning and opens 10 shops to you! Now you have 40 different labels — and someone almost saves 'LipBalm_FINAL_FINAL_REAL.pdf'!", "detail": "You decide it's time to fix your messy folder forever.", "talk": "Why do clear file names help sales managers sleep better?", "options": [["Keep all files on your desktop and just try to remember.", "Memory fails fast when you have 10 shops and 40 products!", 2], ["Create one shared folder with clear names (Shop_Product_v1_APPROVED) and a 2-person 'OK' check before printing.", "Clean, calm, zero 'Swamp Green' surprises ever again!", 10], ["Let the printer pick whichever file looks oldest.", "Total chaos waiting to happen!", 1], ["Refuse to make different scents so you only have 1 file!", "Shops need variety — just organise your files smartly!", 3]]}, {"role": "Scope Check · 'Quick Favours'", "title": "10. Shop managers ask for free extras!", "tip": "budget = money a shop can spend", "context": "Now the 10 shop managers LOVE calling you directly for 'tiny free extras' — purple ribbons, custom birthday cards, free sample baskets! Your team is spending 10 extra hours every week.", "detail": "Boss asks: 'Love that they like us, but can we stop losing money on freebies?'", "talk": "How do you say 'yes, here is the small price' politely?", "options": [["Shout: 'NO MORE EXTRAS! STOP CALLING!'", "Too harsh! Managers might feel unwelcome and switch brands.", 3], ["Make a cute 1-page 'Extras Menu' with clear small prices and order minimums, and get a quick email OK first!", "Smart and friendly! Managers love clear choices, and GlowDrop makes fair profit.", 10], ["Keep saying yes for free, then send a giant bill at Christmas.", "Surprise bills ruin good relationships!", 1], ["Rush all extras in 5 minutes with sloppy quality.", "Rushing brings back the mistakes you worked so hard to stop!", 2]]}, {"role": "Stronger Design · Tougher Boxes", "title": "11. PocketGlow minis keep denting!", "tip": "broken = damaged · budget = spending limit", "context": "Six months in, PocketGlow airport staff say shoppers drop the soft cardboard mini-cream boxes and the corners squash! They need tougher boxes — at the same low price.", "detail": "Maya asks: 'Can we make these tougher without making them super expensive?'", "talk": "What material is light, strong, AND not too expensive?", "options": [["Tell shops to buy twice as many boxes every week.", "Wastes money and paper — not a real solution!", 2], ["Test thicker folded eco-board sleeves or small reusable tin cases that protect corners and fit nicely in bags!", "Smart problem solving! Tougher packaging lowers waste and keeps shelves looking fresh.", 10], ["Use solid heavy metal trunks costing €12 each!", "Way over budget for tiny airport creams!", 3], ["Put a sign saying 'Please never drop your bag!'", "Ha! Good luck asking busy airport travellers never to drop a bag!", 1]]}, {"role": "Comeback Story · Big Pitch!", "title": "12. From chaos to all 25 shops!", "tip": "contract = written agreement", "context": "What a wild year!! You went from '7 days!!' and a foaming pink van to a calm, super-reliable partner! Now Maya invites you to compete against 2 cheap companies for ALL 25 Luna shops!", "detail": "Maya laughs: 'Honestly, I almost dropped you in Week 1 — but you turned everything around! Pitch me!'", "talk": "What was the BIGGEST lesson from your wild year at GlowDrop?", "options": [["Drop prices below cost just to beat the 2 cheap companies!", "No! That's the exact mistake from Day 1!", 1], ["Share your honest turnaround story: real delivery stats, clean check system, fair clear prices and fresh new seasonal sets!", "INCREDIBLE COMEBACK!! Proving you learn, care and deliver beats cheap promises every time!", 10], ["Spend 10 minutes saying 'sorry' over and over again.", "Own the past in 1 sentence, then focus proudly on your strong future!", 4], ["Finish the pitch by promising: 'Free 24-hour delivery forever!!'", "Oops! Don't repeat Day 1 right at the finish line!", 0]]}]};
+
+const $ = id => document.getElementById(id);
+
+// Game state
+const state = {
+  playerName: "",
+  quizScore: 0,
+  score: 0,
+  route: "",
+  stage: 0,
+  decisionCount: 0,
+  currentChoices: [],
+  locked: false,
+  soundOn: true,
+  slowVoice: true,
+  highContrast: false,
+  largeText: false,
+  activeListenBtn: null
+};
+
+// Escape HTML safely
+function esc(str){
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Fisher-Yates shuffle
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Subtle offline Web Audio sound effects
+let audioCtx = null;
+function playTone(type){
+  if(!state.soundOn) return;
+  try{
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContext) return;
+    if(!audioCtx) audioCtx = new AudioContext();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = {
+      good: [[523.25, 0, 0.11], [659.25, 0.09, 0.12], [783.99, 0.18, 0.2]],
+      warn: [[392.00, 0, 0.12], [369.99, 0.12, 0.18]],
+      bad:  [[261.63, 0, 0.15], [220.00, 0.13, 0.25]],
+      alert:[[587.33, 0, 0.12], [440.00, 0.14, 0.12], [587.33, 0.28, 0.18]],
+      win:  [[523.25, 0, 0.1], [659.25, 0.1, 0.1], [783.99, 0.2, 0.1], [1046.5, 0.3, 0.32]]
+    }[type] || [];
+    notes.forEach(([freq, delay, dur]) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type === "alert" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now + delay);
+      gain.gain.setValueAtTime(0.0001, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + dur + 0.02);
+    });
+  }catch(e){}
+}
+
+// Speech Synthesis Read Aloud
+function stopSpeech(){
+  try{
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }catch(e){}
+  if(state.activeListenBtn){
+    state.activeListenBtn.classList.remove("speaking");
+    const span = state.activeListenBtn.querySelector("span:last-child");
+    if(span && state.activeListenBtn.dataset.origLabel){
+      span.textContent = state.activeListenBtn.dataset.origLabel;
+    }
+    state.activeListenBtn = null;
+  }
+}
+
+function speakText(text, btn){
+  if(!("speechSynthesis" in window)){
+    btn.disabled = true;
+    btn.querySelector("span:last-child").textContent = "No voice here";
+    return;
+  }
+  const wasSame = state.activeListenBtn === btn;
+  stopSpeech();
+  if(wasSame) return;
+
+  const clean = text.replace(/\s+/g, " ").trim();
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = "en-GB";
+  utter.rate = state.slowVoice ? 0.8 : 1.0;
+
+  if(!btn.dataset.origLabel){
+    btn.dataset.origLabel = btn.querySelector("span:last-child").textContent;
+  }
+  btn.classList.add("speaking");
+  btn.querySelector("span:last-child").textContent = "Stop voice";
+  state.activeListenBtn = btn;
+
+  utter.onend = () => { if(state.activeListenBtn === btn) stopSpeech(); };
+  utter.onerror = () => { if(state.activeListenBtn === btn) stopSpeech(); };
+  window.speechSynthesis.speak(utter);
+}
+
+// Screen switcher
+function show(id){
+  stopSpeech();
+  hideTooltip();
+  ["welcome", "opening", "reply", "game", "ending"].forEach(s => {
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({top: 0, behavior: "smooth"});
+  const sec = $(id);
+  const heading = sec.querySelector("h2");
+  if(heading){
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({preventScroll: true});
+  }
+}
+
+// Apply player name safely
+function getDisplayName(){
+  return state.playerName.trim() || "Sales Manager";
+}
+function refreshNameSlots(){
+  const nm = state.playerName.trim();
+  document.querySelectorAll(".player-name-slot").forEach(el => {
+    if(el.closest(".email-meta")) el.textContent = nm || "Sales Manager";
+    else el.textContent = nm || "there";
+  });
+}
+
+// Mood calculation based on average points so far
+function getMood(){
+  if(state.decisionCount === 0){
+    if(state.route === "strategic") return {face:"🤩", text:"Maya: Excited!", label:"Excited"};
+    if(state.route === "basic") return {face:"🙂", text:"Maya: Interested", label:"Interested"};
+    return {face:"🤨", text:"Maya: Careful", label:"Careful"};
+  }
+  const maxPossible = (state.route === "strategic" ? 10 : state.route === "basic" ? 6 : 3) + state.decisionCount * 10;
+  const ratio = state.score / Math.max(1, maxPossible);
+  if(ratio >= 0.82) return {face:"🤩", text:"Maya: Super happy!", label:"Super happy"};
+  if(ratio >= 0.62) return {face:"😊", text:"Maya: Happy", label:"Happy"};
+  if(ratio >= 0.42) return {face:"😐", text:"Maya: Unsure", label:"Unsure"};
+  return {face:"😟", text:"Maya: Worried", label:"Worried"};
+}
+
+function updateMood(){
+  const m = getMood();
+  $("moodFace").textContent = m.face;
+  $("moodText").textContent = m.text;
+}
+
+// Build Word Help Dictionary
+function renderDictionary(filter = ""){
+  const q = filter.trim().toLowerCase();
+  const items = VOCAB_GLOSSARY.filter(v =>
+    !q || v.word.toLowerCase().includes(q) || v.def.toLowerCase().includes(q)
+  );
+  if(!items.length){
+    $("dictList").innerHTML = `<p class="muted">No word found for "${esc(filter)}". Try another word!</p>`;
+    return;
+  }
+  $("dictList").innerHTML = items.map(v => `
+    <div class="dict-item">
+      <div class="dict-word">${v.emoji} ${esc(v.word)}</div>
+      <div>${esc(v.def)}</div>
+      <div class="dict-ex">"${esc(v.ex)}"</div>
+    </div>
+  `).join("");
+}
+
+function openDrawer(){
+  hideTooltip();
+  $("drawerBackdrop").classList.remove("hidden");
+  $("wordDrawer").classList.remove("hidden");
+  $("btnWordHelp").setAttribute("aria-expanded", "true");
+  renderDictionary($("dictSearch").value);
+  setTimeout(() => $("dictSearch").focus(), 30);
+}
+function closeDrawer(){
+  $("drawerBackdrop").classList.add("hidden");
+  $("wordDrawer").classList.add("hidden");
+  $("btnWordHelp").setAttribute("aria-expanded", "false");
+  $("btnWordHelp").focus();
+}
+
+// Inline Tooltip Logic
+function hideTooltip(){
+  $("tooltipPop").classList.add("hidden");
+}
+function showTooltipFor(btn){
+  const key = (btn.dataset.word || "").toLowerCase();
+  const entry = VOCAB_GLOSSARY.find(v => v.word.toLowerCase() === key);
+  if(!entry) return;
+  const pop = $("tooltipPop");
+  pop.innerHTML = `
+    <button type="button" class="t-close" aria-label="Close">×</button>
+    <strong>${entry.emoji} ${esc(entry.word)}</strong>
+    <span>${esc(entry.def)}</span>
+    <span class="t-ex">"${esc(entry.ex)}"</span>
+  `;
+  pop.classList.remove("hidden");
+  pop.querySelector(".t-close").addEventListener("click", hideTooltip);
+
+  const rect = btn.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+  left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+  let top = rect.bottom + 8;
+  if(top + popRect.height > window.innerHeight - 12){
+    top = rect.top - popRect.height - 8;
+  }
+  pop.style.left = left + "px";
+  pop.style.top = Math.max(12, top) + "px";
+}
+
+// Stage 1: Render Quiz
+function renderQuiz(containerId, items, prefix){
+  $(containerId).innerHTML = items.map((q, i) => `
+    <div class="question" id="${prefix}Q${i}">
+      <p class="q-title">${i + 1}. ${esc(q.q)}</p>
+      <div class="answers">
+        ${q.a.map((ans, j) => `
+          <label class="answer" data-q="${prefix}${i}" data-idx="${j}">
+            <input type="radio" name="${prefix}${i}" value="${j}">
+            <span>${esc(ans)}</span>
+          </label>
+        `).join("")}
+      </div>
+      <div class="q-explain hidden" id="${prefix}Ex${i}"></div>
+    </div>
+  `).join("");
+}
+
+function startGame(){
+  state.playerName = $("playerNameInput").value.trim().slice(0, 32);
+  state.quizScore = 0;
+  state.score = 0;
+  state.route = "";
+  state.stage = 0;
+  state.decisionCount = 0;
+  state.locked = false;
+
+  refreshNameSlots();
+  renderQuiz("comprehension", READING_QUIZ, "r");
+  renderQuiz("vocabulary", VOCAB_QUIZ, "v");
+  $("openingFeedback").innerHTML = "";
+  $("btnCheckOpening").disabled = false;
+  show("opening");
+}
+
+function checkOpening(){
+  const all = [
+    ...READING_QUIZ.map((q, i) => ({q, prefix: "r", i})),
+    ...VOCAB_QUIZ.map((q, i) => ({q, prefix: "v", i}))
+  ];
+  let missing = 0;
+  all.forEach(({prefix, i}) => {
+    if(!document.querySelector(`input[name="${prefix}${i}"]:checked`)) missing++;
+  });
+  if(missing > 0){
+    playTone("warn");
+    $("openingFeedback").innerHTML = `<div class="feedback warn"><strong>Almost there!</strong> Please answer ${missing} more question${missing > 1 ? "s" : ""}.</div>`;
+    return;
+  }
+
+  let correct = 0;
+  all.forEach(({q, prefix, i}) => {
+    const chosenEl = document.querySelector(`input[name="${prefix}${i}"]:checked`);
+    const chosenVal = Number(chosenEl.value);
+    const isRight = chosenVal === q.correct;
+    if(isRight) correct++;
+
+    document.querySelectorAll(`label[data-q="${prefix}${i}"]`).forEach(lbl => {
+      const idx = Number(lbl.dataset.idx);
+      lbl.querySelector("input").disabled = true;
+      if(idx === q.correct) lbl.classList.add("is-correct");
+      else if(idx === chosenVal && !isRight) lbl.classList.add("is-wrong");
+    });
+
+    const ex = $(`${prefix}Ex${i}`);
+    ex.className = "q-explain " + (isRight ? "good" : "bad");
+    ex.textContent = (isRight ? "✅ Right! " : "💡 Good try! ") + q.why;
+  });
+
+  state.quizScore = correct;
+  $("btnCheckOpening").disabled = true;
+  playTone(correct >= 6 ? "good" : "warn");
+
+  const msg = correct === 8
+    ? "WOW! Perfect score! You read Maya's email like a pro!"
+    : correct >= 6
+      ? "Great job! You understand Maya's email well."
+      : "Good practice! Look at the green tips above — they will help you win!";
+
+  $("openingFeedback").innerHTML = `
+    <div class="feedback ${correct >= 6 ? "good" : "warn"}">
+      <div class="feedback-head">${correct >= 6 ? "🎉" : "📚"} You got ${correct} out of 8!</div>
+      <p style="margin:4px 0 0">${msg}</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnGoReply">Choose your first email →</button>
+    </div>
+  `;
+  $("btnGoReply").addEventListener("click", showReply);
+}
+
+// Stage 2: First Reply
+function showReply(){
+  state.currentChoices = shuffle(INITIAL_CHOICES);
+  $("initialFeedback").innerHTML = "";
+  $("initialChoices").innerHTML = state.currentChoices.map((o, i) => `
+    <button type="button" class="choice" data-init-id="${esc(o.id)}">
+      <span class="letter">${String.fromCharCode(65 + i)}</span>
+      <span class="choice-body">
+        <span class="choice-text">${esc(o.title)}</span>
+        <span class="choice-sub">${esc(o.sub)}</span>
+      </span>
+    </button>
+  `).join("");
+
+  $("initialChoices").querySelectorAll("button.choice").forEach(btn => {
+    btn.addEventListener("click", () => chooseInitial(btn.dataset.initId));
+  });
+  show("reply");
+}
+
+function chooseInitial(id){
+  const o = state.currentChoices.find(x => x.id === id);
+  if(!o) return;
+  const emailHtml = o.email.replace(/\{\{NAME\}\}/g, esc(getDisplayName()));
+  $("initialChoices").innerHTML = `
+    <article class="email-card">
+      <div class="email-meta"><strong>Your email · ${esc(o.tone)}</strong></div>
+      ${emailHtml}
+    </article>
+  `;
+
+  if(o.id === "refuse"){
+    playTone("warn");
+    $("initialFeedback").innerHTML = `
+      <div class="feedback warn">
+        <div class="feedback-head">0 points · Game ended politely</div>
+        <p>${esc(o.feedback)}</p>
+        <p class="small"><strong>Want to play the 12 decisions?</strong> Try saying yes to Maya!</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnTryReplyAgain">🔄 Choose another email</button>
+      </div>
+    `;
+    $("btnTryReplyAgain").addEventListener("click", showReply);
+    return;
+  }
+
+  playTone(o.id === "strategic" ? "good" : "warn");
+  state.score = o.points;
+  state.route = o.route;
+  state.stage = 0;
+  state.decisionCount = 0;
+
+  const pathLabel = {
+    strategic: "Star Partner Path ⭐",
+    basic: "Growing Partner Path 🌱",
+    risky: "Rescue Mission Path 🚒"
+  }[o.route];
+
+  $("initialFeedback").innerHTML = `
+    <div class="feedback ${o.id === "strategic" ? "good" : "warn"}">
+      <div class="feedback-head">${o.id === "strategic" ? "🌟" : "👉"} +${o.points} points · ${esc(pathLabel)}</div>
+      <p style="margin:4px 0 0">${esc(o.feedback)}</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnBeginRoute">Start Decision 1 →</button>
+    </div>
+  `;
+  $("btnBeginRoute").addEventListener("click", () => {
+    show("game");
+    renderStage();
+  });
+}
+
+// Stage 3: 12 Decisions
+function renderStage(){
+  stopSpeech();
+  hideTooltip();
+  state.locked = false;
+
+  const s = PATHS[state.route][state.stage];
+  const isEmerg = Boolean(s.isEmergency);
+  const routeName = {
+    strategic: "⭐ Star Partner",
+    basic: "🌱 Growing Partner",
+    risky: "🚒 Rescue Mission"
+  }[state.route];
+
+  $("routeLabel").textContent = "Path: " + routeName;
+  $("stageLabel").innerHTML = `<strong>${state.stage + 1} / 12</strong>`;
+  $("score").textContent = state.score;
+  updateMood();
+
+  $("progress").style.width = ((state.stage + 1) / 12 * 100) + "%";
+  $("progress").classList.toggle("emergency-bar", isEmerg);
+  $("progressBar").setAttribute("aria-valuenow", String(state.stage + 1));
+  $("progressText").textContent = isEmerg
+    ? "Decision 6 of 12 — Midway Emergency!"
+    : `Decision ${state.stage + 1} of 12`;
+
+  $("emergencyBanner").classList.toggle("hidden", !isEmerg);
+  $("roleTag").textContent = s.role;
+  $("roleTag").classList.toggle("emergency-tag", isEmerg);
+  $("scenarioTitle").textContent = s.title;
+  $("scenarioContext").textContent = s.context;
+  $("scenarioDetail").textContent = s.detail;
+  $("scenarioDetail").classList.toggle("emergency", isEmerg);
+
+  if(s.tip){
+    $("scenarioTip").textContent = "💡 " + s.tip;
+    $("scenarioTip").classList.remove("hidden");
+  } else {
+    $("scenarioTip").classList.add("hidden");
+  }
+
+  $("scenarioDiscussion").innerHTML = `<strong>🗣️ Talk about it:</strong> ${esc(s.talk)}`;
+
+  // Map options with numeric ids before shuffling
+  state.currentChoices = shuffle(
+    s.options.map((o, idx) => ({id: idx, text: o[0], feedback: o[1], points: o[2]}))
+  );
+
+  $("scenarioChoices").innerHTML = state.currentChoices.map((o, i) => `
+    <button type="button" class="choice" data-opt-id="${o.id}">
+      <span class="letter">${String.fromCharCode(65 + i)}</span>
+      <span class="choice-body">
+        <span class="choice-text">${esc(o.text)}</span>
+      </span>
+    </button>
+  `).join("");
+
+  $("scenarioChoices").querySelectorAll("button.choice").forEach(btn => {
+    btn.addEventListener("click", () => chooseScenario(Number(btn.dataset.optId)));
+  });
+
+  $("scenarioFeedback").innerHTML = "";
+  $("btnNextScenario").classList.add("hidden");
+
+  if(isEmerg) playTone("alert");
+}
+
+function chooseScenario(id){
+  if(state.locked) return;
+  state.locked = true;
+
+  const s = PATHS[state.route][state.stage];
+  const chosen = s.options[id];
+  const pts = chosen[2];
+  state.score += pts;
+  state.decisionCount++;
+
+  // Determine best option id
+  let bestIdx = 0;
+  s.options.forEach((o, i) => { if(o[2] > s.options[bestIdx][2]) bestIdx = i; });
+
+  const tone = pts >= 9 ? "good" : pts >= 5 ? "warn" : "bad";
+  playTone(tone);
+
+  $("scenarioChoices").querySelectorAll("button.choice").forEach(btn => {
+    const oid = Number(btn.dataset.optId);
+    btn.disabled = true;
+    const body = btn.querySelector(".choice-body");
+    if(oid === id){
+      btn.classList.add(`selected-${tone}`);
+      const badge = document.createElement("span");
+      badge.className = "choice-badge badge-pick";
+      badge.textContent = "Your choice";
+      body.appendChild(badge);
+    } else if(oid === bestIdx && pts < 9){
+      btn.classList.add("best-hint");
+      const badge = document.createElement("span");
+      badge.className = "choice-badge badge-best";
+      badge.textContent = "⭐ Best choice (+10)";
+      body.appendChild(badge);
+    }
+  });
+
+  $("score").textContent = state.score;
+  updateMood();
+
+  const reaction = pts >= 9
+    ? "🌟 Maya smiles!"
+    : pts >= 5
+      ? "🤔 Not bad! You can learn something here."
+      : "😅 Oops! Check the best choice above.";
+
+  $("scenarioFeedback").innerHTML = `
+    <div class="feedback ${tone}">
+      <div class="feedback-head">${reaction} · +${pts} / 10 points</div>
+      <p style="margin:4px 0 0">${esc(chosen[1])}</p>
+    </div>
+  `;
+
+  $("btnNextScenario").textContent = state.stage === 11 ? "See my final result! 🏆" : "Next decision →";
+  $("btnNextScenario").classList.remove("hidden");
+  $("btnNextScenario").focus();
+}
+
+function nextStep(){
+  if(state.stage < 11){
+    state.stage++;
+    renderStage();
+  } else {
+    finish();
+  }
+}
+
+// Stage 4: Final Evaluation
+function finish(){
+  playTone("win");
+  show("ending");
+
+  const routeShort = {strategic:"Star Partner", basic:"Growing Partner", risky:"Rescue Mission"}[state.route];
+  const m = getMood();
+
+  $("finalScore").textContent = `${state.score} / 130`;
+  $("finalPath").textContent = routeShort;
+  $("finalQuiz").textContent = `${state.quizScore} / 8`;
+  $("finalMood").textContent = `${m.face} ${m.label}`;
+
+  if(state.playerName.trim()){
+    $("certName").textContent = `Certificate for: ${state.playerName.trim()}`;
+    $("certNameWrap").classList.remove("hidden");
+  } else {
+    $("certNameWrap").classList.add("hidden");
+  }
+
+  let trophy, stars, title, text;
+  if(state.score >= 108){
+    trophy = "🏆";
+    stars = "⭐⭐⭐";
+    title = "Beauty Superstar Partner!";
+    text = "WOW!! You won ALL 25 Luna Beauty shops and a 3-year contract! You stayed calm in the big emergency, protected your profit, and made Maya super happy. You are a top Sales Manager!";
+  } else if(state.score >= 84){
+    trophy = "🌟";
+    stars = "⭐⭐☆";
+    title = "Great Regular Supplier!";
+    text = "Awesome work! Luna Beauty trusts GlowDrop Beauty and gives you regular orders for 15 shops. Just keep practising clear prices and safety checks to win all 25 next time!";
+  } else if(state.score >= 58){
+    trophy = "👍";
+    stars = "⭐☆☆";
+    title = "Good Starter Order!";
+    text = "Nice job finishing the game! You won a small starter order with a few shops. Play one more time and watch the green 'Best choice' tips — you'll score even higher!";
+  } else {
+    trophy = "💪";
+    stars = "☆☆☆";
+    title = "Good Practice — Try Again!";
+    text = "Whoa, that was a bumpy year! A few choices worried Maya or cost too much money. No problem — every great Sales Manager learns from mistakes! Play again and beat your score!";
+  }
+
+  $("endingTrophy").textContent = trophy;
+  $("endingStars").textContent = stars;
+  $("endingTitle").textContent = title;
+  $("endingText").textContent = text;
+}
+
+// Event Listeners
+$("btnStart").addEventListener("click", startGame);
+$("btnCheckOpening").addEventListener("click", checkOpening);
+$("btnOpenHelpFromQuiz").addEventListener("click", openDrawer);
+$("btnNextScenario").addEventListener("click", nextStep);
+$("btnPrint").addEventListener("click", () => window.print());
+$("btnReplay").addEventListener("click", () => {
+  show("welcome");
+  $("playerNameInput").value = state.playerName;
+});
+
+// Toolbar Accessibility Controls
+$("btnTextSize").addEventListener("click", () => {
+  state.largeText = !state.largeText;
+  document.body.classList.toggle("large-text", state.largeText);
+  $("btnTextSize").setAttribute("aria-pressed", String(state.largeText));
+});
+$("btnContrast").addEventListener("click", () => {
+  state.highContrast = !state.highContrast;
+  document.body.classList.toggle("high-contrast", state.highContrast);
+  $("btnContrast").setAttribute("aria-pressed", String(state.highContrast));
+});
+$("btnSlow").addEventListener("click", () => {
+  state.slowVoice = !state.slowVoice;
+  $("btnSlow").setAttribute("aria-pressed", String(state.slowVoice));
+  $("slowLabel").textContent = state.slowVoice ? "Slow voice" : "Normal voice";
+});
+$("btnSound").addEventListener("click", () => {
+  state.soundOn = !state.soundOn;
+  $("btnSound").setAttribute("aria-pressed", String(state.soundOn));
+  $("soundIcon").textContent = state.soundOn ? "🔔" : "🔕";
+  $("soundLabel").textContent = state.soundOn ? "Sound on" : "Sound off";
+});
+$("btnWordHelp").addEventListener("click", () => {
+  if($("wordDrawer").classList.contains("hidden")) openDrawer();
+  else closeDrawer();
+});
+$("btnCloseDrawer").addEventListener("click", closeDrawer);
+$("drawerBackdrop").addEventListener("click", closeDrawer);
+$("dictSearch").addEventListener("input", e => renderDictionary(e.target.value));
+
+// Listen buttons
+document.querySelectorAll(".btn-listen").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.listen;
+    let txt = "";
+    if(mode === "openingEmail"){
+      txt = $("openingEmailText").innerText;
+    } else if(mode === "scenario"){
+      const s = PATHS[state.route][state.stage];
+      txt = `${s.title}. ${s.context}. ${s.detail}. What do you do?`;
+    } else if(mode === "ending"){
+      txt = `${$("endingTitle").textContent}. ${$("endingText").textContent}`;
+    }
+    speakText(txt, btn);
+  });
+});
+
+// Delegated click handler for inline dotted vocab words
+document.addEventListener("click", e => {
+  const vw = e.target.closest(".vocab-word");
+  if(vw){
+    e.stopPropagation();
+    showTooltipFor(vw);
+    return;
+  }
+  if(!e.target.closest("#tooltipPop")){
+    hideTooltip();
+  }
+});
+
+// Keyboard Escape closes drawer and tooltip
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    hideTooltip();
+    if(!$("wordDrawer").classList.contains("hidden")) closeDrawer();
+  }
+});
+
+// Enter key in player name starts game
+$("playerNameInput").addEventListener("keydown", e => {
+  if(e.key === "Enter") startGame();
+});
+
+// Init dictionary once
+renderDictionary("");
+if(!("speechSynthesis" in window)){
+  document.querySelectorAll(".btn-listen, #btnSlow").forEach(el => el.classList.add("hidden"));
+}
+</script>
+</body>
+</html>
