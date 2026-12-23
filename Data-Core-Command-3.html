@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Core Command — BI Infrastructure & Governance Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-top:#14171c;
+  --bg-bottom:#0a0c0f;
+  --plate-bg:linear-gradient(165deg, #272c35 0%, #181b21 48%, #1f242c 100%);
+  --plate-inner:linear-gradient(180deg, #1b2028 0%, #13161b 100%);
+  --btn-metal:linear-gradient(180deg, #323946 0%, #242933 100%);
+  --btn-metal-hover:linear-gradient(180deg, #3f4756 0%, #2c323e 100%);
+  --steel-edge:rgba(210, 224, 240, 0.18);
+  --steel-edge-bright:rgba(230, 240, 255, 0.38);
+  --ink:#E6ECF2;
+  --ink2:#A8B5C4;
+  --ink3:#718093;
+  --accent:#4A90D9;
+  --accent-glow:rgba(74, 144, 217, 0.25);
+
+  --green-bg:rgba(22, 61, 41, 0.55); --green-bd:#3D9970; --green-tx:#74E3A8;
+  --blue-bg:rgba(20, 48, 77, 0.55); --blue-bd:#4A90D9; --blue-tx:#8FC5FF;
+  --ochre-bg:rgba(71, 53, 18, 0.55); --ochre-bd:#C2922B; --ochre-tx:#F2C96B;
+  --red-bg:rgba(74, 23, 25, 0.65); --red-bd:#C94545; --red-tx:#FF9494;
+
+  --r:10px; --rs:6px;
+  --shadow-deep:0 16px 40px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:radial-gradient(circle at 50% 0%, #232832 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:2.5rem 1rem;
+}
+
+.shell{width:100%;max-width:740px;}
+
+/* METALLIC PANEL */
+.card, .scenario-card{
+  background:var(--plate-bg);
+  border:1px solid var(--steel-edge);
+  border-top:1px solid var(--steel-edge-bright);
+  border-radius:var(--r);
+  padding:2.25rem;
+  box-shadow:var(--shadow-deep);
+  position:relative;
+  overflow:hidden;
+}
+.card::before, .scenario-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, rgba(200,220,240,0.45), transparent);
+}
+
+h1{
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:0.5rem;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+  background:linear-gradient(180deg, #FFFFFF 0%, #B4C2D1 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.subtitle{
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  color:var(--ink3);
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.intro-text{color:var(--ink2);margin-bottom:2rem;font-size:15px;}
+
+.btn-start{
+  background:linear-gradient(180deg, #4f647d 0%, #344457 100%);
+  color:#F2F6FA;
+  border:1px solid rgba(200,220,245,0.4);
+  border-bottom-color:rgba(0,0,0,0.6);
+  padding:0.95rem 2.2rem;
+  border-radius:var(--rs);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.22);
+  transition:all 0.2s ease;
+}
+.btn-start:hover{
+  background:linear-gradient(180deg, #5c738f 0%, #3e5066 100%);
+  box-shadow:0 6px 20px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+  transform:translateY(-1px);
+}
+
+/* GAME UI */
+.game-ui{display:none;width:100%;}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.25rem;
+  padding:0.65rem 1rem;
+  background:var(--plate-inner);
+  border:1px solid var(--steel-edge);
+  border-radius:var(--rs);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.5);
+}
+.score-box{
+  font-family:'DM Mono',monospace;
+  color:#DCE6F2;
+  font-size:13px;
+  letter-spacing:0.04em;
+}
+.score-box span{color:#8FC5FF;font-weight:500;}
+.step-indicator{
+  font-family:'DM Mono',monospace;
+  color:var(--ink2);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+
+.emergency-tag{
+  display:inline-block;
+  background:var(--red-bg);
+  color:var(--red-tx);
+  border:1px solid var(--red-bd);
+  padding:4px 10px;
+  border-radius:4px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  font-weight:500;
+  margin-bottom:1rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.scenario-text{font-size:15.5px;color:#EDF2F7;margin-bottom:1.25rem;line-height:1.65;}
+.scenario-text b{color:#FFFFFF;}
+
+.vocab-box{
+  background:var(--plate-inner);
+  padding:0.9rem 1.1rem;
+  border-radius:var(--rs);
+  margin-bottom:1.5rem;
+  font-size:13px;
+  color:var(--ink2);
+  border:1px solid rgba(150,175,205,0.12);
+  border-left:3px solid var(--accent);
+}
+.vocab-box b{color:var(--blue-tx);margin-right:4px;}
+
+.options{display:grid;gap:10px;}
+.opt-btn{
+  background:var(--btn-metal);
+  border:1px solid var(--steel-edge);
+  border-top-color:rgba(225,235,248,0.22);
+  color:var(--ink);
+  padding:1rem 1.2rem;
+  border-radius:var(--rs);
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1.5;
+  box-shadow:0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition:all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled){
+  background:var(--btn-metal-hover);
+  border-color:var(--steel-edge-bright);
+  transform:translateY(-1px);
+}
+.opt-btn:disabled{cursor:not-allowed;opacity:0.42;box-shadow:none;}
+
+.feedback{
+  margin-top:1.5rem;
+  padding:1.15rem 1.25rem;
+  border-radius:var(--rs);
+  font-size:14px;
+  line-height:1.55;
+  display:none;
+  animation:fadeIn 0.25s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+.fb-green{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green-tx);}
+.fb-blue{background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue-tx);}
+.fb-ochre{background:var(--ochre-bg);border:1px solid var(--ochre-bd);color:var(--ochre-tx);}
+.fb-red{background:var(--red-bg);border:1px solid var(--red-bd);color:var(--red-tx);}
+
+.next-btn{
+  margin-top:1.25rem;
+  background:linear-gradient(180deg, #CFD8E3 0%, #9AA7B5 100%);
+  color:#0F1419;
+  border:1px solid #FFFFFF;
+  padding:0.9rem 1.5rem;
+  border-radius:var(--rs);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:none;
+  width:100%;
+  transition:0.2s;
+}
+.next-btn:hover{filter:brightness(1.06);}
+
+/* FINAL */
+.final-card{display:none;text-align:center;}
+.final-score{
+  font-size:54px;
+  font-family:'DM Mono',monospace;
+  margin:1rem 0;
+  color:#8FC5FF;
+  text-shadow:0 0 24px rgba(74,144,217,0.35);
+}
+#fin-grade{font-size:20px;color:#FFFFFF;margin-bottom:0.75rem;font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="shell" id="intro">
+  <div class="card">
+    <div class="subtitle">BI Infrastructure · Data Governance · Quality Control</div>
+    <h1>Data Core Command</h1>
+    <p class="intro-text">You are the <b>Data &amp; BI Infrastructure Manager</b> in the Business Intelligence team. Your mission is to maintain reliable data, enforce strong governance, and give analysts cost-effective tools to support business decisions. Over the next week, you will face 12 demanding situations—including 2 critical emergencies. Every decision affects trust, budget, and system reliability.</p>
+    <button class="btn-start" onclick="startGame()">Initialize Operations Week</button>
+  </div>
+</div>
+
+<div class="shell game-ui" id="game">
+  <div class="header">
+    <div class="step-indicator" id="step-count">Scenario 1 of 12</div>
+    <div class="score-box">Reliability Score: <span id="score">0</span></div>
+  </div>
+
+  <div class="scenario-card">
+    <div id="emergency-tag"></div>
+    <div class="scenario-text" id="scenario-text"></div>
+    <div class="vocab-box" id="vocab-box"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextStep()">Proceed to Next Scenario</button>
+  </div>
+</div>
+
+<div class="shell final-card" id="final">
+  <div class="card">
+    <div class="subtitle">End-of-Week Governance Review</div>
+    <h1>Performance Audit</h1>
+    <div class="final-score" id="fin-num">0</div>
+    <h2 id="fin-grade">Rank</h2>
+    <p class="intro-text" id="fin-body"></p>
+    <button class="btn-start" onclick="location.reload()">Restart Simulation</button>
+  </div>
+</div>
+
+<script>
+const DECISIONS = [
+  // 1. MONDAY MORNING
+  {
+    isEmergency: false,
+    text: "<b>MONDAY 08:00 AM:</b> The overnight ETL pipeline failed to update the sales dashboard. The Commercial Director needs Monday numbers for a 9:30 AM meeting, but the cause is a sudden <b>bottleneck</b> in your database server.",
+    vocab: "<b>Bottleneck:</b> A point of congestion in a system that slows down or stops the flow of data.",
+    options: [
+      { t: "Isolate the heavy query, run a priority load for the sales tables only, and notify the director of the exact ETA.", pts: 3, tier: "green", fb: "+3 Excellent! The director received accurate key figures on time, and your team kept full control of the pipeline." },
+      { t: "Upgrade the cloud server size immediately to force the full pipeline through before 9:30 AM.", pts: 2, tier: "blue", fb: "+2 Good. The dashboard updated in time, but you increased monthly cloud costs without checking if it was necessary." },
+      { t: "Send the director last Friday's report with a brief note explaining that today's data is delayed.", pts: 1, tier: "ochre", fb: "+1 Average. You were honest about the delay, but stakeholders could not make decisions based on fresh data." },
+      { t: "Restart the entire server repeatedly without checking the error logs first.", pts: -1, tier: "red", fb: "-1 Poor Decision! Repeated restarts risked corrupting the database and wasted critical recovery time. Try again!" }
+    ]
+  },
+  // 2. MONDAY AFTERNOON
+  {
+    isEmergency: false,
+    text: "<b>MONDAY 02:30 PM:</b> Data analysts complain that revenue totals do not match between Finance and Marketing. You discover thousands of <b>duplicate records</b> entered after a recent CRM update.",
+    vocab: "<b>Duplicate Records:</b> Multiple copies of the same data entry that distort reports and calculations.",
+    options: [
+      { t: "Quarantine the duplicates, fix the root cause in the ingestion script, and add automated data quality checks.", pts: 3, tier: "green", fb: "+3 Excellent! You restored trust in the numbers and prevented this error from happening again." },
+      { t: "Delete the duplicate rows manually in the BI database so analysts can finish their reports today.", pts: 2, tier: "blue", fb: "+2 Good. Short-term reports are accurate, but the problem will return tomorrow because the CRM feed is still broken." },
+      { t: "Tell the analysts to filter out duplicates themselves using their own dashboard formulas.", pts: 1, tier: "ochre", fb: "+1 Average. Each analyst may use a different rule, creating inconsistent results across departments." },
+      { t: "Leave the data untouched and add a small disclaimer at the bottom of the dashboard.", pts: -1, tier: "red", fb: "-1 Poor Decision! Stakeholders will still make decisions on wrong totals. Try again!" }
+    ]
+  },
+  // 3. TUESDAY MORNING
+  {
+    isEmergency: false,
+    text: "<b>TUESDAY 09:00 AM:</b> A new junior analyst asks for full administrator access to the production data warehouse to work faster. Your company handles sensitive customer data under strict <b>compliance</b> rules.",
+    vocab: "<b>Compliance:</b> Following legal, regulatory, and internal company rules for handling and protecting data.",
+    options: [
+      { t: "Apply the principle of least privilege: grant read-only access only to the specific anonymized tables needed for the job.", pts: 3, tier: "green", fb: "+3 Excellent! The analyst can work efficiently while customer data stays completely protected." },
+      { t: "Give access to the non-sensitive development environment and ask the team to review requests in 24 hours.", pts: 2, tier: "blue", fb: "+2 Good. Safe and responsible, though the analyst has to wait before working on live data." },
+      { t: "Approve temporary full access for one week and write yourself a reminder to remove it later.", pts: 1, tier: "ochre", fb: "+1 Average. Temporary access creates security risks, and reminders are easily forgotten during busy weeks." },
+      { t: "Grant permanent administrator access to avoid slowing down the BI team's daily work.", pts: -1, tier: "red", fb: "-1 Poor Decision! Giving broad admin rights violates data governance and creates a serious legal risk. Try again!" }
+    ]
+  },
+  // 4. TUESDAY AFTERNOON
+  {
+    isEmergency: false,
+    text: "<b>TUESDAY 03:45 PM:</b> The CFO warns you that cloud warehouse spending is 45% over budget. Analysts are running expensive, unoptimized queries on massive <b>raw data</b> tables every hour.",
+    vocab: "<b>Raw Data:</b> Unprocessed, unorganized information collected directly from source systems before cleaning.",
+    options: [
+      { t: "Introduce query cost monitoring, build aggregated summary tables, and coach analysts on efficient SQL habits.", pts: 3, tier: "green", fb: "+3 Excellent! You lowered infrastructure costs sustainably while keeping dashboards fast and useful." },
+      { t: "Set a strict automatic spending cap that pauses all BI queries when the daily limit is reached.", pts: 2, tier: "blue", fb: "+2 Good. Costs are controlled, but stopping dashboards mid-day could block important business decisions." },
+      { t: "Reduce dashboard refresh rates from hourly to once a week across the entire company.", pts: 1, tier: "ochre", fb: "+1 Average. You saved money, but operational teams lost the timely insights they depend on." },
+      { t: "Ignore the budget warning because data accuracy is more important than cost.", pts: -1, tier: "red", fb: "-1 Poor Decision! As BI Infrastructure Manager, you must balance reliability with cost-effective tools. Try again!" }
+    ]
+  },
+  // 5. WEDNESDAY MORNING
+  {
+    isEmergency: false,
+    text: "<b>WEDNESDAY 10:15 AM:</b> An external logistics partner changed column names in their API without warning. This unexpected <b>schema drift</b> broke three supply-chain reports used by Operations.",
+    vocab: "<b>Schema Drift:</b> Unexpected changes to the structure, column names, or format of an incoming data source.",
+    options: [
+      { t: "Map the new fields in a transformation layer, restore the reports, and establish a formal data contract with the partner.", pts: 3, tier: "green", fb: "+3 Excellent! You fixed the issue cleanly and protected your infrastructure from future unannounced changes." },
+      { t: "Quickly rename the columns directly inside the final BI dashboards to get Operations running again.", pts: 2, tier: "blue", fb: "+2 Good. Reports work again, though patching the surface layer increases technical debt." },
+      { t: "Switch back to yesterday's cached data and wait for the partner to revert their update.", pts: 1, tier: "ochre", fb: "+1 Average. Safe in the short term, but Operations is now working with outdated logistics data." },
+      { t: "Disable data validation checks so the API feed stops throwing error alerts.", pts: -1, tier: "red", fb: "-1 Poor Decision! Allowing broken formats into the warehouse spreads bad data everywhere. Try again!" }
+    ]
+  },
+  // 6. WEDNESDAY AFTERNOON - EMERGENCY 1
+  {
+    isEmergency: true,
+    text: "<b>WEDNESDAY 02:30 PM — CRITICAL EMERGENCY:</b> Your security monitor detects an unauthorized external IP downloading thousands of customer records from the BI export server. A potential <b>data breach</b> is in progress!",
+    vocab: "<b>Data Breach:</b> A security incident in which sensitive or confidential information is accessed or stolen without authorization.",
+    options: [
+      { t: "Immediately revoke the compromised API keys, isolate the export server, and alert the Security & Legal teams.", pts: 2, tier: "blue", fb: "EMERGENCY CONTAINED! You stopped the leak immediately, protected customer data, and followed governance protocol." },
+      { t: "Keep the server open while you try to investigate who owns the IP address over the next hour.", pts: 0, tier: "red", fb: "CRITICAL FAILURE! Sensitive customer records were leaked while you waited. Regulators issued heavy fines." }
+    ]
+  },
+  // 7. THURSDAY MORNING
+  {
+    isEmergency: false,
+    text: "<b>THURSDAY 08:30 AM:</b> During an executive meeting, Sales and Finance argue over the company's \"Monthly Churn Rate\" because each team calculates it differently. The company lacks a <b>single source of truth</b>.",
+    vocab: "<b>Single Source of Truth:</b> A centralized, agreed-upon definition and location for official business data.",
+    options: [
+      { t: "Lead a workshop with both teams to approve one official KPI definition, then publish it in a governed data catalog.", pts: 3, tier: "green", fb: "+3 Excellent! Governance is not just technical—aligning stakeholders eliminates costly confusion." },
+      { t: "Keep the Finance team's formula as the default without consulting the Sales department.", pts: 2, tier: "blue", fb: "+2 Good. Numbers are now unified, but Sales feels ignored and may continue using private spreadsheets." },
+      { t: "Display both definitions side by side on the executive dashboard so leaders can pick their favorite.", pts: 1, tier: "ochre", fb: "+1 Average. Transparent, yet it fails to solve the core disagreement during decision-making." },
+      { t: "Tell the teams that KPI definitions are a business problem, not a BI infrastructure responsibility.", pts: -1, tier: "red", fb: "-1 Poor Decision! Avoiding governance creates distrust in the entire BI platform. Try again!" }
+    ]
+  },
+  // 8. THURSDAY AFTERNOON
+  {
+    isEmergency: false,
+    text: "<b>THURSDAY 04:00 PM:</b> You discover that several department managers are exporting sensitive data to personal Excel files every Monday because they find the official BI tool too slow. This creates dangerous <b>shadow IT</b>.",
+    vocab: "<b>Shadow IT:</b> Software, tools, or spreadsheets used by employees without approval or oversight from the IT/Data team.",
+    options: [
+      { t: "Interview managers to understand their pain points, optimize dashboard speed, and offer a governed self-service workspace.", pts: 3, tier: "green", fb: "+3 Excellent! You solved the root cause instead of just banning files, improving both adoption and security." },
+      { t: "Block all CSV/Excel downloads immediately and send a strict policy reminder email.", pts: 2, tier: "blue", fb: "+2 Good. Security improved quickly, but managers are frustrated because their slow-tool problem remains." },
+      { t: "Provide a shared network folder where managers can store their manual Excel files.", pts: 1, tier: "ochre", fb: "+1 Average. Slightly more visible, yet data still becomes outdated and unverified once exported." },
+      { t: "Ignore the exports as long as managers do not ask the BI team for technical help.", pts: -1, tier: "red", fb: "-1 Poor Decision! Uncontrolled spreadsheets lead to data leaks and conflicting executive reports. Try again!" }
+    ]
+  },
+  // 9. FRIDAY MORNING
+  {
+    isEmergency: false,
+    text: "<b>FRIDAY 09:15 AM:</b> A senior product manager asks you to deploy a brand-new AI forecasting tool by Monday morning. However, the underlying historical data has huge gaps in <b>data lineage</b> and missing values.",
+    vocab: "<b>Data Lineage:</b> The record of where data comes from, how it moves, and how it is transformed over time.",
+    options: [
+      { t: "Explain the reliability risk clearly, propose a phased pilot on verified data, and document the cleaning steps needed.", pts: 3, tier: "green", fb: "+3 Excellent! Honest communication protects the business from making strategic bets on unreliable AI outputs." },
+      { t: "Launch the tool as a beta version with a prominent warning label for executives.", pts: 2, tier: "blue", fb: "+2 Good. Stakeholders get early access, though unreliable predictions could still create confusion." },
+      { t: "Delay the project indefinitely without offering an alternative timeline or roadmap.", pts: 1, tier: "ochre", fb: "+1 Average. Safe technically, but stakeholders may see the BI team as a blocker rather than a partner." },
+      { t: "Deploy the tool immediately using incomplete data to satisfy the tight deadline.", pts: -1, tier: "red", fb: "-1 Poor Decision! Poor data quality produces misleading forecasts—\"garbage in, garbage out.\" Try again!" }
+    ]
+  },
+  // 10. FRIDAY AFTERNOON - EMERGENCY 2
+  {
+    isEmergency: true,
+    text: "<b>FRIDAY 04:15 PM — CRITICAL EMERGENCY:</b> One hour before the quarterly Board of Directors presentation, a faulty automated script deletes key tables inside the primary <b>data warehouse</b>!",
+    vocab: "<b>Data Warehouse:</b> A central system designed to store integrated business data for analysis and reporting.",
+    options: [
+      { t: "Pause all incoming write jobs, restore the affected tables from immutable backups, and run a quick integrity check.", pts: 2, tier: "blue", fb: "EMERGENCY RESOLVED! Verified data was restored in time for the Board presentation without permanent loss." },
+      { t: "Re-run the same automated script immediately hoping it will rebuild the missing tables.", pts: 0, tier: "red", fb: "CRITICAL FAILURE! The faulty script overwrote backup references, causing permanent data loss before the Board meeting." }
+    ]
+  },
+  // 11. SATURDAY / RETROSPECTIVE
+  {
+    isEmergency: false,
+    text: "<b>WEEKEND REVIEW:</b> After an intense week of incidents, your core data engineers are exhausted. Several important documentation tasks were skipped, creating growing <b>technical debt</b>.",
+    vocab: "<b>Technical Debt:</b> The extra future cost and effort caused by choosing quick, temporary fixes instead of proper long-term solutions.",
+    options: [
+      { t: "Schedule a calm recovery sprint: rotate on-call duties, recognize the team's effort, and dedicate time to fix documentation.", pts: 3, tier: "green", fb: "+3 Excellent! Sustainable pacing keeps skilled engineers motivated and prevents future crises." },
+      { t: "Hire a short-term contractor to write documentation while your permanent team takes Monday off.", pts: 2, tier: "blue", fb: "+2 Good. The team gets rest, though external contractors still need context from internal engineers." },
+      { t: "Thank the team verbally in Slack, then keep the exact same heavy workload next week.", pts: 1, tier: "ochre", fb: "+1 Average. Kind words help briefly, but ongoing overload leads to mistakes and turnover." },
+      { t: "Cancel upcoming rest days and demand overtime until every backlog ticket is closed.", pts: -1, tier: "red", fb: "-1 Poor Decision! Severe burnout causes key team members to quit and slows down the entire company. Try again!" }
+    ]
+  },
+  // 12. STRATEGIC BUDGET
+  {
+    isEmergency: false,
+    text: "<b>FINAL PLANNING:</b> You have remaining Q4 budget to invest in your BI platform. Which priority best supports your mission of reliable data, governance, and <b>cost-effective</b> decision-making?",
+    vocab: "<b>Cost-Effective:</b> Providing strong value, performance, and reliability relative to the money spent.",
+    options: [
+      { t: "Invest in automated data quality monitoring, clear documentation/cataloging, and scalable cloud cost controls.", pts: 3, tier: "green", fb: "+3 Excellent! Strong foundations empower analysts, protect stakeholders, and keep spending predictable." },
+      { t: "Buy an expensive new visual dashboard tool with flashy animations while leaving pipelines unchanged.", pts: 2, tier: "blue", fb: "+2 Good. Charts look nicer, but underlying data reliability and governance risks remain unsolved." },
+      { t: "Save all the money on paper by cutting backup retention periods from 90 days to 7 days.", pts: 1, tier: "ochre", fb: "+1 Average. Lower short-term bills, yet you severely weaken disaster recovery protection." },
+      { t: "Spend the entire budget on a single unvetted AI vendor without consulting analysts or IT security.", pts: -1, tier: "red", fb: "-1 Poor Decision! Buying tools without governance or user alignment wastes money and hurts trust. Try again!" }
+    ]
+  }
+];
+
+let S = { score: 0, step: 0, resolvedStep: false, shuffledOptions: [] };
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startGame() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+  renderStep();
+}
+
+function renderStep() {
+  S.resolvedStep = false;
+  const data = DECISIONS[S.step];
+
+  document.getElementById('step-count').textContent = `Scenario ${S.step + 1} of ${DECISIONS.length}`;
+  document.getElementById('scenario-text').innerHTML = data.text;
+  document.getElementById('vocab-box').innerHTML = data.vocab;
+
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'none';
+  fb.className = 'feedback';
+
+  document.getElementById('next-btn').style.display = 'none';
+
+  const et = document.getElementById('emergency-tag');
+  et.innerHTML = data.isEmergency ? '<span class="emergency-tag">⚠ Critical Emergency Protocol</span>' : '';
+
+  const optContainer = document.getElementById('options');
+  optContainer.innerHTML = '';
+
+  S.shuffledOptions = shuffleArray(data.options);
+
+  S.shuffledOptions.forEach((opt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.id = `opt-btn-${idx}`;
+    b.innerHTML = `<span>${opt.t}</span>`;
+    b.onclick = () => handleChoice(idx);
+    optContainer.appendChild(b);
+  });
+}
+
+function handleChoice(idx) {
+  const data = DECISIONS[S.step];
+  const selectedOpt = S.shuffledOptions[idx];
+  const fb = document.getElementById('feedback');
+  const clickedBtn = document.getElementById(`opt-btn-${idx}`);
+
+  if (data.isEmergency) {
+    if (selectedOpt.pts > 0) {
+      S.score += selectedOpt.pts;
+      document.getElementById('score').textContent = S.score;
+      fb.textContent = selectedOpt.fb;
+      fb.className = 'feedback fb-blue';
+      fb.style.display = 'block';
+      disableAllOptions();
+      document.getElementById('next-btn').style.display = 'block';
+    } else {
+      showGameOver(selectedOpt.fb);
+    }
+    return;
+  }
+
+  if (selectedOpt.pts === -1) {
+    S.score -= 1;
+    document.getElementById('score').textContent = S.score;
+    fb.textContent = selectedOpt.fb;
+    fb.className = 'feedback fb-red';
+    fb.style.display = 'block';
+    clickedBtn.disabled = true;
+  } else {
+    if (!S.resolvedStep) {
+      S.score += selectedOpt.pts;
+      document.getElementById('score').textContent = S.score;
+      S.resolvedStep = true;
+    }
+    fb.textContent = selectedOpt.fb;
+    fb.className = `feedback fb-${selectedOpt.tier}`;
+    fb.style.display = 'block';
+    disableAllOptions();
+    document.getElementById('next-btn').style.display = 'block';
+  }
+}
+
+function disableAllOptions() {
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+}
+
+function nextStep() {
+  if (S.step < DECISIONS.length - 1) {
+    S.step++;
+    renderStep();
+  } else {
+    showFinal();
+  }
+}
+
+function showGameOver(msg) {
+  document.getElementById('game').style.display = 'none';
+  document.getElementById('final').style.display = 'block';
+  document.getElementById('fin-num').textContent = "FAIL";
+  document.getElementById('fin-grade').textContent = "System Integrity Compromised";
+  document.getElementById('fin-body').textContent = msg;
+}
+
+function showFinal() {
+  document.getElementById('game').style.display = 'none';
+  document.getElementById('final').style.display = 'block';
+  document.getElementById('fin-num').textContent = `${S.score} / 34`;
+
+  let g, b;
+  if (S.score >= 28) {
+    g = "Principal Data Governance Leader";
+    b = "Outstanding judgment. You balanced technical reliability, strict governance, budget discipline, and analyst enablement. Stakeholders trust the BI platform as a true strategic asset.";
+  } else if (S.score >= 20) {
+    g = "Reliable BI Infrastructure Manager";
+    b = "Solid performance. You handled major operational risks and protected critical data. A stronger focus on root-cause fixes and proactive governance will elevate your team even further.";
+  } else {
+    g = "High-Risk Operations Manager";
+    b = "The week is complete, but short-term fixes weakened trust, cost control, or system security. Prioritize data quality automation and clear governance policies next week.";
+  }
+  document.getElementById('fin-grade').textContent = g;
+  document.getElementById('fin-body').textContent = b;
+}
+</script>
+
+</body>
+</html>
